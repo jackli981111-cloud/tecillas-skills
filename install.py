@@ -11,10 +11,12 @@ import tempfile
 from contextlib import contextmanager, redirect_stdout, redirect_stderr
 
 
-VERSION = "0.8.1"
+VERSION = "0.9.0"
 INSTALLER = Path(__file__).resolve()
 PACKAGE = INSTALLER.parent if (INSTALLER.parent / "SKILL.md").is_file() else INSTALLER.parent / "persona-core"
 RUNTIME_FILES = (
+    "scripts/personal.py", "scripts/profile_suggestions.py", "scripts/resume_render.py", "scripts/resume_pdf.h",
+    "studio/profile.css", "studio/profile.js", "studio/social.js",
     "scripts/install_check.py", "scripts/studio.py", "scripts/studio_data.py", "scripts/studio_mac.m",
     "scripts/import_files.py", "scripts/recap.py", "scripts/family_book.py",
     "studio/index.html", "studio/app.js", "studio/style.css",

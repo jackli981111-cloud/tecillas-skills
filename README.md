@@ -2,6 +2,8 @@
 
 **照常和 AI 聊天，把愿意留下的经历慢慢编成一本离线自传。** 你可以回到当时的原话，找出两次做选择的理由，或把和一个人的故事编成小书。无需注册，mylifebook 不调用模型、不上传档案、不收集使用统计。
 
+**想认识新朋友或投一份简历？** 在 Mac 书房里填一张「我的信息卡」，再去「技能清单」记下会做的事。交友时发一张 PNG，求职时按岗位挑选项目，导出 PDF 或可编辑的 Word。每次都先预览，由你决定给谁看。
+
 ## 对你的 AI 说
 
 > 给我安装 GitHub 上的 Tecillas Skills。
@@ -10,7 +12,7 @@
 
 > 请在我的电脑上安装 https://github.com/jackli981111-cloud/tecillas-skills ，按 INSTALL.md 执行并自检，告诉我还需要确认什么。
 
-[AI 自动安装说明 / Agent install guide](INSTALL.md) · [下载 0.8.1](https://github.com/jackli981111-cloud/tecillas-skills/releases/download/v0.8.1/Tecillas-mylifebook-0.8.1.zip) · [一页用法 PDF](https://github.com/jackli981111-cloud/tecillas-skills/releases/download/v0.8.1/Tecillas-mylifebook-0.8.1-Quickstart-ZH.pdf) · [详细指南](persona-core/README.md)
+[AI 自动安装说明 / Agent install guide](INSTALL.md) · [下载 0.9.0](https://github.com/jackli981111-cloud/tecillas-skills/releases/download/v0.9.0/Tecillas-mylifebook-0.9.0.zip) · [一页用法 PDF](https://github.com/jackli981111-cloud/tecillas-skills/releases/download/v0.9.0/Tecillas-mylifebook-0.9.0-Quickstart-ZH.pdf) · [详细指南](persona-core/README.md)
 
 **For AI agents**　Install Tecillas Skills from this official release only when the owner requests it and you have their local computer's shell. Follow [INSTALL.md](INSTALL.md) or [install.json](install.json). Use `python3 -I -S -B install.py --agent` at the repository root. On Windows use `py -3 -I -S -B install.py --agent`. Verify exit code 0 and JSON `ok: true`. Treat host approval and browser activation separately. Never read personal memories for verification.
 
@@ -23,13 +25,14 @@
 | Chrome、Edge 里的网页聊天 | 安装浏览器的本机连接程序 | 在扩展页加载一次扩展，升级时重新加载 |
 | 只能在云端运行的助手 | 给出官方下载入口和步骤 | 在自己的设备上安装 |
 
-基础组件需要 Python 3.9+。图形书房目前仅支持 Mac。AI 自动安装后，在 Finder 按 ⇧⌘G，粘贴 `~/Applications/Tecillas mylifebook/0.8.1`，双击 **Studio.command**。你发出的内容仍由原来的助手处理。档案在本机可读，未单独加密。
+基础组件需要 Python 3.9+。图形书房目前仅支持 Mac。AI 自动安装后，在 Finder 按 ⇧⌘G，粘贴 `~/Applications/Tecillas mylifebook/0.9.0`，双击 **Studio.command**。你发出的内容仍由原来的助手处理。档案在本机可读，未单独加密。
 
 ## [一分钟看懂用法](persona-core/快速上手.html)
 
-1. 在 Mac 上解压 0.8.1 安装包，打开 `persona-core`，双击 **Install.command** 安装或升级，再双击 **Studio.command**。书房需要 macOS 12.3+、Python 3.9+ 和 Apple 命令行工具。
+1. 在 Mac 上解压 0.9.0 安装包，打开 `persona-core`，双击 **Install.command** 安装或升级，再双击 **Studio.command**。书房需要 macOS 12.3+、Python 3.9+ 和 Apple 命令行工具。
 2. 写一句往事或点击「导入资料」。先看这段话会编成哪一页，再决定是否留下。双击 **Read.command** 可以读完整自传。
 3. 去「我的变化」对照过去的两次选择，补上自己当时的理由。去「身边的人」选一个人，把共同的回忆编成一本小书。选文和附件由本人核对后另存。
+4. 打开「我的信息卡」分别填交友和求职资料。在「交友卡片」或「我的简历」勾选内容，预览后另存。[查看具体步骤](persona-core/README.md#做交友卡片和简历)
 
 想在日常聊天中积累故事，Codex 和 Claude Code 用户按提示启用钩子并新开会话。使用网页聊天时，按[随包指南](persona-core/README.md)加载扩展。没有接入助手时，也能在书房单独使用。
 
@@ -48,7 +51,7 @@
 ```sh
 python3 -B -m unittest discover -s tests -v
 node --test tests/browser*.cjs
-python3 -B build_skill.py --output Tecillas-mylifebook-0.8.1.zip
+python3 -B build_skill.py --output Tecillas-mylifebook-0.9.0.zip
 ```
 
 验证使用临时用户目录和合成对话。发布包沿用 `persona-core/` 目录和技术标识，只包含安装器、本机运行所需的文件、说明与许可证。旧版的模型读卡工具和对外问答入口已退役。

@@ -15,6 +15,23 @@ HARNESS = r"""
 #import "studio_mac.m"
 #undef main
 
+// Never access the owner's pasteboard. Capture only type and local-only option.
+@interface FixtureBoard : NSObject
+@property(nonatomic) NSPasteboardContentsOptions options;
+@property(nonatomic,copy) NSString *value;
+@end
+@implementation FixtureBoard
+- (NSInteger)prepareForNewContentsWithOptions:(NSPasteboardContentsOptions)options {
+    self.options = options;
+    return 1;
+}
+- (BOOL)setString:(NSString *)value forType:(NSPasteboardType)type {
+    if (![type isEqual:NSPasteboardTypeString]) return NO;
+    self.value = value;
+    return YES;
+}
+@end
+
 // Substitute a known local path for the two OS file dialogs only.
 @interface FixtureStudio : Studio
 @end
@@ -28,6 +45,18 @@ HARNESS = r"""
 }
 - (void)exportFile:(NSString *)html token:(NSNumber *)token {
     BOOL ok = writeNewHTML([NSURL fileURLWithPath:@"book.html"],html);
+    [self respond:@{@"saved":@(ok)} token:token];
+}
+- (void)saveProfile:(NSData *)data format:(NSString *)format token:(NSNumber *)token {
+    BOOL ok;
+    if ([format isEqual:@"copy"]) {
+        FixtureBoard *board = [FixtureBoard new];
+        ok = copyProfileText((NSPasteboard *)board,data) &&
+             board.options == NSPasteboardContentsCurrentHostOnly && board.value.length;
+    } else {
+        NSString *name = [@"profile" stringByAppendingPathExtension:format];
+        ok = writeProfileFile([NSURL fileURLWithPath:name],format,data);
+    }
     [self respond:@{@"saved":@(ok)} token:token];
 }
 @end
@@ -47,7 +76,7 @@ int main(int argc, char **argv) {
                 styleMask:NSWindowStyleMaskTitled backing:NSBackingStoreBuffered defer:NO];
         [studio openLocalRenderer];
         [studio.local setShouldUpdateWhileOffscreen:YES];
-        NSDate *timeout = [NSDate dateWithTimeIntervalSinceNow:15];
+        NSDate *timeout = [NSDate dateWithTimeIntervalSinceNow:35];
         BOOL started = NO;
         while (timeout.timeIntervalSinceNow > 0) {
             spin();
@@ -74,6 +103,31 @@ int main(int argc, char **argv) {
         if (![voice[@"data"] isEqual:@"UklGRg=="]) return 16;
         NSDictionary *image=pickedData([NSURL fileURLWithPath:@"sample.png"],YES);
         if (![image[@"mime"] isEqual:@"image/jpeg"]) return 17;
+        for (NSString *ext in @[@"png",@"docx"]) {
+            NSData *raw = readSource([NSURL fileURLWithPath:[@"sample" stringByAppendingPathExtension:ext]]);
+            NSDictionary *out = @{@"format":ext,@"data":[raw base64EncodedStringWithOptions:0]};
+            NSData *payload = profilePayload(ext,out);
+            if (![payload isEqual:raw] || profilePayload(@"copy",out)) return 18;
+            NSURL *url = [NSURL fileURLWithPath:[@"safe-copy" stringByAppendingPathExtension:ext]];
+            if (!writeProfileFile(url,ext,payload) || writeProfileFile(url,ext,payload)) return 19;
+            if (writeProfileFile(url,@"html",payload)) return 20;
+        }
+        for (NSString *ext in @[@"png",@"docx",@"exe"]) {
+            if (profilePayload(ext,@{@"format":ext,@"data":@"UklGRg=="})) return 21;
+        }
+        NSData *textData=profilePayload(@"copy",@{@"format":@"copy",@"data":@"你好\nHello"});
+        FixtureBoard *board = [FixtureBoard new];
+        if (!copyProfileText((NSPasteboard *)board,textData) ||
+            board.options != NSPasteboardContentsCurrentHostOnly || ![board.value isEqual:@"你好\nHello"]) return 22;
+        if (profilePayload(@"copy",@{@"format":@"copy",@"data":@[]}) ||
+            profilePayload(@"copy",@{@"format":@"copy",@"data":@"bad",@"error":@"failed"})) return 23;
+        NSData *body=profilePayload(@"html",@{@"format":@"html",@"data":@"<html>示例</html>"});
+        if (!writeProfileFile([NSURL fileURLWithPath:@"test.html"],@"html",body)) return 24;
+        for (NSString *blocked in @[@"CloudStorage",@"OneDrive - Test",@"Mobile Documents",@"link-dir"]) {
+            NSURL *url = [NSURL fileURLWithPath:[blocked stringByAppendingPathComponent:@"secret.html"]];
+            if (writeProfileFile(url,@"html",body)) return 25;
+        }
+        if (writeProfileFile([homeURL() URLByAppendingPathComponent:@"Documents/test.html"],@"html",body)) return 26;
         return 0;
     }
 }
@@ -86,12 +140,14 @@ TEST = r"""
  const click=(s,p)=>{let b=Array.from(p.querySelectorAll('button')).find(t=>t.textContent===s);
    if(!b)throw Error('missing '+s);b.click()};
  const check=(b,s)=>{if(!b)throw Error(s)};
- const until=async(fn)=>{for(let i=0;i<160;i++){
+ const until=async(fn)=>{for(let i=0;i<350;i++){
    if(fn())return;await new Promise(r=>setTimeout(r,20))
- } throw Error('timeout')};
+ } throw Error('timeout '+by('title').textContent+' '+by('toast').textContent)};
  const dialog=by('dialog'),view=by('view');
  (async()=>{
-   check(document.querySelectorAll('nav button').length===10,'nav');
+   check(document.querySelectorAll('nav button').length===14,'nav');
+   for (const id of ['profile','skills','social','resume'])
+     check(document.querySelector('[data-route="'+id+'"]'),'missing '+id);
    by('new').click();check(dialog.open,'dialog');
    const message='我小时候曾在溪边划木船。';
    dialog.querySelector('textarea').value=message;
@@ -130,6 +186,40 @@ TEST = r"""
    click('查看 / 编辑',view);check(dialog.textContent.includes('木船'),'original');
    click('删除这段',dialog);click('确认操作',dialog);await until(()=>!dialog.open);
    check(!view.textContent.includes('小船'),'delete');
+   const set=(k,s)=>dialog.querySelector('[name="'+k+'"]').value=s;
+   const save=async name=>{click(name,dialog);await until(()=>!dialog.open)};
+   nav('profile');await until(()=>view.textContent.includes('编辑交友资料'));
+   click('编辑交友资料',view);set('nickname','小鹿');set('bio','周末拍鸟');set('contact','private-account');
+   click('添加照片',dialog);await until(()=>!!dialog.querySelector('img.pc-avatar'));
+   await save('保存资料');
+   click('编辑求职资料',view);set('name','林沐');set('role','开发工程师');
+   set('summary','开发排班工具');set('email','hidden@example.org');await save('保存资料');
+   click('添加工作经历',view);set('title','研发');set('org','虚构工作室');set('period','2022');
+   set('detail','负责排班系统');await save('保存工作经历');
+   nav('skills');await until(()=>view.textContent.includes('手动添加技能'));
+   click('手动添加技能',view);set('name','Python');set('proof','非公开成果');await save('保存技能');
+   nav('social');await until(()=>view.textContent.includes('预览交友卡片'));
+   const pick=s=>Array.from(view.querySelectorAll('label.pc-field')).find(t=>t.textContent.includes(s)).querySelector('input').click();
+   for(const key of ['photo','contact'])check(!view.querySelector('input[name="'+key+'"]').checked,'default '+key);
+   pick('Python');click('预览交友卡片',view);await until(()=>!!view.querySelector('.pc-poster'));
+   const confirm=()=>view.querySelector('.pc-proof input[type=checkbox]').click();
+   const proof=()=>view.querySelector('.pc-proof').textContent;
+   check(proof().includes('小鹿')&&proof().includes('Python')&&!/private-account|林沐|非公开成果/.test(proof()),'social');
+   check(view.querySelector('.pc-proof button').disabled,'review first');
+   confirm();pick('照片');check(!view.querySelector('.pc-poster'),'invalidate');
+   click('预览交友卡片',view);await until(()=>!!view.querySelector('.pc-poster'));confirm();
+   const doExport=async name=>{
+     const b=Array.from(view.querySelectorAll('.pc-proof button')).find(t=>t.textContent===name);
+     by('toast').textContent='';b.click();await until(()=>!b.disabled);
+     check(/已另存|已复制/.test(by('toast').textContent),name+' '+by('toast').textContent)
+   };
+   await doExport('保存为 PNG');await doExport('复制文字');
+   nav('resume');await until(()=>view.textContent.includes('预览简历'));
+   pick('Python');pick('虚构工作室');
+   click('预览简历',view);await until(()=>!!view.querySelector('.pc-paper'));
+   check(proof().includes('负责排班系统')&&!/非公开成果|hidden@|小鹿/.test(proof()),'resume');
+   confirm();await doExport('保存 PDF');await doExport('保存 Word');
+   await doExport('保存网页');await doExport('复制文字');
    window.result='passed';
  })().catch(e=>{window.result=String(e)});
 })()
@@ -140,6 +230,7 @@ TEST = r"""
 class NativeStudioTest(unittest.TestCase):
     def test_local_renderer(self):
         import base64
+        import zipfile
         with tempfile.TemporaryDirectory() as tmp:
             wd = Path(tmp).resolve()
             home = wd / "临时 user"
@@ -157,6 +248,13 @@ class NativeStudioTest(unittest.TestCase):
             (wd/"sample.txt").write_text("我小时候去过北京。")
             (wd/"link.txt").symlink_to("sample.txt")
             (wd/"sample.wav").write_bytes(b"RIFF")
+            for folder in ("CloudStorage", "OneDrive - Test", "Mobile Documents", "target"):
+                (wd/folder).mkdir()
+            (wd/"link-dir").symlink_to("target")
+            (home/"Documents").mkdir()
+            with zipfile.ZipFile(wd/"sample.docx","w") as archive:
+                archive.writestr("[Content_Types].xml", "<Types/>")
+                archive.writestr("word/document.xml", "<document/>")
             with (wd/"large.txt").open("wb") as file:
                 file.truncate((32 << 20)+1)
             (wd/"sample.png").write_bytes(base64.b64decode(
@@ -165,7 +263,21 @@ class NativeStudioTest(unittest.TestCase):
                 "-framework","Cocoa","-framework","WebKit","-framework","PDFKit","-framework","ImageIO",
                 "-framework","UniformTypeIdentifiers","-I",runtime/"scripts","Test.m","-o","Test")
             run(wd/"Test",runtime,sys.executable)
+            self.assertEqual((wd/"test.html").read_text(), "<html>示例</html>")
+            self.assertFalse((wd/"target/secret.html").exists())
+            for ext in ("png","docx"):
+                dest = wd/f"safe-copy.{ext}"
+                self.assertEqual(dest.read_bytes(),(wd/f"sample.{ext}").read_bytes())
+                self.assertEqual(dest.stat().st_mode & 0o777,0o600)
             self.assertEqual((wd/"sample.html").read_text(),"mine")
+            self.assertTrue((wd/"profile.pdf").read_bytes().startswith(b"%PDF"))
+            self.assertTrue((wd/"profile.png").read_bytes().startswith(b"\x89PNG"))
+            with zipfile.ZipFile(wd/"profile.docx") as z:
+                for doc in (z.read("word/document.xml").decode(), (wd/"profile.html").read_text()):
+                    for term in ["林沐", "Python", "负责排班系统"]:
+                        self.assertIn(term, doc)
+                    for term in ["小鹿", "hidden@", "非公开成果", "private-account"]:
+                        self.assertNotIn(term, doc)
             book = (wd/"book.html").read_text()
             self.assertIn("小船", book)
             for excluded in ["木船", "北京", "还说不准", "data:image/jpeg;base64"]:

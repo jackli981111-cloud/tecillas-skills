@@ -11,8 +11,9 @@ import sys
 import core
 from daily_hook import deny_network
 from profile_location import installed_home
+import personal
 
-MUTATIONS = {"save", "edit", "delete", "import", "undo", "letter", "removeLetter"}
+MUTATIONS = {*personal.WRITE_OPS, "save", "edit", "delete", "import", "undo", "letter", "removeLetter"}
 MAX_BYTES = 32 * 1024 * 1024
 AUDIO = {"audio/mp4", "audio/m4a", "audio/x-m4a", "audio/mpeg", "audio/wav", "audio/x-wav"}
 
@@ -107,6 +108,8 @@ def dispatch(db, req):
     import studio_data
     from memoir import cover_info
     op = req["op"]
+    if op in personal.READ_OPS + personal.WRITE_OPS:
+        return personal.dispatch(db, req)
     if op == "state":
         from quiz import read_limit
         result = stories(db)

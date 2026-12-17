@@ -207,6 +207,7 @@ function home(){
  if(question&&st.enabled)view.append(card(accent('今天的一问'),h(question.prompt),row(btn('回答',()=>askDaily(question)),ghost('跳过',async()=>{await rpc('skip',{id:question.id});question=null;go('home')}))));
  if(candidate&&st.enabled)view.append(card(accent('给这段回忆补一句'),h3(candidate.prompt),sm(brief(candidate.text,110)),
  row(light('我想说说',()=>follow(candidate)),ghost('换一条',()=>{sessionSkip.add(candidate.id);go('home')}))));
+ view.append(card(spread(h('介绍自己'),light('我的信息卡',()=>go('profile'))),row(light('技能清单',()=>go('skills')),light('做一张交友卡',()=>go('social')),light('写一份简历',()=>go('resume')))));
  if(st.letters.some(l=>l.body))view.append(light('有写给自己的信可以拆了　→',()=>go('letters')))
 }
 function all(){
@@ -420,15 +421,19 @@ function settings(){
  more('快捷用法',p('已接入的聊天里，句尾加 -t 主动记录，-n 跳过。原助手仍会收到你发送的话。适配网页或 Codex-Tab.command 支持 Tab 补上 -t。普通 Codex 终端的 Tab 可能直接发送。'),
  p('用 Recall.command 或扩展图标打开本机回顾，再输入关键词。私人问题不要直接发给原助手。')))
 }
+const personal = window.createPersonalPages({el,div,row,stack,card,grid,spread,sm,note,tag,accent,h,h3,p,brief,more,btn,light,ghost,
+ field,input,area,check,choose,close,modal,verify,empty,tell,error,view,rpc,go,lookup:id=>byID.get(id)});
 const paths=[
  ['home','书房首页',home],['all','所有回忆',all],['timeline','时间线',timeline],['people','身边的人',people],
  ['changes','我的变化',changes],['recap','这一周与这一年',recap],['export','做一本小书',exportPage],['letters','写给未来',letters],
+ ['profile','我的信息卡',personal.profile],['skills','技能清单',personal.skills],
+ ['social','交友卡片',personal.social],['resume','我的简历',personal.resume],
  ['import','导入资料',imports],['settings','设置',settings]];
 function go(route,opts={}){
  if(!st)return;
  current=route;const idx=paths.findIndex(x=>x[0]===route),[,title,fn]=paths[idx];
  $('title').textContent=title;$('kicker').textContent='MY LIFEBOOK　 /　'+String(idx+1).padStart(2,'0');
- for(const entry of $('nav').querySelectorAll('button')){if(entry.dataset.route===route)entry.setAttribute('aria-current','page');else entry.removeAttribute('aria-current')}
+ for(const entry of $('nav').querySelectorAll('button')){if(entry.dataset.route===route){entry.setAttribute('aria-current','page');entry.scrollIntoView({block:'nearest',inline:'nearest'})}else entry.removeAttribute('aria-current')}
  $('commands').replaceChildren(...(route==='home'?[importButton()]:[]),light('翻开自传 ↗',()=>rpc('readBook')));
  $('mode').textContent=st.enabled?'● 仅在本机':'○ 记录已暂停';
  view.replaceChildren();
@@ -446,7 +451,7 @@ async function refresh(offer=false){
 }
 async function reload(route,message,offer=false){await refresh(offer);close();go(route);if(message)tell(message)}
 for(const [index,[id,name]] of paths.entries()){
- if([0,2,6,8].includes(index))$('nav').append(div('group',({0:'开始',2:'回顾',6:'留下',8:'管理'})[index]));
+ if([0,2,6,8,12].includes(index))$('nav').append(div('group',({0:'开始',2:'回顾',6:'留下',8:'介绍自己',12:'管理'})[index]));
  const b=btn('',()=>go(id));b.append(el('small','',String(index+1).padStart(2,'0')),name);b.dataset.route=id;$('nav').append(b)
 }
 $('new').onclick=()=>{if(st&&!busy)editor()};

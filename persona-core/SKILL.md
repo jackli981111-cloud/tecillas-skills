@@ -1,8 +1,8 @@
 ---
 name: persona-core
-description: 安装 GitHub 上的 Tecillas Skills (tecillas-skills / mylifebook) 或说明 Tecillas mylifebook 的使用、离线自传、导入资料、本机书房、回顾选择、家庭小书、消息末尾的 -t 和 -n 或 Tab 补全时，说明本人如何在设备上操作。
+description: 安装 GitHub 上的 Tecillas Skills (tecillas-skills / mylifebook) 或说明 Tecillas mylifebook 的使用、离线自传、导入资料、本机书房、回顾选择、家庭小书、个人信息卡、技能清单、制作交友卡片或求职简历、消息末尾的 -t 和 -n 或 Tab 补全时，说明本人如何在设备上操作。
 metadata:
-  version: "0.8.1"
+  version: "0.9.0"
 ---
 
 # Tecillas mylifebook
@@ -20,5 +20,7 @@ metadata:
 用户想补全 ` -t` 时，说明可在适配的网页或 Codex-Tab.command 中将光标移至正文末尾，按 Tab 补全后自行发送。普通 Codex 终端的 Tab 可能直接发送草稿，未适配时建议手输标记。
 
 如有人想找回以前记下的内容，提示本人点击浏览器扩展图标或打开 Recall.command。在适配的网页和 Codex-Tab.command 中也可在空白聊天框里只输入 `-r`，按 Tab，等「记忆回顾」出现再输入关键词。查询由用户本人在独立本机窗口完成。把 `-r` 当消息发送不会触发回顾。不要承诺能从任意历史会话恢复未留存的内容。
+
+用户希望介绍自己、做交友卡片或简历时，指引本人在 Mac 书房打开「我的信息卡」「技能清单」，再到「交友卡片」或「我的简历」勾选、预览、确认并另存。交友卡可存 PNG，简历可存 PDF、Word 或离线网页。两者都能复制文字。不要代读档案、推测技能水平或工作年限，也不要替用户发布或投递。
 
 如有人询问安装或原理，说明[随包指南](README.md)中的步骤。不要索取、打开、搜索或上传其档案，不要调用私人管理命令、生成档案附件或把条目加入模型上下文。本人可以在本机终端独立查看、暂停或删除条目。不要替原助手、浏览器、其他扩展或备份服务承诺隐私。

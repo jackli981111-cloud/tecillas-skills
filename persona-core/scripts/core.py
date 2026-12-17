@@ -381,7 +381,7 @@ def run(argv=None, observation_stream=None, *, legacy_event=None, studio_request
             raise ValueError("Invalid internal call")
         from studio import MUTATIONS, dispatch
         studio_op = studio_request["op"]
-        adding = studio_op in MUTATIONS - {"delete", "undo", "removeLetter"}
+        adding = studio_op in MUTATIONS - {"delete", "undo", "removeLetter", "profileClear"}
     if adding:
         from local_volume import require_filevault
         from profile_location import requires_filevault
@@ -514,7 +514,7 @@ def run(argv=None, observation_stream=None, *, legacy_event=None, studio_request
                                  f"Resolve the file problem and retry card. {exc}") from exc
             if args.command == "card":
                 return card
-        if (args.command == "forget" or (studio_request is not None and studio_op in {"delete", "undo", "removeLetter"})) and db.execute("PRAGMA journal_mode").fetchone()[0] == "wal":
+        if (args.command == "forget" or (studio_request is not None and studio_op in {"delete", "undo", "removeLetter", "profileClear", "profilePut"})) and db.execute("PRAGMA journal_mode").fetchone()[0] == "wal":
             # Existing archives may have been opened in WAL mode by the owner.
             # Remove older frames after publishing the deletion to the card.
             busy = db.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()[0]

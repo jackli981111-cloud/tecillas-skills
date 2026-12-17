@@ -1,6 +1,6 @@
 # Tecillas mylifebook · 宿主接入
 
-0.8.1 沿用 `persona-core` 技术标识和原安装路径。用户仍可使用习惯的云端或本地模型。安装器可以注册 Codex 和 Claude Code 的 `UserPromptSubmit` 钩子，也提供适配网页的 Chromium 扩展本机消息程序。入口和快捷键见[随包说明](../README.md)。
+0.9.0 沿用 `persona-core` 技术标识和原安装路径。用户仍可使用习惯的云端或本地模型。安装器可以注册 Codex 和 Claude Code 的 `UserPromptSubmit` 钩子，也提供适配网页的 Chromium 扩展本机消息程序。入口和快捷键见[随包说明](../README.md)。
 
 Mac 书房通过 **Studio.command** 独立打开。资料导入、补问、阅览和私人副本导出均由本人完成。不要把书房请求、回答或原文接回助手。
 

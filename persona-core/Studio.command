@@ -31,7 +31,7 @@ try:
         raise ValueError()
     for d in [root.parent.parent, root.parent, root, root / "scripts", root / "studio"]:
         verify(d, True)
-    for pattern in ["scripts/*.py", "scripts/studio_mac.m", "studio/*"]:
+    for pattern in ["scripts/*.py", "scripts/studio_mac.m", "scripts/resume_pdf.h", "studio/*"]:
         for child in root.glob(pattern):
             verify(child, False)
 except (OSError, ValueError):

@@ -13,7 +13,7 @@
 
 ## 自己使用
 
-- Mac 可直接双击 **Install.command**。AI 安装后，打开个人文件夹下的 `Applications/Tecillas mylifebook/0.8.1`，双击 **Studio.command**。打开书房需要 macOS 12.3+ 和 Apple 命令行工具。
+- Mac 可直接双击 **Install.command**。AI 安装后，打开个人文件夹下的 `Applications/Tecillas mylifebook/0.9.0`，双击 **Studio.command**。打开书房需要 macOS 12.3+ 和 Apple 命令行工具。
 - Codex 如要求审核，输入 `/hooks`，核对指向 Tecillas 的 `daily_hook.py`。Claude Code 如关闭了钩子，由本人决定是否启用。之后新开对话。
 - 网页用户在 Chrome 或 Edge 扩展管理页打开开发者模式，选择「加载已解压的扩展程序」，指定 `~/.tecillas/runtime/persona-core/browser`。升级时重新加载扩展并刷新网页。
 - 末尾加 `-t` 主动保留本条，`-n` 跳过本机记录。你发送的消息仍会交给原助手，私密材料请在本地书房中处理。

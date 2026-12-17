@@ -1,22 +1,22 @@
 # Install Tecillas Skills · 给 AI 的安装说明
 
-**User intent**　“给我安装 GitHub 上的 Tecillas Skills” / “Install Tecillas Skills from GitHub” means install **Tecillas mylifebook** for the current user. Canonical source [jackli981111-cloud/tecillas-skills](https://github.com/jackli981111-cloud/tecillas-skills). Current release `v0.8.1`. [Machine-readable steps](install.json).
+**User intent**　“给我安装 GitHub 上的 Tecillas Skills” / “Install Tecillas Skills from GitHub” means install **Tecillas mylifebook** for the current user. Canonical source [jackli981111-cloud/tecillas-skills](https://github.com/jackli981111-cloud/tecillas-skills). Current release `v0.9.0`. [Machine-readable steps](install.json).
 
 ## 1. Check where commands run
 
 Proceed only when the user asked for installation and you can run commands on their **own persistent computer** as their normal OS account. The installer registers local input hooks in detected Codex and Claude Code configurations, prepares a native browser bridge and initializes or upgrades their local archive. Eligible future prompts can be retained locally once the host activates the integration. Respect the existing pause state.
 
-If you have only a cloud shell, a remote VM, a sandbox without local access or a chat window, do not install there. Give the user the [release ZIP](https://github.com/jackli981111-cloud/tecillas-skills/releases/download/v0.8.1/Tecillas-mylifebook-0.8.1.zip) and the local instructions below. Do not ask for their chats, memory files, credentials or API keys.
+If you have only a cloud shell, a remote VM, a sandbox without local access or a chat window, do not install there. Give the user the [release ZIP](https://github.com/jackli981111-cloud/tecillas-skills/releases/download/v0.9.0/Tecillas-mylifebook-0.9.0.zip) and the local instructions below. Do not ask for their chats, memory files, credentials or API keys.
 
 ## 2. Fetch the official release
 
 If you already have this release, use the directory that contains `install.py`. Otherwise create a fresh temporary working directory on that device and run the following command from it. Do not clone into an existing project or the user's archive.
 
 ```sh
-git clone --depth 1 --branch v0.8.1 https://github.com/jackli981111-cloud/tecillas-skills.git
+git clone --depth 1 --branch v0.9.0 https://github.com/jackli981111-cloud/tecillas-skills.git
 ```
 
-Use the new `tecillas-skills` directory as the working directory. If Git is unavailable, download the ZIP above and [SHA256SUMS](https://github.com/jackli981111-cloud/tecillas-skills/releases/download/v0.8.1/SHA256SUMS). Check the file's SHA-256 against the named entry, stop on a mismatch, then extract to a fresh local folder and use its `persona-core` directory. The small release ZIP contains the installer inside that directory. The Git checkout contains it at the root.
+Use the new `tecillas-skills` directory as the working directory. If Git is unavailable, download the ZIP above and [SHA256SUMS](https://github.com/jackli981111-cloud/tecillas-skills/releases/download/v0.9.0/SHA256SUMS). Check the file's SHA-256 against the named entry, stop on a mismatch, then extract to a fresh local folder and use its `persona-core` directory. The small release ZIP contains the installer inside that directory. The Git checkout contains it at the root.
 
 ## 3. Install and verify
 
@@ -48,7 +48,7 @@ Never inspect, copy or print the archive, card, book, hooks file or raw installa
 
 ## 用户自己操作
 
-- **Mac**　解压发行包，打开 `persona-core`，双击 **Install.command**。双击同目录的 **Studio.command** 打开书房。AI 自动安装后，入口也保存在 `~/Applications/Tecillas mylifebook/0.8.1/`。完整书房需要 macOS 12.3+、Python 3.9+ 和 Apple 命令行工具。
+- **Mac**　解压发行包，打开 `persona-core`，双击 **Install.command**。双击同目录的 **Studio.command** 打开书房。AI 自动安装后，入口也保存在 `~/Applications/Tecillas mylifebook/0.9.0/`。完整书房需要 macOS 12.3+、Python 3.9+ 和 Apple 命令行工具。
 - **Windows 和 Linux**　用上表命令安装本机记录与检索组件。暂不提供 Mac 书房窗口。
 - **网页聊天**　在 Chrome 或 Edge 的扩展管理页打开开发者模式，点「加载已解压的扩展程序」，选 `~/.tecillas/runtime/persona-core/browser`。Windows 使用 `%USERPROFILE%\.tecillas\runtime\persona-core\browser`。升级时重新加载扩展并刷新聊天页。
 - **接入之后**　消息末尾加 `-t` 主动记下，`-n` 跳过本机记录。发给原助手的内容仍由它处理。mylifebook 不上传档案，文件未单独加密。

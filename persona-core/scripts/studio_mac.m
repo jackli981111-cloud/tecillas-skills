@@ -8,9 +8,15 @@
 #import <sys/stat.h>
 #import <fcntl.h>
 #import <unistd.h>
+#import <errno.h>
+#import "resume_pdf.h"
 
 static const NSUInteger STUDIO_MAX_INPUT = 32 * 1024 * 1024;
 static NSDictionary *failure(NSString *message) { return @{@"error": message}; }
+
+static NSArray<NSString *> *studioAssets(void) {
+    return @[@"index.html", @"style.css", @"profile.css", @"app.js", @"social.js", @"profile.js"];
+}
 
 static BOOL localURL(NSURL *url) {
     if (!url.isFileURL || url.host.length) return NO;
@@ -126,6 +132,115 @@ static BOOL writeNewHTML(NSURL *url, NSString *html) {
                                                   options:NSDataWritingWithoutOverwriting error:NULL];
 }
 
+// Only user-selected destinations are accepted. Match the archive's known
+// sync-folder exclusions, including the macOS Desktop and Documents aliases.
+static BOOL allowedFolder(NSString *path) {
+    if (!path.absolutePath) return NO;
+    NSArray *blocked = @[@"cloudstorage", @"mobile documents", @"icloud drive", @"icloudrive",
+        @"iclouddrive", @"dropbox", @"onedrive", @"google drive", @"googledrive",
+        @"my drive", @"box sync", @"box drive", @"nextcloud", @"owncloud", @"syncthing",
+        @"pcloud drive", @"proton drive", @"..", @"."];
+    for (NSString *item in path.lowercaseString.pathComponents) {
+        if ([blocked containsObject:item] || [item hasPrefix:@"onedrive -"] ||
+            [item hasPrefix:@"dropbox ("] || [item hasPrefix:@"googledrive-"]) return NO;
+    }
+    NSString *volume = @"/system/volumes/data/";
+    NSString *normal = path.lowercaseString;
+    if ([normal hasPrefix:volume]) normal = [normal substringFromIndex:volume.length - 1];
+    for (NSString *dir in @[@"Desktop", @"Documents"]) {
+        NSString *root = [homeURL().path stringByAppendingPathComponent:dir].lowercaseString;
+        if ([normal isEqual:root] || [normal hasPrefix:[root stringByAppendingString:@"/"]]) return NO;
+    }
+    return YES;
+}
+
+static BOOL writeProfileFile(NSURL *url, NSString *format, NSData *data) {
+    if (!url.isFileURL || url.host.length || !data.length ||
+        ![@[@"html", @"docx", @"png", @"pdf"] containsObject:format] ||
+        ![url.pathExtension.lowercaseString isEqual:format]) return NO;
+    NSString *folder = url.URLByDeletingLastPathComponent.path;
+    if (!allowedFolder(folder) || [url.lastPathComponent containsString:@"/"]) return NO;
+    // Check the directory we actually opened and create the file relative to
+    // that descriptor. Refuse symbolic links and existing destinations.
+    int dir = open(folder.fileSystemRepresentation, O_RDONLY|O_DIRECTORY|O_CLOEXEC|O_NOFOLLOW_ANY);
+    if (dir < 0) return NO;
+    struct statfs fs;
+    char physical[MAXPATHLEN];
+    if (fstatfs(dir, &fs) || !(fs.f_flags & MNT_LOCAL) || fcntl(dir,F_GETPATH,physical) ||
+        !allowedFolder([NSFileManager.defaultManager stringWithFileSystemRepresentation:physical
+                                                                                length:strlen(physical)])) {
+        close(dir);
+        return NO;
+    }
+    NSString *name = url.lastPathComponent;
+    int file = openat(dir, name.fileSystemRepresentation,
+                      O_WRONLY|O_CREAT|O_EXCL|O_CLOEXEC|O_NOFOLLOW, 0600);
+    if (file < 0) { close(dir); return NO; }
+    const uint8_t *p = data.bytes;
+    NSUInteger left = data.length;
+    while (left) {
+        ssize_t written = write(file, p, left);
+        if (written < 0 && errno == EINTR) continue;
+        if (written <= 0) break;
+        p += written;
+        left -= (NSUInteger)written;
+    }
+    BOOL ok = !left && fsync(file) == 0;
+    if (!ok) {
+        struct stat created, current;
+        if (!fstat(file, &created) && !fstatat(dir, name.fileSystemRepresentation, &current, AT_SYMLINK_NOFOLLOW)
+            && created.st_dev == current.st_dev && created.st_ino == current.st_ino)
+            unlinkat(dir, name.fileSystemRepresentation, 0);
+    }
+    if (close(file) != 0) ok = NO;
+    close(dir);
+    return ok;
+}
+
+// Python rechecks the selection and returns only that artifact. Never infer a
+// format from a filename, honor a path from the page, or echo the payload to JS.
+static NSData *profilePayload(NSString *format, NSDictionary *result) {
+    if (![format isKindOfClass:NSString.class] || ![format isEqual:result[@"format"]] ||
+        result[@"error"]) return nil;
+    if ([format isEqual:@"pdf"]) {
+        if (![result[@"data"] isKindOfClass:NSDictionary.class]) return nil;
+        NSData *pdf = TecillasResumePDF(result[@"data"]);
+        if (pdf.length > STUDIO_MAX_INPUT || pdf.length < 32 || memcmp(pdf.bytes,"%PDF-",5)) return nil;
+        return pdf;
+    }
+    NSString *value = result[@"data"];
+    if (![value isKindOfClass:NSString.class] || !value.length) return nil;
+    if ([format isEqual:@"copy"] || [format isEqual:@"html"]) {
+        NSUInteger cap = [format isEqual:@"copy"] ? 256 * 1024 : 4 * 1024 * 1024;
+        if (value.length > cap || [value lengthOfBytesUsingEncoding:NSUTF8StringEncoding] > cap ||
+            ![value stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet].length)
+            return nil;
+        return [value dataUsingEncoding:NSUTF8StringEncoding];
+    }
+    if (![@[@"png", @"docx"] containsObject:format] || value.length > (STUDIO_MAX_INPUT+2)/3*4) return nil;
+    NSData *raw = [[NSData alloc] initWithBase64EncodedString:value options:0];
+    if (raw.length > STUDIO_MAX_INPUT || raw.length < 32) return nil;
+    const uint8_t *bytes = raw.bytes;
+    if ([format isEqual:@"png"]) {
+        if (memcmp(bytes, "\211PNG\r\n\032\n\000\000\000\015IHDR", 16) ||
+            memcmp(bytes+raw.length-12, "\000\000\000\000IEND\256B\140\202", 12)) return nil;
+    } else {
+        if (memcmp(bytes, "PK\003\004", 4)) return nil;
+        for (NSString *required in @[@"[Content_Types].xml", @"word/document.xml"]) {
+            NSData *needle = [required dataUsingEncoding:NSUTF8StringEncoding];
+            if ([raw rangeOfData:needle options:0 range:NSMakeRange(0,raw.length)].location == NSNotFound) return nil;
+        }
+    }
+    return raw;
+}
+
+static BOOL copyProfileText(NSPasteboard *board, NSData *data) {
+    NSString *text = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+    if (!text.length) return NO;
+    [board prepareForNewContentsWithOptions:NSPasteboardContentsCurrentHostOnly];
+    return [board setString:text forType:NSPasteboardTypeString];
+}
+
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wdeprecated-declarations"
 @interface Studio : NSObject <NSApplicationDelegate,WKNavigationDelegate,WKUIDelegate,WKScriptMessageHandler,WKURLSchemeHandler,
@@ -171,7 +286,27 @@ static BOOL writeNewHTML(NSURL *url, NSString *html) {
         [writer writeData:payload error:NULL];
         [writer closeAndReturnError:NULL];
     });
-    NSData *answer = [output.fileHandleForReading readDataToEndOfFile];
+    BOOL profile = [request[@"op"] isEqual:@"profileExport"];
+    NSUInteger limit = 48 * 1024 * 1024;
+    NSFileHandle *readerPipe = output.fileHandleForReading;
+    NSData *answer;
+    if (profile) {
+        NSMutableData *buffer = [NSMutableData data];
+        while (buffer.length <= limit) {
+            @autoreleasepool {
+                NSData *chunk = [readerPipe readDataOfLength:65536];
+                if (!chunk.length) break;
+                [buffer appendData:chunk];
+            }
+        }
+        answer = buffer;
+    } else answer = [readerPipe readDataToEndOfFile];
+    if (profile && answer.length > limit) {
+        [readerPipe closeAndReturnError:NULL];
+        if (task.running) [task terminate];
+        [task waitUntilExit];
+        return failure(@"这份文件太大，请减少选择的内容后重试。");
+    }
     [task waitUntilExit];
     id result = answer.length ? [NSJSONSerialization JSONObjectWithData:answer options:0 error:NULL] : nil;
     if (![result isKindOfClass:NSDictionary.class] || (task.terminationStatus && !result[@"error"]))
@@ -214,19 +349,61 @@ static BOOL writeNewHTML(NSURL *url, NSString *html) {
     }];
 }
 
+- (void)saveProfile:(NSData *)data format:(NSString *)format token:(NSNumber *)token {
+    if ([format isEqual:@"copy"]) {
+        BOOL ok = copyProfileText(NSPasteboard.generalPasteboard, data);
+        [self respond:ok ? @{@"saved":@YES} : failure(@"复制失败，请重试。") token:token];
+        return;
+    }
+    UTType *type = [UTType typeWithFilenameExtension:format];
+    if (!type) { [self respond:failure(@"无法识别导出格式。") token:token]; return; }
+    NSSavePanel *panel = [NSSavePanel savePanel];
+    panel.allowedContentTypes = @[type];
+    panel.allowsOtherFileTypes = NO;
+    panel.canCreateDirectories = YES;
+    NSString *name = [format isEqual:@"png"] ? @"交友卡片" : @"我的简历";
+    panel.nameFieldStringValue = [name stringByAppendingPathExtension:format];
+    panel.directoryURL = [homeURL() URLByAppendingPathComponent:@"Downloads" isDirectory:YES];
+    panel.message = @"请选择不参与同步的本机文件夹，例如「下载」。请用新文件名，避开桌面、文稿和云盘。";
+    [panel beginSheetModalForWindow:self.window completionHandler:^(NSModalResponse response) {
+        if (response != NSModalResponseOK) {
+            [self respond:@{@"cancelled":@YES} token:token];
+            return;
+        }
+        NSURL *destination = panel.URL;
+        dispatch_async(self.tasks, ^{
+            BOOL ok = writeProfileFile(destination,format,data);
+            dispatch_async(dispatch_get_main_queue(), ^{
+                NSString *message = [NSString stringWithFormat:@"无法保存。请在本机「下载」文件夹使用新的 .%@ 文件名。",format];
+                [self respond:ok ? @{@"saved":@YES} : failure(message) token:token];
+            });
+        });
+    }];
+}
+
 - (void)queue:(NSDictionary *)request file:(NSURL *)url token:(NSNumber *)token {
     dispatch_async(self.tasks, ^{
         @autoreleasepool {
             NSDictionary *result;
+            NSData *artifact = nil;
+            BOOL profile = [request[@"op"] isEqual:@"profileExport"];
             BOOL media = [request[@"op"] isEqual:@"pickMedia"];
             @try {
                 NSDictionary *action = url ? pickedData(url, media) : request;
                 result = (media || action[@"error"]) ? action : [self run:action];
+                if (profile) {
+                    artifact = profilePayload(request[@"format"],result);
+                    NSString *error = result[@"error"];
+                    result = failure([error isKindOfClass:NSString.class] && error.length && error.length <= 150 ?
+                                        error : @"未生成可保存的文件，请检查预览后重试。");
+                }
             } @catch (NSException *exception) {
                 result = failure(@"读取失败，请检查文件格式或本机档案。");
             }
             dispatch_async(dispatch_get_main_queue(), ^{
-                if ([request[@"op"] isEqual:@"export"] && [result[@"html"] isKindOfClass:NSString.class])
+                if (profile && artifact)
+                    [self saveProfile:artifact format:request[@"format"] token:token];
+                else if ([request[@"op"] isEqual:@"export"] && [result[@"html"] isKindOfClass:NSString.class])
                     [self exportFile:result[@"html"] token:token];
                 else [self respond:result token:token];
             });
@@ -287,7 +464,8 @@ static BOOL writeNewHTML(NSURL *url, NSString *html) {
     NSString *mime = [name isEqual:@"index.html"] ? @"text/html" :
         @{@"css":@"text/css",@"js":@"application/javascript"}[name.pathExtension];
     NSData *asset = nil;
-    if ([url.host isEqual:@"studio"] && mime && [url.path isEqual:[@"/" stringByAppendingString:name]] &&
+    if ([url.host isEqual:@"studio"] && [studioAssets() containsObject:name] && mime &&
+        [url.path isEqual:[@"/" stringByAppendingString:name]] &&
         ![name containsString:@"/"] && ![name hasPrefix:@"."] && !url.query) {
         NSString *file = [[self.root stringByAppendingPathComponent:@"studio"] stringByAppendingPathComponent:name];
         asset = readSource([NSURL fileURLWithPath:file]);
@@ -340,7 +518,7 @@ static BOOL writeNewHTML(NSURL *url, NSString *html) {
 
 // WebKit's helper process cannot start in some managed macOS environments.
 // In that case keep the same local page, CSP and data-only request protocol.
-// The compatibility renderer gets one document and two allowlisted files.
+// Both renderers accept only the packaged document and its scripts and styles.
 - (NSURL *)assetURL:(NSString *)file {
     return [NSURL fileURLWithPath:[[self.root stringByAppendingPathComponent:@"studio"]
                                     stringByAppendingPathComponent:file]];
@@ -377,7 +555,7 @@ static BOOL writeNewHTML(NSURL *url, NSString *html) {
     if (redirect || sender != self.local) return nil;
     NSURL *url = request.URL;
     if ([url.scheme isEqual:@"data"] || [url.scheme isEqual:@"blob"]) return request;
-    for (NSString *name in @[@"index.html", @"style.css", @"app.js"]) {
+    for (NSString *name in studioAssets()) {
         if ([url isEqual:[self assetURL:name]]) return request;
     }
     return nil;

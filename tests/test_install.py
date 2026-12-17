@@ -63,7 +63,7 @@ class InstallTests(unittest.TestCase):
         result = self.run_install()
         self.assertIn("已注册本地消息钩子 · Codex", result.stdout)
         self.assertFalse((self.home / ".claude/settings.json").exists())
-        self.assertIn("Tecillas mylifebook 0.8.1", result.stdout)
+        self.assertIn("Tecillas mylifebook 0.9.0", result.stdout)
         self.assertIn("Read.command", result.stdout)
         self.assertLess(result.stdout.index(str(self.book)), result.stdout.index(str(self.card)))
         self.assertIn("Local storage verified", result.stdout)

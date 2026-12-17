@@ -1,9 +1,9 @@
 {
   "name": "Tecillas Skills",
   "product": "Tecillas mylifebook",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "repository": "https://github.com/jackli981111-cloud/tecillas-skills",
-  "ref": "v0.8.1",
+  "ref": "v0.9.0",
   "aliases": [
     "Tecillas Skills",
     "tecillas-skills",
@@ -19,8 +19,8 @@
     "sqlite3"
   ],
   "release": {
-    "zip": "https://github.com/jackli981111-cloud/tecillas-skills/releases/download/v0.8.1/Tecillas-mylifebook-0.8.1.zip",
-    "sha256sums": "https://github.com/jackli981111-cloud/tecillas-skills/releases/download/v0.8.1/SHA256SUMS",
+    "zip": "https://github.com/jackli981111-cloud/tecillas-skills/releases/download/v0.9.0/Tecillas-mylifebook-0.9.0.zip",
+    "sha256sums": "https://github.com/jackli981111-cloud/tecillas-skills/releases/download/v0.9.0/SHA256SUMS",
     "working_directory": "persona-core"
   },
   "git": {
