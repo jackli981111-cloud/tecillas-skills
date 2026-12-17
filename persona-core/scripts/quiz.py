@@ -9,10 +9,65 @@ import secrets
 import unicodedata
 
 from core import checked_text, identifier, observe
+from language import get_language
 
 
 BANK = Path(__file__).resolve().parents[1] / "references" / "quiz-bank.json"
+TRANSLATIONS = BANK.with_name("quiz-i18n.json")
 MIN_INTERVAL_HOURS = 4
+
+
+def localized_question(question, lang, translations):
+    """Change only the fixed wording. Stable IDs, topics and choice keys span languages."""
+    if lang == "zh-CN":
+        return question
+    prompt, *answers = translations.get(lang, translations["en"])[question["id"]]
+    return {**question, "prompt": prompt,
+            "options": [{**opt, "text": answers[i]} for i, opt in enumerate(question["options"])]}
+
+
+# First-person reflections only quote the chosen answer and optional reason.
+# Keep the original Simplified Chinese wording for retries on legacy records.
+REFLECTIONS = {
+    "en": ("My answer to “{q}” was “{a}”.", " My reason was “{r}”."),
+    "zh-CN": ("对于「{q}」这道情境题，我的选择是「{a}」。", "我给出的理由是「{r}」。"),
+    "zh-TW": ("對於「{q}」這道情境題，我的選擇是「{a}」。", "我給出的理由是「{r}」。"),
+    "ja": ("「{q}」という問いに、私は「{a}」と答えた。", "その理由は「{r}」。"),
+    "ko": ("“{q}”라는 질문에 나는 “{a}”라고 답했다.", " 그 이유는 “{r}”였다."),
+    "es": ("A la pregunta «{q}» respondí «{a}».", " Mi motivo fue «{r}»."),
+    "fr": ("À la question « {q} », j’ai répondu « {a} ».", " J’ai donné cette raison : « {r} »."),
+    "de": ("Auf die Frage „{q}“ habe ich „{a}“ geantwortet.", " Mein Grund war „{r}“."),
+    "it": ("Alla domanda «{q}» ho risposto «{a}».", " Ho dato questa motivazione: «{r}»."),
+    "pt-BR": ("À pergunta “{q}”, respondi “{a}”.", " Meu motivo foi “{r}”."),
+    "ru": ("На вопрос «{q}» мой ответ был «{a}».", " Вот моя причина: «{r}»."),
+    "nl": ("Mijn antwoord op ‘{q}’ was ‘{a}’.", " Mijn reden was ‘{r}’."),
+    "pl": ("Moja odpowiedź na pytanie „{q}” to „{a}”.", " Mój powód to „{r}”."),
+    "tr": ("“{q}” sorusuna “{a}” diye yanıt verdim.", " Gerekçem şuydu: “{r}”."),
+    "id": ("Untuk pertanyaan “{q}”, jawabanku adalah “{a}”.", " Alasanku adalah “{r}”."),
+    "vi": ("Với câu hỏi “{q}”, tôi đã trả lời “{a}”.", " Lý do của tôi là “{r}”."),
+    "th": ("เมื่อมีคนถามว่า “{q}” ฉันตอบว่า “{a}”", " เหตุผลของฉันคือ “{r}”"),
+    "hi": ("“{q}” के जवाब में मैंने कहा, “{a}”।", " मेरी वजह थी, “{r}”।"),
+    "ar": ("عندما سُئلت «{q}» أجبت «{a}».", " وكان سببي «{r}»."),
+    "sv": ("På frågan ”{q}” svarade jag ”{a}”.", " Mitt skäl var ”{r}”."),
+}
+
+
+def format_answer(q, answer, reason):
+    # Before localization, snapshots had no language field and used simplified Chinese.
+    lang = q.get("_lang", "zh-CN")
+    prompt = q["prompt"]
+    if lang in ("zh-CN", "zh-TW"):
+        title = "題目" if lang == "zh-TW" else "题目"
+        evidence = f"{title}：{prompt}\n回答：{answer}" + (f"\n理由：{reason}" if reason else "")
+    elif lang == "en":
+        evidence = f"Q: {prompt}\nA: {answer}" + (f"\nWhy: {reason}" if reason else "")
+    else:
+        # Keep the raw quote short enough for two full 120-character text fields.
+        evidence = f"{prompt}\n→ {answer}" + (f"\n↳ {reason}" if reason else "")
+    response, explanation = REFLECTIONS[lang]
+    choice = response.format(q=prompt, a=answer)
+    statement = choice + (explanation.format(r=reason) if reason else "")
+    return checked_text(evidence, "combined question, answer and reason", 320), choice, statement
 
 
 def settings_response(daily, capture):
@@ -115,6 +170,8 @@ def offer_question(db, daily, topic, now, draft=None):
         return {"question": None, "reason": "cooldown"}
 
     questions = json.loads(BANK.read_text(encoding="utf-8"))
+    translations = json.loads(TRANSLATIONS.read_text(encoding="utf-8"))
+    lang = get_language(db)
     seen = {row["question_id"] for row in offers}
     remaining = [q for q in questions if q["id"] not in seen]
     if draft is not None:
@@ -123,6 +180,12 @@ def offer_question(db, daily, topic, now, draft=None):
         if topic and draft["topic"] != topic:
             raise ValueError("Use the requested topic for the draft question.")
         previous = {snapshot_hash(row[0]) for row in db.execute("SELECT snapshot FROM quiz_offers")}
+        # An agent may reuse a fixed question in a different language. Only
+        # fingerprint bundled strings, never translate or reinterpret the draft.
+        for fixed in questions:
+            previous.add(fingerprint(fixed["prompt"]))
+            previous.update(fingerprint(locale[fixed["id"]][0]) for locale in translations.values()
+                            if fixed["id"] in locale)
         if draft["id"] in seen or fingerprint(draft["prompt"]) in previous:
             return {"question": None, "reason": "duplicate_question"}
         question = draft
@@ -133,12 +196,13 @@ def offer_question(db, daily, topic, now, draft=None):
         counts = Counter(row["topic"] for row in offers)
         lowest = min(counts[q["topic"]] for q in unused)
         question = secrets.choice([q for q in unused if counts[q["topic"]] == lowest])
+        question = localized_question(question, lang, translations)
     # An unanswered offer can be replaced on a later day. Keep the exact wording
     # until it is answered so that an installed bank update cannot remap a choice.
     close_open_offer(db, "closed")
     db.execute("""INSERT INTO quiz_offers(question_id,topic,day,offered_at,snapshot,state)
                   VALUES(?,?,?,?,?,'open')""",
-               (question["id"], question["topic"], day, timestamp, json.dumps(question, ensure_ascii=False)))
+               (question["id"], question["topic"], day, timestamp, json.dumps({**question, "_lang": lang}, ensure_ascii=False)))
     return {"question": question}
 
 
@@ -157,12 +221,7 @@ def save_answer(db, row, args):
             raise ValueError("Use one of the offered option keys, or give your own answer with --text.")
         answer = options[key]
     reason = checked_text(args.reason, "reason", 120) if args.reason is not None else None
-    evidence = f"题目：{q['prompt']}\n回答：{answer}"
-    if reason:
-        evidence += f"\n理由：{reason}"
-    evidence = checked_text(evidence, "combined question, answer and reason", 320)
-    choice_statement = f"对于「{q['prompt']}」这道情境题，我的选择是「{answer}」。"
-    statement = choice_statement + (f"我给出的理由是「{reason}」。" if reason else "")
+    evidence, choice_statement, statement = format_answer(q, answer, reason)
     rule_key = "quiz." + q["id"]
     event = "quiz/" + q["id"]
     if row["state"] == "answered":

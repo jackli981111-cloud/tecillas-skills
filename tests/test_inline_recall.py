@@ -31,10 +31,12 @@ class LocalPanelTests(unittest.TestCase):
                     "TERM": "xterm-256color", "TECILLAS_TAB_PID": str(os.getpid())}
         scripts = self.home / "scripts"
         scripts.mkdir()
-        for name in ("terminal_tab.py", "recall_terminal.py", "daily_hook.py"):
+        for name in ("terminal_tab.py", "recall_terminal.py", "language.py", "daily_hook.py"):
             shutil.copyfile(SCRIPTS / name, scripts / name)
         (scripts / "core.py").write_text("""
 import sys
+def database_path(home):
+    raise ValueError("test profile with no preference")
 def run(args, stream):
     try:
         sys.audit('socket.connect')
@@ -112,7 +114,7 @@ assert not select.select([0], [], [], .05)[0]
             # A pasted quit command and newline must not return input to the host.
             os.write(master, b"\033[200~q\rPRIVATE\033[201~\025")
             os.write(master, "纸山\b船\r".encode())
-            self.assertIn("主动记下", read_until("测试灯塔"))
+            self.assertIn("Saved by you", read_until("测试灯塔"))
             os.write(master, quit_keys + b"NEVERFORWARD\r")
             end = read_until("\033[?1049l")
             self.assertEqual(proc.wait(timeout=4), 0)

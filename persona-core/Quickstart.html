@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-US" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Tecillas mylifebook · Quick start</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#4b3729;--soft:#715843;--clay:#994626;--rule:#d9be93;--paper:#fff6e1;
+--serif:Georgia,"Songti SC",STSong,"Noto Serif CJK SC",SimSun,serif;--sans:system-ui,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+body,h1,h2,p,dl,dd{margin:0}
+body{background:#d3b282;color:var(--ink);font:16px/1.7 var(--sans);overflow-wrap:anywhere}
+main{margin:30px auto;width:min(860px,96%);padding:34px 6% 36px;padding-inline:clamp(22px,5vw,56px);background:var(--paper);box-shadow:0 9px 36px #453c2721}
+.mast,.hero,h2{display:flex;align-items:center}
+.mast,.hero{justify-content:space-between}
+.mast{border-bottom:1px solid var(--ink);padding-bottom:14px;font-size:13px;letter-spacing:1.3px}
+.brand{font:23px/1.15 Baskerville,Georgia,serif;letter-spacing:-.3px}
+.hero{padding:22px 0 18px;gap:12px}
+h1{font:700 38px/1.3 var(--serif);letter-spacing:-.8px;margin-bottom:7px}
+.hero p{color:var(--soft);font:18px/1.7 var(--serif)}
+.hero svg{width:25%;max-width:189px;flex:none}
+section{border-top:1px solid var(--rule);padding:17px 0}
+h2{font:700 23px/1.4 var(--serif);gap:14px;margin-bottom:9px}
+h2 span{font:italic 19px/1 Georgia,serif;color:var(--clay)}
+code,kbd{display:inline-block;max-width:100%;font:600 .94em/1.45 Menlo,Consolas,monospace;overflow-wrap:anywhere;vertical-align:baseline}
+kbd{display:inline-block;padding:0 5px;border:1px solid #bbbca8;border-radius:4px}
+.note{color:var(--soft);font-size:14px;margin-top:6px}
+.example{font:600 18px/1.6 var(--serif);border-left:3px solid #b26a3d;padding:9px 15px;margin:9px 0;background:#f5eddb}
+.example code{color:var(--clay)}
+dl{display:grid;grid-template-columns:10.7em 1fr;row-gap:6px;align-items:baseline}
+dt{font-weight:600}
+.connect b{color:var(--ink)}
+.connect{font-size:14px;color:var(--soft);margin-top:7px}
+.path{font-weight:500}
+footer{border-top:1px solid var(--ink);padding-top:13px;color:var(--soft);font-size:14px}
+footer b,a{color:var(--clay)}
+@media screen and (max-width:610px){
+body{background:var(--paper);font-size:15px}
+main{width:100%;box-shadow:none;margin:0;padding:23px 20px 36px}
+.mast{flex-wrap:wrap;gap:8px;font-size:11px;letter-spacing:0}.brand{font-size:20px}
+.hero{position:relative;min-height:0}.hero svg{display:none}
+h1{font-size:30px}.hero p{font-size:16px;margin-top:16px}
+h2{font-size:21px;gap:9px}.note,.connect,footer{font-size:14px}
+dl{display:block}dt:not(:first-child){margin-top:11px}dd{color:var(--soft)}
+.example{font-size:16px;padding:9px 8px}
+}
+@page{size:A4;margin:13mm 15mm}
+@media print{
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{font-size:10pt;line-height:1.4;background:white}
+main{width:100%;margin:0;box-shadow:none;padding:0;background:white}
+.mast{padding-bottom:3mm;font-size:10pt}.brand{font-size:17pt}
+.hero{padding:4mm 0}.hero p{font-size:11pt}h1{font-size:26pt}.hero svg{width:42mm}
+h2{font-size:14pt;margin-bottom:2mm}h2 span{font-size:14pt}
+section{padding:2mm 0;break-inside:avoid}
+.note,.connect,footer{font-size:9pt}.note,.connect{margin-top:1.5mm}
+.example{font-size:13pt;margin:2mm 0;padding:2mm 4mm}
+dl{row-gap:1.4mm}footer{padding-top:3mm}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="mast"><span class="brand"><b>Tecillas</b> <i>mylifebook</i></span><span>Travel Journal · Mac　<a href="快速上手.html" lang="zh-CN">中文</a></span></div>
+  <div class="hero">
+    <div><h1>Your first page</h1><p>Write down a moment you remember. Your book grows one story at a time, right on your Mac.</p></div>
+    <svg aria-hidden="true" viewBox="0 0 210 120">
+      <circle cx="138" cy="44" r="35" fill="#efb66c"/>
+      <path fill="#c3cfb3" d="M0 75Q44 31 91 63T210 42V83H0Z"/>
+      <path fill="#57877b" d="M0 54Q93 93 139 68T210 53V87H0Z"/>
+      <path fill="#c4d8cb" d="M0 82H210V93H187L204 96H110L145 100H69L78 96H4L32 91H0Z"/>
+      <g fill="none" stroke="#153f39" stroke-width="1.6" stroke-linecap="round"><path d="M19 26q7 0 10 6q4-6 11-7m-1-9q5 0 8 4q1-4 8-5M5 83h192M20 91h29m-8 12h39m20 4h41m5-15h19m-60 7h20"/></g>
+      <path fill="#fffaf0" stroke="#153f39" stroke-width="1.5" d="M43 67L65 89H118L143 64L108 73L92 44L73 73Z"/>
+      <path fill="#174b43" d="M43 67L65 89H118L143 64L91 78Z"/>
+      <path fill="#c87a4d" d="M92 44L108 73L91 78Z"/>
+    </svg>
+  </div>
+</header>
+<section>
+  <h2><span>01</span>Open your journal</h2>
+  <p>Unzip the Travel Journal package. In <code>persona-core</code>, double-click <code>Install.command</code>, then <code>Studio.command</code>. Your journal follows the reply language your AI provides, with English as the fallback. Use the top-right menu to set a language or choose <b>Follow AI</b>. Your writing stays in its original language.</p>
+  <p class="note">Studio requires macOS 12.3 or later, Python 3.9 or later and Apple Command Line Tools.</p>
+</section>
+<section>
+  <h2><span>02</span>Save a memory</h2>
+  <p>Write a few lines, check the preview and choose <b>Save this page</b>. Already have an export? Open <b>Menu</b> to import a chat or document and select the passages you wrote.</p>
+  <p class="note">In <b>My journal</b>, open an entry to edit it or add a photo. Double-click <code>Read.command</code> for the full book or <code>Recall.command</code> to find an original message.</p>
+</section>
+<section>
+  <h2><span>03</span>Keep a moment from a chat</h2>
+  <p>Once connected, mylifebook saves selected details. End a message with <code>-t</code> to keep it in full or <code>-n</code> to skip it. Leave a space before the tag.</p>
+  <p class="example">Dad taught me to fold paper boats on rainy days. <code>-t</code></p>
+  <p class="connect"><b>Codex and Claude Code</b> Review any hook prompts, then start a new session. For Tab completion in Codex, open <code>Codex-Tab.command</code>. In a regular session, Tab may send the draft.</p>
+  <p class="connect"><b>Chrome and Edge</b> Open Extensions, turn on Developer mode, choose <b>Load unpacked</b> and select <code class="path">~/.tecillas/runtime/persona-core/browser</code>. Refresh the chat page.</p>
+</section>
+<section>
+  <h2><span>04</span>Use what you’ve saved</h2>
+  <dl>
+    <dt>Timeline and People</dt><dd>Find stories by year or revisit memories with someone.</dd>
+    <dt>Profile</dt><dd>Keep social details separate from work history. Add skills with examples.</dd>
+    <dt>Social card</dt><dd>Choose what to share and preview the postcard before saving a PNG.</dd>
+    <dt>Résumé</dt><dd>Pick projects for a specific role. Save a PDF or an editable Word file.</dd>
+    <dt>Create a book</dt><dd>Pick stories for your family, check names and details, then save a copy.</dd>
+  </dl>
+  <p class="note">Open <b>Menu</b> for more options, including letters to your future self and optional daily questions.</p>
+</section>
+<footer><b>Keep private material in Studio.</b> Your assistant still receives messages you send, even with <code>-n</code>. The tag controls only local capture. Tecillas does not receive your archive. The files are readable on your Mac and have no separate encryption.</footer>
+</main>
+</body>
+</html>

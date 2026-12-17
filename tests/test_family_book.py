@@ -38,7 +38,7 @@ class FamilyBookTests(unittest.TestCase):
         ]
         original = copy.deepcopy(records)
         for style in family_book.STYLES:
-            text = family_book.render(records, style=style, redact=False)
+            text = family_book.render(records, style=style, redact=False, lang="zh-CN")
             self.assertIn("我喜欢在院子里吃饭。", text)
             self.assertIn("1997年12月8日", text)
             for private in ("892674", "私密原话", "未选", "未确定", "2025-08-03",
@@ -58,7 +58,7 @@ class FamilyBookTests(unittest.TestCase):
         self.assertEqual({hit["id"] for hit in findings["issues"]}, {0, 1, 2})
         self.assertNotIn("hidden@", str(findings))
         self.assertNotIn("13977779999", str(findings))
-        document = family_book.render(records, title="我和张三")
+        document = family_book.render(records, title="我和张三", lang="zh-CN")
         for value in fields:
             self.assertNotIn(value, document)
         self.assertEqual(document.count("〔已隐去〕"), len(fields) + 3)
@@ -98,7 +98,7 @@ class FamilyBookTests(unittest.TestCase):
         self.assertLess(chronological.index("另一段日记"), chronological.index("后来去了海边"))
         self.assertLess(chronological.index("后来去了海边"), chronological.index("日期未定"))
         self.assertNotIn("2002", chronological)
-        self.assertIn("亲爱的家人", family_book.render(records, style="写给家人"))
+        self.assertIn("亲爱的家人", family_book.render(records, style="写给家人", lang="zh-CN"))
         paired = family_book.render(records, style="回头看变化")
         self.assertEqual(paired.count("<article "), 2)
         self.assertEqual(paired.count('class="entry"'), 4)

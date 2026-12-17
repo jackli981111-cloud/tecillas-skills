@@ -4,9 +4,15 @@ const { randomUUID } = require('node:crypto');
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { test } = require('node:test');
-const { runInNewContext } = require('node:vm');
+const { createContext, runInContext, runInNewContext } = require('node:vm');
 const source = name => readFileSync(join(__dirname, '../persona-core/browser', name), 'utf8');
 const manifest = JSON.parse(source('manifest.json'));
+
+function loadWorker(runtime, action) {
+  const context = createContext({chrome:{runtime,action}, URL, crypto:{randomUUID}});
+  context.importScripts = file => runInContext(source(file), context);
+  runInContext(source(manifest.background.service_worker), context);
+}
 
 test('worker accepts only own top-frame submits and only reports connectivity', () => {
   const sender = { id: 'test', origin: 'https://chatgpt.com', frameId: 0 };
@@ -26,7 +32,7 @@ test('worker accepts only own top-frame submits and only reports connectivity', 
     setBadgeText(opts) { badge = opts.text; },
     setTitle(opts) { title = opts.title; }
   };
-  runInNewContext(source('background.js'), { chrome: { runtime, action }, URL, crypto: {randomUUID} });
+  loadWorker(runtime, action);
   for (const bad of [{id: 'other'}, {frameId: 2}, {origin: 'https://chatgpt.com.other'}]) {
     receive(request, { ...sender, ...bad });
   }
@@ -35,7 +41,7 @@ test('worker accepts only own top-frame submits and only reports connectivity', 
   runtime.lastError = { message: 'unavailable' };
   assert.equal(receive(request, sender), undefined);
   assert.equal(badge, '!');
-  assert.match(title, /无法连接本机程序/);
+  assert.match(title, /Can’t reach the local app/);
   delete runtime.lastError;
   for (const pattern of manifest.content_scripts[0].matches) {
     assert.equal(receive(request, { ...sender, origin: new URL(pattern).origin }), undefined);
@@ -48,6 +54,11 @@ test('worker accepts only own top-frame submits and only reports connectivity', 
   }
   assert.equal(badge, '');
   assert.equal(title, manifest.action.default_title);
+  for (const aiLanguage of ['ja', 'pt-BR', 'xx', 'en-US', {value:'de'}, 'private']) {
+    receive({...request, aiLanguage}, sender);
+    const accepted = ['ja', 'pt-BR'].includes(aiLanguage);
+    assert.equal(calls.at(-1).aiLanguage, accepted ? aiLanguage : undefined);
+  }
 });
 
 function fixture(hostname = 'chatgpt.com', match = '#prompt-textarea', send = 'send-button') {
@@ -67,7 +78,7 @@ function fixture(hostname = 'chatgpt.com', match = '#prompt-textarea', send = 's
     editor.selectionStart = editor.selectionEnd = pos;
   }
   const document = {
-    activeElement: editor,
+    activeElement: editor, documentElement:{},
     execCommand(command, prompt, marker) {
       assert.equal(command, 'insertText');
       set(editor.value + marker);
@@ -75,9 +86,14 @@ function fixture(hostname = 'chatgpt.com', match = '#prompt-textarea', send = 's
     },
     querySelectorAll(selector) { return selector.includes(match) ? [editor] : []; }
   };
-  const runtime = { async sendMessage(msg) { messages.push({ ...msg }); } };
-  runInNewContext(source('composer.js'), {
-    window, document, HTMLTextAreaElement, chrome: { runtime },
+  const runtime = {
+    id: 'local', getURL: path => 'chrome-extension://local/' + path,
+    onMessage: {addListener(fn) { handlers.message = fn; }},
+    async sendMessage(msg) { messages.push({ ...msg }); }
+  };
+  const i18n = { getUILanguage() { return this.code; } };
+  runInNewContext(manifest.content_scripts[0].js.map(source).join('\n'), {
+    window, document, HTMLTextAreaElement, chrome: { runtime, i18n },
     location: { hostname }, setTimeout(fn) { timers.push(fn); }
   });
   function press(key, overrides = {}) {
@@ -91,7 +107,7 @@ function fixture(hostname = 'chatgpt.com', match = '#prompt-textarea', send = 's
     handlers.click({ button: 0, isTrusted: true, target: button });
   }
   function flush() { while (timers.length) timers.shift()(); }
-  return { handlers, editor, set, press, messages, click, flush };
+  return { handlers, editor, set, press, messages, click, flush, document, i18n };
 }
 
 test('only a bare -r plus Tab can ask the worker to open an empty private window', () => {
@@ -112,7 +128,7 @@ test('only a bare -r plus Tab can ask the worker to open an empty private window
     sendNativeMessage() { assert.fail("A page must never issue a reader command"); }
   };
   const action = {async openPopup() { openings++; }};
-  runInNewContext(source('background.js'), {chrome:{runtime,action}, URL});
+  loadWorker(runtime, action);
   for (const message of [{type:'openRecall', query:'纸船'}, {action:'source', id:1, offset:0},
                           {type:'recall', query:'纸船'}, {action:'recall', query:'出行'}]) {
     assert.equal(listener(message,sender), undefined);
@@ -238,4 +254,44 @@ test('only confirmed clears count, with one message per gesture pair', () => {
     {type:'submit', prompt:'随便聊聊'},
     {type:'submit', prompt:'请记住 -t'}
   ]);
+});
+
+test('only a supported chat page language can update the journal, regardless of browser locale', () => {
+  const { set, press, flush, messages, document, i18n } = fixture();
+  for (const [page, ui, expected] of [
+    ['fr-CA','ja','fr'],['zh-Hant-HK','en','zh-TW'],['zh-Hans-TW','en','zh-CN'],
+    ['pt_PT','ja','pt-BR'],['zz','ar-EG',undefined],['','de-AT',undefined],
+    ['private text','zz',undefined],['x'.repeat(1000),null,undefined]
+  ]) {
+    document.documentElement.lang = page;
+    i18n.code = ui;
+    set('memo -t');
+    press('Enter');
+    set('');
+    flush();
+    assert.equal(messages.pop().aiLanguage, expected);
+  }
+  Object.defineProperty(document.documentElement, 'lang', {get(){assert.fail('veto must skip page lookup');}});
+  set('veto -n-t');
+  press('Enter');
+  set('');
+  flush();
+  assert.deepEqual(messages, []);
+});
+
+test('only the extension popup can request a canonical page language and nothing else', () => {
+  const {document, handlers, messages} = fixture();
+  const sender = {id:'local', url:'chrome-extension://local/recall.html'};
+  const query = {type:'pageLanguage'};
+  const replies = [];
+  const reply = value => replies.push(value);
+  document.documentElement.lang = 'ja-JP';
+  handlers.message(query, {...sender,id:'other'}, reply);
+  handlers.message(query, {...sender,url:'https://chatgpt.com/'}, reply);
+  handlers.message({...query,prompt:'private'}, sender, reply);
+  handlers.message(query, sender, reply);
+  document.documentElement.lang = '<img>';
+  handlers.message(query, sender, reply);
+  assert.deepEqual(replies, ['ja',null]);
+  assert.deepEqual(messages, []);
 });

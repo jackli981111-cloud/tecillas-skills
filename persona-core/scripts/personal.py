@@ -99,16 +99,17 @@ def _rows(indices, data):
 
 def _edition(profile, req):
     mode = req.get("mode")
-    lang = req.get("lang", "zh")
-    if mode not in ("social", "resume") or lang not in ("zh", "en"):
+    from resume_render import _LABELS
+    lang = req.get("lang", "en")
+    if mode not in ("social", "resume") or not isinstance(lang, str) or lang not in _LABELS:
         raise ValueError("请选择用途和语言。")
     social = mode == "social"
     fields = _checked(req.get("fields"), SOCIAL if social else CAREER)
     out = {k: profile[k] for k in fields if profile[k]}
     out["lang"] = lang
     if social:
-        theme = req.get("theme", "lake")
-        if theme not in ("lake", "sun", "ink"):
+        theme = req.get("theme", "journal")
+        if theme not in ("journal", "lake", "sun", "ink"):
             raise ValueError("请选择卡片样式。")
         out["theme"] = theme
     groups = req.get("groups", {})
@@ -135,20 +136,19 @@ def _edition(profile, req):
 
 
 def _plain(data, social):
-    en = data["lang"] == "en"
-    def label(zh, english):
-        return english if en else zh
+    from resume_render import _LABELS
+    labels = _LABELS[data["lang"]]
     def join(*keys):
         return "  ·  ".join(data.get(k, "") for k in keys if data.get(k))
     def line(title, value):
-        return title + ("  " if en else "　") + value if value else ""
+        return title + ("　" if data["lang"].startswith("zh") else "  ") + value if value else ""
     if social:
         return "\n".join(filter(None, [
             join("nickname", "city"), data.get("tagline"), data.get("bio"),
-            line(label("兴趣", "Interests"), data.get("interests")),
-            line(label("我会", "Skills"), " · ".join(r["name"] for r in data["skills"])),
-            line(label("想认识", "Looking for"), data.get("looking")),
-            line(label("联系我", "Contact"), data.get("contact"))]))
+            line(labels["interests"], data.get("interests")),
+            line(labels["skills"], " · ".join(r["name"] for r in data["skills"])),
+            line(labels["looking"], data.get("looking")),
+            line(labels["contact"], data.get("contact"))]))
     rows = _render_resume(data)["lines"]
     lines = []
     for row in rows:
@@ -250,7 +250,8 @@ def dispatch(db, req):
                                       ensure_ascii=False).encode()).hexdigest()
     if op == "profileScan":
         import family_book
-        scan = family_book.scan([{"id": 1, "text": plain}])
+        from language import get_language
+        scan = family_book.scan([{"id": 1, "text": plain}], lang=get_language(db))
         return {"stamp": stamp, "preview": out, "plain": plain,
                 "lines": _render_resume(out)["lines"] if req["mode"] == "resume" else [],
                 "warnings": sorted({x["kind"] for x in scan["issues"]})}

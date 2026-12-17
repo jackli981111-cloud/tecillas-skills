@@ -110,3 +110,29 @@ class AgentInstallTests(unittest.TestCase):
         report = self.run_agent("--client", "codex", check=True, ok=False)
         self.assertFalse(report["runtime"])
         self.assertFalse(report["profile"])
+
+    def test_reply_language_is_optional_private_and_install_only(self):
+        client = ("--client", "codex")
+        option = META["optional_install_arguments"]["ai_language"]
+        self.assertEqual(option["flag"], "--ai-language")
+        self.assertEqual(option["example"], ["--ai-language", "zh-CN"])
+        for commands in META["commands"].values():
+            for base in ("install", "check"):
+                self.assertNotIn(option["flag"], commands[base])
+        report = self.run_agent(*client, option["flag"], "zh-Hant-HK")
+        self.assertNotIn("zh-Hant-HK", json.dumps(report))
+        self.assertNotIn("zh-TW", json.dumps(report))
+        self.assertNotIn("zh-Hant-HK", (self.home / ".codex/hooks.json").read_text())
+        self.assertTrue((self.runtime / "browser/language.js").is_file())
+        book = self.home / ".tecillas/persona-core/mylifebook.html"
+        self.assertIn('<html lang="zh-TW"', book.read_text(encoding="utf-8"))
+        before = book.read_bytes()
+        denied = self.run_agent(*client, "--ai-language", "fr", check=True, ok=False)
+        self.assertEqual(denied["error"], "unsupported_agent_option")
+        self.assertEqual(before, book.read_bytes())
+        self.run_agent(*client, "--ai-language", "private-value")
+        self.assertIn('<html lang="zh-TW"', book.read_text(encoding="utf-8"))
+        self.run_agent(*client, "--ai-language", "fr-CA")
+        self.assertIn('<html lang="fr"', book.read_text(encoding="utf-8"))
+        self.run_agent(*client)
+        self.assertIn('<html lang="fr"', book.read_text(encoding="utf-8"))

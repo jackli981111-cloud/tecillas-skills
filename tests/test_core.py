@@ -56,6 +56,16 @@ class CoreTests(unittest.TestCase):
     def rules(self, scope="general", profile=None):
         return self.run_cli("context", "--scope", scope, profile=profile)["rules"]
 
+    def test_cover_help_describes_the_two_lines_without_opening_a_store(self):
+        result = subprocess.run(
+            [sys.executable, str(CLI), "--home", str(self.profile), "cover", "--help"],
+            text=True, encoding="utf-8", capture_output=True, check=True, timeout=20,
+        )
+        help_text = " ".join(result.stdout.split())
+        self.assertIn("book title (up to 24 characters)", help_text)
+        self.assertIn("pen name (up to 14)", help_text)
+        self.assertFalse(self.profile.exists())
+
     def test_opt_in_and_profile_isolation(self):
         state = self.run_cli("status")
         self.assertFalse(state["initialized"])
@@ -227,7 +237,8 @@ class CoreTests(unittest.TestCase):
         second_cli = self.profile.parent / "other-client" / "persona-core" / "scripts" / "core.py"
         second_cli.parent.mkdir(parents=True)
         for module in ("core.py", "card.py", "profile_location.py", "local_volume.py",
-                       "memoir.py", "book_design.py", "book_store.py", "studio_data.py", "daily_hook.py"):
+                       "book_languages.py", "language.py",
+                       "language.py", "book_languages.py", "memoir.py", "book_design.py", "book_store.py", "studio_data.py", "daily_hook.py"):
             shutil.copyfile(CLI.with_name(module), second_cli.with_name(module))
         self.run_cli("init")
         record = self.observe("host-a/1")

@@ -7,10 +7,10 @@
 <title>Tecillas mylifebook · 快速上手</title>
 <style>
 *{box-sizing:border-box}
-:root{--ink:#153f39;--soft:#52685f;--clay:#904821;--rule:#d4ccba;--paper:#fffdf5;
+:root{--ink:#4b3729;--soft:#715843;--clay:#994626;--rule:#d9be93;--paper:#fff6e1;
 --serif:"Songti SC",STSong,"Noto Serif CJK SC",SimSun,serif;--sans:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 body,h1,h2,p,dl,dd{margin:0}
-body{background:#e9e6dc;color:var(--ink);font:16px/1.7 var(--sans);line-break:strict;overflow-wrap:anywhere}
+body{background:#d3b282;color:var(--ink);font:16px/1.7 var(--sans);line-break:strict;overflow-wrap:anywhere}
 main{margin:30px auto;width:min(860px,96%);padding:34px 6% 36px;padding-inline:clamp(22px,5vw,56px);background:var(--paper);box-shadow:0 9px 36px #453c2721}
 .mast,.hero,h2{display:flex;align-items:center}
 .mast,.hero{justify-content:space-between}
@@ -34,11 +34,11 @@ dt{font-weight:600}
 .connect{font-size:14px;color:var(--soft);margin-top:7px}
 .path{font-weight:500}
 footer{border-top:1px solid var(--ink);padding-top:13px;color:var(--soft);font-size:14px}
-footer b{color:var(--clay)}
+footer b,a{color:var(--clay)}
 @media screen and (max-width:610px){
 body{background:var(--paper);font-size:15px}
 main{width:100%;box-shadow:none;margin:0;padding:23px 20px 36px}
-.mast{font-size:11px;letter-spacing:0}.brand{font-size:20px}
+.mast{flex-wrap:wrap;gap:8px;font-size:11px;letter-spacing:0}.brand{font-size:20px}
 .hero{position:relative;min-height:0}.hero svg{position:absolute;width:95px;right:0;top:10px}
 h1{font-size:30px}.hero p{font-size:16px;margin-top:16px}
 h2{font-size:21px;gap:9px}.note,.connect,footer{font-size:14px}
@@ -63,7 +63,7 @@ dl{row-gap:1.4mm}footer{padding-top:3mm}
 <body>
 <main>
 <header>
-  <div class="mast"><span class="brand"><b>Tecillas</b> <i>mylifebook</i></span><span>Mac 版　·　0.9.0</span></div>
+  <div class="mast"><span class="brand"><b>Tecillas</b> <i>mylifebook</i></span><span>旅行手帐　·　Mac 版　<a href="Quickstart.html" lang="en">English</a></span></div>
   <div class="hero">
     <div><h1>快速上手</h1><p>把平时聊过的故事，慢慢编成一本自传。<br>也能用自己的经历做交友卡和简历。</p></div>
     <svg aria-hidden="true" viewBox="0 0 210 120">
@@ -80,13 +80,13 @@ dl{row-gap:1.4mm}footer{padding-top:3mm}
 </header>
 <section>
   <h2><span>01</span>打开书房</h2>
-  <p>对能操作这台电脑的 AI 说「帮我安装 GitHub 上的 <b>jackli981111-cloud/tecillas-skills</b> 并自检」。也可解压安装包，在 <code>persona-core</code> 里双击 <code>Install.command</code>。</p>
-  <p class="note">双击 <code>Studio.command</code> 打开书房。需要 macOS 12.3+、Python 3.9+ 和 Apple 命令行工具。</p>
+  <p>解压旅行手帐安装包，在 <code>persona-core</code> 里双击 <code>Install.command</code>。</p>
+  <p class="note">双击 <code>Studio.command</code>。书房默认跟随 AI 传入的回复语言，未收到支持的语言时用英文。点右上角可固定为简体中文，或恢复「跟随 AI」。需要 macOS 12.3+、Python 3.9+ 和 Apple 命令行工具。</p>
 </section>
 <section>
   <h2><span>02</span>写下第一页</h2>
   <p>在首页写一句话，预览后点「<b>留下这一页</b>」。也可以点「<b>导入资料</b>」，选旧聊天或文档，勾选自己的话，先试读再导入。整批可撤销。</p>
-  <p class="note">在「所有回忆」里点「查看 / 编辑」，改阅读稿、加照片或录音、设为只存档。原话仍可查。</p>
+  <p class="note">在「我的手帐」翻页，点「查看全文」编辑或加照片。照片默认收起。其他入口在「目录」。</p>
   <p class="note">双击 <code>Read.command</code> 读自传。双击 <code>Recall.command</code> 搜原话，没写进书的记录也能找。</p>
 </section>
 <section>

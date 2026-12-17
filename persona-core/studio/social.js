@@ -10,6 +10,10 @@ const THEMES = {
     hill:'#598e82', land:'#285d59', near:'#163f42', water:['#85c4b6','#4c9995'],
     sail:'#fff5d6', flag:'#e87240'
   },
+  journal: {
+    paper:'#f4ead3', ink:'#493427', body:'#503a2a', muted:'#814c31', light:'#ecd9b4',
+    accent:'#a7462c', rule:'#c3a47c', footer:'#533b2c', highlight:'#f4ce90'
+  },
   sun: {
     paper:'#fff9ed', ink:'#4b2825', body:'#533634', muted:'#92402e', light:'#fae5d1',
     accent:'#b1452e', rule:'#e1c8ae', footer:'#622e2b', highlight:'#ffd485',
@@ -90,6 +94,94 @@ function skyGradient(c,y,bottom,colors) {
   colors.forEach((color,i)=>gradient.addColorStop(i/(colors.length-1),color));
   return gradient;
 }
+
+// Original decorative print independent of the profile and the system clock.
+function bridge(c,x,y,w,h) {
+  c.save(); c.beginPath(); c.rect(x,y,w,h); c.clip();
+  c.translate(x,y); c.scale(w/900,h/520);
+  const brown='#47382c', willow='#565838';
+  rect(c,0,0,900,520,'#ecd9b1');
+  disk(c,449,159,91,'#c96a3b');
+  path(c,'M0 200L132 95L285 161L351 139L445 201L634 120L710 142L900 70V314H0Z','#b1b18d');
+  path(c,'M0 171Q124 120 242 204L374 257L609 187L723 159L900 190V329H0Z','#888f76');
+  rect(c,0,300,900,220,'#a8b39a');
+  for(let i=0;i<86;i++) {
+    const x=(i*271)%903,y=304+(i*139)%214;
+    rect(c,x,y,24+i*61%108,i%3+1,i%5?'#e7d7ad':'#768771');
+  }
+  path(c,'M-5 218Q426 -3 905 213V309H813C789 172 642 186 621 310H602C555 101 343 105 306 311H286C266 194 123 187 89 311H-5Z',brown);
+  path(c,'M-4 228Q426 12 904 222V305H818C792 168 641 175 616 305H606C558 95 337 97 302 306H290C268 188 121 180 85 306H-4Z','#796550');
+  path(c,'M0 207Q426 -17 900 203V221Q426 3 0 225Z','#987e60');
+  path(c,'M0 201Q426 -20 900 199V208Q426 -13 0 210ZM0 229Q425 6 900 221V227Q425 13 0 235Z',brown);
+  path(c,'M-4 178Q426 -48 904 171V178Q426 -41 -4 185Z',brown);
+  for(let i=0;i<26;i++) {
+    const k=(i+.5)/26,x=900*k-48*k*(1-k),y=178-452*k+445*k*k;
+    rect(c,x-3,y-6,6,42,brown); disk(c,x,y-6,7,brown);
+  }
+  path(c,'M301 300C336 76 563 73 609 302C556 89 350 81 301 300Z',brown);
+  path(c,'M0 377Q126 385 250 520H0ZM900 399Q761 428 636 520H900Z','#565f4f');
+  path(c,'M0 71Q104 68 193 0H234Q82 99 0 88Z',brown);
+  for(let i=0;i<42;i++) {
+    const x=3+i*5,y=72-x*x/590,dy=93+((i*37)%114)-x*.24;
+    path(c,`M${x} ${y}q-34 ${dy*.58} 3 ${dy}q-31 ${-dy*.47} 0 ${-dy}Z`,i%3?willow:brown);
+  }
+  // Small ferry with sunlit cabin and oar.
+  path(c,'M369 368H490L469 337H392ZM331 374H521L492 395H369ZM495 330L501 328L558 406L554 407Z',brown);
+  path(c,'M382 363L394 342H464L479 363Z','#dfb27b');
+  for(let i=0;i<4;i++)rect(c,397+i*18,348,10,16,brown);
+  path(c,'M363 401H506L403 406ZM340 413H458L377 418Z','#786450');
+  c.restore();
+}
+
+function postcard(c,height,sky,t,image,caption) {
+  // Inset perforations leave a safe margin even for a long card.
+  for(let x=36;x<WIDTH-40;x+=18) {
+    rect(c,x,36,10,2,t.rule); rect(c,x,height-38,10,2,t.rule);
+  }
+  for(let y=36;y<height-40;y+=18) {
+    rect(c,36,y,2,10,t.rule); rect(c,WIDTH-38,y,2,10,t.rule);
+  }
+  // Small letterpress logotype. Static paths keep tracking identical across OS fonts.
+  const letters=[
+    'M0 28V0H10Q18 0 18 8T10 16H0',
+    'M9 0Q0 0 0 10V18Q0 28 9 28T18 18V10Q18 0 9 0Z',
+    'M18 4C13 -4 0 0 0 7C0 17 18 11 18 21C18 28 6 31 0 24',
+    'M0 0H18M9 0V28','M18 5C15 -4 0 -2 0 10V18C0 30 15 32 18 23',
+    'M0 28L8 0H10L18 28M3 19H15','M0 28V0H10Q18 0 18 7T10 14H0M9 14L19 28',
+    'M0 0V28H7Q18 28 18 17V11Q18 0 7 0Z'
+  ];
+  c.save(); c.translate(PAD+7,82); c.strokeStyle=t.ink; c.lineWidth=5;
+  for(const letter of letters) { c.stroke?.(new Path2D(letter));c.translate(35,0); }
+  c.restore();
+  const photoH=sky-238; // 172 px above the print, 66 below it.
+  c.save(); c.translate(540,172+photoH/2); c.rotate?.(-.055);
+  c.shadowOffsetY=8;c.shadowBlur=18;c.shadowColor='#60402233';
+  rect(c,-448,-photoH/2,896,photoH,'#fffaf0');
+  c.shadowColor='transparent';
+  bridge(c,-422,-photoH/2+25,844,photoH-86);
+  if(caption) {
+    c.font=face(33,600,true); c.fillStyle=t.ink;
+    c.fillText(caption,418-c.measureText(caption).width,photoH/2-18);
+  }
+  c.save(); c.translate(-200,-photoH/2-16); c.rotate?.(-.14);
+  rect(c,-33,-5,300,74,'#c7893c8c'); c.restore(); c.restore();
+  // Decorative cancellation, never a guessed location or date.
+  c.save(); c.translate(883,221);
+  if(image) portrait(c,image,0,0,229,'#fffaf0');
+  else disk(c,0,0,117,'#fff4dccc');
+  c.strokeStyle=t.accent;
+  for(const r of [109,117]) {
+    c.beginPath(); c.arc(0,0,r,0,2*Math.PI); c.lineWidth=r===109?2:4; c.stroke?.();
+  }
+  if(!image) {
+    c.rotate?.(.17);
+    path(c,'M-71 16L-21 -45L2 -17L28 -61L74 16L28 -36L13 -7L36 16L-21 -22Z',t.accent);
+    disk(c,-47,-49,13,t.accent);
+    path(c,'M-78 27H78L63 31H-62ZM-58 42H58L39 47H-39ZM-32 57H32L19 63H-19Z',t.accent);
+  }
+  c.restore();
+}
+
 function scene(c,h,t,night,warm) {
   // The extra height of a sparse card extends the sky, never the sun or the boat.
   let seed=41;
@@ -179,7 +271,7 @@ function scene(c,h,t,night,warm) {
 
 function loadPhoto(value) {
   if (!value) return Promise.resolve(null);
-  const problem = () => new Error('照片无法读取，请重新选择一张本机照片。');
+  const problem = () => cardError("Choose a different local photo. This one could not be opened.",'照片无法读取，请重新选择一张本机照片。');
   if (typeof value!=='string' || value.length>44739270 ||
       !/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]*={0,2}$/.test(value)) throw problem();
   return new Promise((resolve,reject)=>{
@@ -198,27 +290,56 @@ function portrait(c,image,x,y,size,paper) {
   c.restore();
 }
 
+// Labels describe only the published card; selected fields remain verbatim.
+const POSTCARD_LABELS = {
+  "en": ["Hello, I’m", "I enjoy", "I can", "I’d like to meet", "Say hi"],
+  "zh-CN": ["你好，我是", "我喜欢", "我会", "想认识", "联系我"],
+  "zh-TW": ["你好，我是", "我喜歡", "我會", "想認識", "聯絡我"],
+  "ja": ["はじめまして、", "趣味", "特技", "出会いたい人", "連絡先"],
+  "ko": ["안녕하세요,", "관심사", "특기", "만나고 싶은 사람", "연락처"],
+  "es": ["Hola, soy", "Me gusta", "Sé hacer", "Me gustaría conocer a", "Contacto"],
+  "fr": ["Bonjour, moi c’est", "J’aime", "Mes talents", "J’aimerais rencontrer", "Contact"],
+  "de": ["Hallo, ich bin", "Ich mag", "Ich kann", "Ich möchte kennenlernen", "Kontakt"],
+  "it": ["Ciao, sono", "Mi piace", "So fare", "Vorrei conoscere", "Contatti"],
+  "pt-BR": ["Olá, sou", "Eu gosto de", "Eu sei fazer", "Quero conhecer", "Contato"],
+  "ru": ["Привет, я", "Я люблю", "Я умею", "Хочу познакомиться", "Контакты"],
+  "nl": ["Hoi, ik ben", "Ik hou van", "Ik kan", "Ik wil graag ontmoeten", "Contact"],
+  "pl": ["Cześć, jestem", "Lubię", "Umiem", "Chcę poznać", "Kontakt"],
+  "tr": ["Merhaba, ben", "İlgi alanlarım", "Becerilerim", "Tanışmak istediğim kişiler", "İletişim"],
+  "id": ["Halo, saya", "Hobi", "Keahlian", "Ingin bertemu", "Kontak"],
+  "vi": ["Xin chào, mình là", "Mình thích", "Sở trường", "Mình muốn gặp", "Liên hệ"],
+  "th": ["สวัสดี ฉันชื่อ", "งานอดิเรก", "ความถนัด", "อยากรู้จัก", "ติดต่อ"],
+  "hi": ["नमस्ते, मेरा नाम है", "मेरी पसंद", "मेरे हुनर", "किससे मिलना है", "संपर्क"],
+  "ar": ["مرحبًا، أنا", "أحب", "أتقن", "أودّ أن ألتقي", "للتواصل"],
+  "sv": ["Hej, jag är", "Jag gillar", "Jag kan", "Jag vill träffa", "Kontakt"],
+};
+const cardError = (en, zh) => new Error(window.MLB?.lang?.startsWith('zh') ? zh : en);
 window.drawSocialCard = async data => {
-  const d=data||{}, en=d.lang==='en';
-  const palette = Object.prototype.hasOwnProperty.call(THEMES,d.theme)?d.theme:'lake';
-  const t=THEMES[palette];
+  const d=data||{}, code=d.lang==='zh'?'zh-CN':d.lang;
+  const locale=Object.prototype.hasOwnProperty.call(POSTCARD_LABELS,code)?code:'en';
+  const [hello,enjoy,can,meet,hi]=POSTCARD_LABELS[locale];
+  const rtl=locale==='ar';
+  const palette = Object.prototype.hasOwnProperty.call(THEMES,d.theme)?d.theme:'journal';
+  const t=THEMES[palette], journal=palette==='journal';
   const title=clean(d.nickname), city=clean(d.city), tagline=clean(d.tagline),
         bio=clean(d.bio), looking=clean(d.looking), contact=clean(d.contact);
-  const interests=clean(d.interests).split(/[，、,;；\n]+/u).map(clean).filter(Boolean);
+  const interests=clean(d.interests).split(/[，、,،;；؛\n]+/u).map(clean).filter(Boolean);
   const skills=Array.isArray(d.skills) ? d.skills.map(s=>clean(s?.name)).filter(Boolean) : [];
-  const tooLong=()=>new Error('内容太多，一张交友卡放不下。请缩短介绍或少选几项。');
+  const tooLong=()=>cardError("This card is too long. Shorten the text or include fewer details.",'内容太多，一张交友卡放不下。请缩短介绍或少选几项。');
   const bits=[title,city,tagline,bio,looking,contact,...interests,...skills];
-  if (!bits.some(Boolean) && !d.photo) throw new Error('请至少选择一项要展示的资料。');
+  if (!bits.some(Boolean) && !d.photo) throw cardError("Select at least one detail to include.",'请至少选择一项要展示的资料。');
   if (bits.length>120 || bits.join('').length>8000) throw tooLong();
   const image=await loadPhoto(d.photo);
   const canvas=document.createElement('canvas');
   canvas.width=WIDTH;
   const c=canvas.getContext('2d');
-  if(!c)throw new Error('无法生成图片，请重新打开书房再试。');
+  if(!c)throw cardError("Reopen your library to create this image.",'无法生成图片，请重新打开书房再试。');
   const chunks=[];
   let y=0;
   const line=(text,x,baseline,font,color)=>{
-    c.font=font; c.fillStyle=color; c.fillText(text,x,baseline);
+    c.font=font; c.fillStyle=color;
+    c.direction=rtl?'rtl':'ltr';c.textAlign='left';
+    c.fillText(text,rtl?WIDTH-x-c.measureText(text).width:x,baseline);
   };
   function paragraph(text,x,width,size,leading,color,weight=400,serif=false) {
     const font=face(size,weight,serif);
@@ -232,15 +353,23 @@ window.drawSocialCard = async data => {
     const top=y;
     chunks.push(()=>rect(c,PAD,top,INNER,2,t.rule)); y+=2;
   };
-  const nameWidth=INNER-(image?312:0);
-  if (title) {
-    const hello=en?'Hello, I’m':'你好，我是';
+  const nameWidth=INNER-(image && !journal?312:0);
+  const headline=face(77,600,true);
+  c.font=headline;
+  const space=c.measureText(hello).width+(/^(zh|ja)/.test(locale)?0:19);
+  if (journal && title && !title.includes('\n') && space+c.measureText(title).width<=nameWidth) {
+    chunks.push(()=>{
+      line(hello,PAD,73,headline,t.ink);
+      line(title,PAD+space,73,headline,t.ink);
+    });
+    y=96;
+  } else if (title) {
     const origin=y;
     chunks.push(()=>{
       line(hello,PAD,origin+34,face(36,600),t.accent);
-      if(!image && title.length<7) {
-        star(c,WIDTH-PAD-56,origin+83,39,t.highlight);
-        star(c,WIDTH-PAD-9,origin+42,15,t.muted);
+      if(!journal && !image && title.length<7) {
+        star(c,rtl?PAD+56:WIDTH-PAD-56,origin+83,39,t.highlight);
+        star(c,rtl?PAD+9:WIDTH-PAD-9,origin+42,15,t.muted);
       }
     });
     y+=49;
@@ -252,27 +381,32 @@ window.drawSocialCard = async data => {
     }
     paragraph(title,PAD,nameWidth,size,Math.ceil(size*1.21),t.ink,700,true);
   }
-  if(city){
+  // A checked city goes on the print if it fits. Longer names wrap in full below.
+  c.font=face(33,600,true);
+  const caption=journal && !city.includes('\n') && c.measureText(city).width<390 ? city : '';
+  if(city && !caption){
     if(title)y+=9;
     const top=y;
     chunks.push(()=>{
-      c.save(); c.translate(PAD+16,top+24);
+      c.save(); c.translate(rtl?WIDTH-PAD-16:PAD+16,top+24);
       path(c,'M0 19Q-16 5 -16 -5A16 16 0 1 1 16 -5Q16 5 0 19Z',t.muted);
       disk(c,0,-5,6,t.paper); c.restore();
     });
     paragraph(city,PAD+48,nameWidth-48,35,50,t.muted,500);
   }
-  if (image) y=Math.max(140,y);
+  if (image && !journal) y=Math.max(140,y);
   if(tagline){
     if(y)y+=26;
     paragraph(tagline,PAD,INNER,48,66,t.ink,600,true);
+    if(journal && bio){y+=14;divider();}
   }
   if(bio){
-    if(y)y+=tagline?14:27;
-    paragraph(bio,PAD,INNER,39,61,t.body);
+    if(y)y+=tagline && !journal?14:27;
+    paragraph(bio,PAD,INNER,journal?46:39,journal?76:61,t.body,400,journal);
   }
   function collection(label,items,chips) {
-    const left=PAD+183;
+    c.font=face(33,600);
+    const left=PAD+Math.max(183,Math.ceil(c.measureText(label).width)+35);
     const top=y;
     chunks.push(()=>line(label,PAD,top+43,face(33,600),t.muted));
     if(!chips){
@@ -286,12 +420,12 @@ window.drawSocialCard = async data => {
       const lines=wrap(c,text,WIDTH-PAD-left-48,tooLong);
       const w=Math.max(66,Math.ceil(Math.max(...lines.map(s=>c.measureText(s).width)))+44);
       if(x!==left && (x+w>WIDTH-PAD || lines.length>1)) { x=left; y+=79; }
-      const tx=x,ty=y,h=lines.length*53+12;
+      const tx=rtl?WIDTH-x-w:x,ty=y,h=lines.length*53+12;
       chunks.push(()=>{
         disk(c,tx+32,ty+32,32,t.light); disk(c,tx+w-32,ty+32,32,t.light);
         disk(c,tx+32,ty+h-32,32,t.light); disk(c,tx+w-32,ty+h-32,32,t.light);
         rect(c,tx+32,ty,w-64,h,t.light);rect(c,tx,ty+32,w,h-64,t.light);
-        lines.forEach((s,i)=>line(s,tx+22,ty+i*53+45,font,t.ink));
+        lines.forEach((s,i)=>line(s,(rtl?WIDTH-tx-w:tx)+22,ty+i*53+45,font,t.ink));
       });
       x+=w+14;
       if(lines.length>1) { y+=h-65;x=WIDTH; }
@@ -300,46 +434,51 @@ window.drawSocialCard = async data => {
   }
   if(interests.length||skills.length) {
     if(y){ y+=38;divider();y+=35; }
-    if(interests.length)collection(en?'I enjoy':'我喜欢',interests,true);
+    if(interests.length)collection(enjoy,interests,true);
     if(skills.length){
       if(interests.length)y+=22;
-      collection(en?'I can':'我会',skills,false);
+      collection(can,skills,false);
     }
   }
   if (looking) {
     if(y)y+=36;
     const top=y;
     chunks.push(()=>{
-      rect(c,PAD,top,6,y-top,t.accent);
-      line(en?'I’d like to meet':'想认识',PAD+31,top+31,face(33,600),t.accent);
+      rect(c,rtl?WIDTH-PAD-6:PAD,top,6,y-top,t.accent);
+      line(meet,PAD+31,top+31,face(33,600),t.accent);
     });
     y+=46;
     paragraph(looking,PAD+31,INNER-31,39,59,t.ink,500);
   }
   const foot=[];
   const contactFont=face(36,500);
+  c.font=face(32,600);
+  const contactGap=Math.max(183,Math.ceil(c.measureText(hi).width)+35);
   if(contact) {
     c.font=contactFont;
-    foot.push(...wrap(c,contact,INNER-185,tooLong));
+    foot.push(...wrap(c,contact,INNER-contactGap-2,tooLong));
   }
   const footer=contact?82+foot.length*53:0;
   const bodyHeight=y;
-  const base=bodyHeight+footer+116;
-  const height=Math.max(MIN_HEIGHT,base+344);
+  const base=bodyHeight+footer+(journal?132:116);
+  const height=Math.max(MIN_HEIGHT,base+(journal?642:344));
   if(height>MAX_HEIGHT)throw tooLong();
-  const sky=Math.min(852,height-base);
+  const sky=Math.min(journal?885:852,height-base);
   canvas.height=height;
   rect(c,0,0,WIDTH,height,t.paper);
-  scene(c,sky,t,palette==='ink',palette==='sun');
-  if(image)portrait(c,image,WIDTH-PAD-142,sky+39,282,t.paper);
-  c.save(); c.translate(0,sky+53+Math.min((height-base-sky)*.4,145));
+  if(journal) postcard(c,height,sky,t,image,caption);
+  else {
+    scene(c,sky,t,palette==='ink',palette==='sun');
+    if(image)portrait(c,image,rtl?PAD+142:WIDTH-PAD-142,sky+39,282,t.paper);
+  }
+  c.save(); c.translate(0,sky+(journal?16:53+Math.min((height-base-sky)*.4,145)));
   for(const draw of chunks)draw();
   c.restore();
   if(footer) {
     rect(c,0,height-footer,WIDTH,footer,t.footer);
     const baseline=height-footer+80;
-    line(en?'Say hi':'联系我',PAD,baseline,face(32,600),t.highlight);
-    foot.forEach((s,i)=>line(s,PAD+183,baseline+53*i,contactFont,t.paper));
+    line(hi,PAD,baseline,face(32,600),t.highlight);
+    foot.forEach((s,i)=>line(s,PAD+contactGap,baseline+53*i,contactFont,t.paper));
   }
   return canvas;
 };
@@ -400,7 +539,7 @@ function rawPNG(canvas) {
 }
 window.socialCardPNG = async canvas => {
   if(canvas.width!==WIDTH || canvas.height<MIN_HEIGHT || canvas.height>MAX_HEIGHT)
-    throw new Error('交友卡片尺寸有误，请重新生成。');
+    throw cardError("The image size is invalid. Create a new preview.",'交友卡片尺寸有误，请重新生成。');
   let png='';
   try { png=canvas.toDataURL('image/png'); } catch { /* try the local pixel buffer */ }
   if(png.startsWith('data:image/png;base64,iVBORw0KGgo'))return png;

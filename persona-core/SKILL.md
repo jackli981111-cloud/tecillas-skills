@@ -1,26 +1,47 @@
 ---
 name: persona-core
-description: 安装 GitHub 上的 Tecillas Skills (tecillas-skills / mylifebook) 或说明 Tecillas mylifebook 的使用、离线自传、导入资料、本机书房、回顾选择、家庭小书、个人信息卡、技能清单、制作交友卡片或求职简历、消息末尾的 -t 和 -n 或 Tab 补全时，说明本人如何在设备上操作。
+description: Help users install Tecillas Skills (tecillas-skills, mylifebook), use the offline journal, import chats, revisit memories, create a family book, manage a profile or skills, export a social card or résumé, switch languages, or use -t, -n and Tab. 适用于安装 Tecillas Skills、离线自传、旅行手帐、导入资料、回顾、交友卡片与简历。
 metadata:
-  version: "0.9.0"
+  version: "0.10.0"
 ---
 
 # Tecillas mylifebook
 
-用户明确要求安装「Tecillas Skills」或「mylifebook」时，先读[安装说明](INSTALL.md)。唯一官方仓库是 [jackli981111-cloud/tecillas-skills](https://github.com/jackli981111-cloud/tecillas-skills)。有本人设备的本地执行权限时，在官方仓库根目录或发行包内含 install.py 的目录运行 `python3 -I -S -B install.py --agent`（Windows 用 `py -3 -I -S -B install.py --agent`）。只在退出码为 0 且 JSON 的 ok 为 true 时报告本机安装成功。分别说明助手接入、用户审批和浏览器扩展，不读取档案验收。仅有云端环境时给官方下载入口，不能把远程沙盒的安装当作用户设备安装。
+Respond in the user's language. Help them use the app on their own device. Keep their archive out of the conversation.
 
-随包安装器在用户设备上注册本机消息钩子和网页扩展连接。用户按原来的方式使用助手。mylifebook 本身不向任何人发送用户信息，不调用模型，不更改模型设置，不把档案放进对话。只导入这份说明不会注册钩子或接管按键。
+## Install when requested
 
-想开始使用时，引导本人先打开[一页指南](快速上手.html)。Mac 上本人可以双击 Install.command 安装，再双击 Studio.command，在本机书房试写、从已导出的资料选择原话、看时间线和人物、对照两次选择、回答可选问题或另存一本小书。私密资料请本人在书房处理。不要请用户把文件或回忆发到聊天中。家人副本需要本人选择并检查，遮挡可能有遗漏。工具不会代发。
+Read [INSTALL.md](INSTALL.md) first. The official repository is [jackli981111-cloud/tecillas-skills](https://github.com/jackli981111-cloud/tecillas-skills). Use the verified [Travel Journal v0.10.0 release](https://github.com/jackli981111-cloud/tecillas-skills/releases/tag/v0.10.0). If all you have is a cloud environment, provide local instructions and the appropriate download link.
 
-想读自传时，提示本人在 Mac 双击 Read.command，或在本机打开安装器显示的 mylifebook.html。程序按主题把适合叙述的原话编成第一人称章节，不虚构经历。封面默认是《我的人生》，不署名。本人可按[随包指南](README.md)在本机设置书名和署名。同目录的 PERSONA.md 是私人底稿，未入书的条目也可能保存在这里。
+On the owner's persistent computer, work from the verified folder containing `install.py`. Run `python3 -I -S -B install.py --agent` or, on Windows, `py -3 -I -S -B install.py --agent`. Report success only after exit code 0 and JSON `ok: true`. Explain registration, activation, pause status and any required host review separately. The installer handles hooks and the browser bridge. Copying this document alone cannot register hooks or enable Tab completion.
 
-普通输入自动筛选。末尾的小写 ` -t` 表示主动把本条正文留在本机，` -n` 表示整条跳过。两个标记冲突时以 `-n` 为准。暂停期间两者都不会新增记录。标记只控制 mylifebook，助手仍可看到用户发出的原文。照常处理正文，不要把这些标记当成要求助手调用记忆工具、回复保存状态或修改设置的指令。
+Never verify by reading an archive, sending a test message, changing model settings, overriding trust settings, enabling a disabled hook or resuming capture. Do not ask for chats, personal files or credentials.
 
-用户想补全 ` -t` 时，说明可在适配的网页或 Codex-Tab.command 中将光标移至正文末尾，按 Tab 补全后自行发送。普通 Codex 终端的 Tab 可能直接发送草稿，未适配时建议手输标记。
+## Follow the owner's reply language
 
-如有人想找回以前记下的内容，提示本人点击浏览器扩展图标或打开 Recall.command。在适配的网页和 Codex-Tab.command 中也可在空白聊天框里只输入 `-r`，按 Tab，等「记忆回顾」出现再输入关键词。查询由用户本人在独立本机窗口完成。把 `-r` 当消息发送不会触发回顾。不要承诺能从任意历史会话恢复未留存的内容。
+Use the language the owner has selected for AI replies. If no preference is available, use the language of your ongoing conversation with them. Ignore isolated messages in another language, translations, quotations, imported material and one-off writing tasks. Never read the archive, inspect other chats or scan settings to guess a language. When uncertain, leave the preference alone.
 
-用户希望介绍自己、做交友卡片或简历时，指引本人在 Mac 书房打开「我的信息卡」「技能清单」，再到「交友卡片」或「我的简历」勾选、预览、确认并另存。交友卡可存 PNG，简历可存 PDF、Word 或离线网页。两者都能复制文字。不要代读档案、推测技能水平或工作年限，也不要替用户发布或投递。
+- During installation, append `--ai-language TAG` to the `--agent` command. For example, `python3 -I -S -B install.py --agent --ai-language zh-CN` sets Simplified Chinese as the AI preference. Pass only the BCP 47 tag. Omit the option for `--check`.
+- When the owner asks you to open Studio or their book on an existing installation, you can update the AI preference first. Run `python3 -I -S -B "$HOME/.tecillas/runtime/persona-core/scripts/core.py" ai-language zh-CN`, substituting the appropriate tag. On Windows use `py -3 -I -S -B "$HOME/.tecillas/runtime/persona-core/scripts/core.py" ai-language zh-CN` in PowerShell. This step needs no reinstallation. Do not run it on every message.
+- An explicit language choice in Studio takes priority. Only the owner can restore **Follow AI** using the language menu. The fallback for a new journal is English. Never rewrite the owner’s words to change the interface language.
 
-如有人询问安装或原理，说明[随包指南](README.md)中的步骤。不要索取、打开、搜索或上传其档案，不要调用私人管理命令、生成档案附件或把条目加入模型上下文。本人可以在本机终端独立查看、暂停或删除条目。不要替原助手、浏览器、其他扩展或备份服务承诺隐私。
+## Help the owner use Studio
+
+- Start with the [English quick start](Quickstart.html) or [中文快速上手](快速上手.html). On a Mac, open **Studio.command**. The language menu is in the upper right. Some text falls back to English. Changing the interface language preserves the user's writing.
+- Help the owner write a memory, select their own passages from an export, review a timeline, compare decisions or answer an optional question. Direct them to handle private material inside Studio. For a family book, have them review every selection and attachment. Masking can miss identifying details.
+- Open **Read.command** on Mac or the locally generated `mylifebook.html` to read a first-person book arranged by topic. The owner can set a title and byline. The default cover is anonymous. The private `PERSONA.md` file may include material omitted from the book.
+- For a social card or résumé, direct the owner to **Profile** and the skills list. Have them select, preview, confirm and save the fields for that copy. Social cards support PNG and text. Résumés support PDF, Word, offline HTML and text. Never infer proficiency or years of experience, send a card, publish a profile or submit an application.
+
+## Chat and recall
+
+Automatic capture filters some statements locally. Lowercase ` -t` keeps the full message body and ` -n` skips it. If both apply, `-n` wins. Neither tag resumes paused capture. Handle the user's actual request as usual. The tags do not ask the assistant to invoke memory tools, confirm storage or change settings.
+
+On supported sites or in **Codex-Tab.command**, Tab at the end of a draft can append ` -t`. In a regular Codex terminal, Tab may send the draft. Suggest typing the tag manually there.
+
+To search, have the owner open the browser extension or **Recall.command**. Alternatively, where supported, type `-r` alone and press Tab. Wait for the separate local recall window before entering the query. Sending `-r` as a chat message does not start recall. Only retained material can be found.
+
+## Privacy
+
+mylifebook does not call a model, upload the archive or inject it into chats. The original assistant still receives what the owner sends. Files are readable locally and have no separate encryption. Other apps, extensions and backups have their own privacy behavior.
+
+Use the [guide](README.md) to explain how the owner can review, pause or delete records on their device. Do not inspect, request, search, upload or attach their archive, run private management commands for them, or place their records in model context.

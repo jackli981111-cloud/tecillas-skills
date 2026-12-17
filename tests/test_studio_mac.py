@@ -145,6 +145,16 @@ TEST = r"""
  } throw Error('timeout '+by('title').textContent+' '+by('toast').textContent)};
  const dialog=by('dialog'),view=by('view');
  (async()=>{
+   check(document.documentElement.lang==='en'&&by('new').textContent.includes('Write a memory'),'English default');
+   check(by('language').options.length===21&&by('language').value==='auto','language selector');
+   async function language(code,expected){
+     by('language').value=code;by('language').dispatchEvent(new Event('change'));
+     await until(()=>document.documentElement.lang===expected&&by('language').value===code&&!by('language').disabled)
+   }
+   await language('ar','ar');check(document.documentElement.dir==='rtl','right to left');
+   await language('auto','en');check(document.documentElement.dir==='ltr','return to host');
+   await language('zh-CN','zh-CN');
+   await until(()=>document.documentElement.lang==='zh-CN'&&by('new').textContent.includes('写一段回忆')&&!by('language').disabled);
    check(document.querySelectorAll('nav button').length===14,'nav');
    for (const id of ['profile','skills','social','resume'])
      check(document.querySelector('[data-route="'+id+'"]'),'missing '+id);
@@ -156,6 +166,24 @@ TEST = r"""
    click('添加或替换照片 / 录音',dialog);
    await until(()=>!!dialog.querySelector('img'));
    click('确认保存',dialog);await until(()=>!dialog.open);
+   const paper=()=>view.querySelector('.journal');
+   check(paper().querySelector('.trip-lines').textContent===message,'journal text');
+   check(paper().querySelector('.trip-calendar').textContent==='2007','partial date');
+   check(!paper().querySelector('img'),'no automatic photo display');
+   click('查看本页照片',view);await until(()=>!!paper().querySelector('img'));
+   click('收起照片',view);check(!paper().querySelector('img'),'photo dismissed');
+   by('new').click();
+   dialog.querySelector('textarea').value='小路上的风\n我在周末骑车去公园。';
+   dialog.querySelector('input').value='2026-10-18';
+   click('确认保存',dialog);await until(()=>!dialog.open);
+   check(paper().querySelector('h2').textContent==='小路上的风','short title');
+   check(paper().querySelector('.trip-calendar').textContent.includes('星期日'),'local date');
+   click('← 上一页',view);check(paper().textContent.includes('木船'),'turn back');
+   click('下一页 →',view);check(paper().textContent.includes('骑车'),'turn forward');
+   click('查看全文',paper());click('删除这段',dialog);click('确认操作',dialog);
+   await until(()=>!dialog.open);nav('home');
+   check(!paper().textContent.includes('骑车'),'deleted memory removed');
+   check([...view.querySelectorAll('.trip-turn button')].every(b=>b.disabled),'page bounds');
    for(let n of document.querySelectorAll('nav button')){
      n.click();
      check(n.textContent.includes(by('title').textContent),'nav '+n.textContent);
@@ -199,6 +227,8 @@ TEST = r"""
    nav('skills');await until(()=>view.textContent.includes('手动添加技能'));
    click('手动添加技能',view);set('name','Python');set('proof','非公开成果');await save('保存技能');
    nav('social');await until(()=>view.textContent.includes('预览交友卡片'));
+   check(view.querySelector('option[value=journal]').selected,'postcard default');
+   check(!!view.querySelector('option[value=lake]'),'existing lake style');
    const pick=s=>Array.from(view.querySelectorAll('label.pc-field')).find(t=>t.textContent.includes(s)).querySelector('input').click();
    for(const key of ['photo','contact'])check(!view.querySelector('input[name="'+key+'"]').checked,'default '+key);
    pick('Python');click('预览交友卡片',view);await until(()=>!!view.querySelector('.pc-poster'));

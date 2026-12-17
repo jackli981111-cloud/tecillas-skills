@@ -126,7 +126,7 @@ class PersonalTest(unittest.TestCase):
         def export(fmt):
             return call("profileExport", **self.resume, confirmed=True, stamp=audit["stamp"], format=fmt)["data"]
         self.assertEqual(export("copy"), audit["plain"])
-        self.assertEqual(export("pdf"), {"lang": "zh", "lines": audit["lines"]})
+        self.assertEqual(export("pdf"), {"lang": "en", "lines": audit["lines"]})
         page = export("html")
         self.assertIn("&lt;script&gt;", page)
         self.assertNotIn("<script>", page)
@@ -150,7 +150,7 @@ class PersonalTest(unittest.TestCase):
                              (self.social, [{"theme": "ink"}, {"fields": ["nickname", "contact"]},
                                             {"format": "docx"}])):
             args = dict(req, confirmed=True, format="copy", stamp=call("profileScan", **req)["stamp"])
-            for delta in changes + [{"confirmed": 1}, {"stamp": ""}, {"lang": "en"}]:
+            for delta in changes + [{"confirmed": 1}, {"stamp": ""}, {"lang": "es"}]:
                 with self.subTest(delta=delta), self.assertRaises(ValueError):
                     call("profileExport", **dict(args, **delta))
 

@@ -1,7 +1,7 @@
 """A self-contained reading edition. Text is always escaped, markup is fixed."""
 from html import escape
 from hashlib import sha256
-from memoir import DEFAULT_TITLE
+from book_languages import CHAPTERS, LABELS, TOPICS, count, html_open, locale
 
 BRAND = '<span class="brand"><b>Tecillas</b> <i>mylifebook</i></span>'
 NUMBERS = "一二三四五六七八九"
@@ -46,7 +46,7 @@ PALETTES = {
 def scene(key):
     ink, soft, sun = PALETTES[key]
     x = 109 if key in ("journey","future") else 332
-    return f"""<svg aria-hidden="true" viewBox="0 0 460 219" class="scene" style="color:{ink}">
+    return f"""<div class="picture"><svg aria-hidden="true" viewBox="0 0 460 219" class="scene" style="color:{ink}">
     <circle cx="{x}" cy="78" r="45" fill="{sun}"/>
     <path fill="{soft}" opacity=".46" d="M15 163q93-78 159-37T292 111q64-45 157 47v14H15Z"/>
     <path fill="{soft}" d="M5 172q77-58 154-29t139-3q100-34 157 31Z"/>
@@ -54,132 +54,176 @@ def scene(key):
     <path fill="currentColor" d="M0 171q71-23 145-13t165 3q101-12 150 11z"/>
     <path fill="none" stroke="currentColor" stroke-width="1.35" d="M20 176h409M87 183h110m26 0h144m-247 8h139m44-1h20m-141 9h118m-71 9h45"/>
     <path fill="none" stroke="currentColor" stroke-width="2" d="M47 53q7 0 12 7 1-8 11-11m9-12q6-1 10 5 1-7 10-8"/>
+    </svg></div>"""
+
+
+def postcard():
+    """Decorative illustration only. No inferred place, date or personal route."""
+    return """<div class="snapshot" aria-hidden="true"><svg viewBox="0 0 480 278">
+    <rect width="480" height="278" fill="#ebdab1"/>
+    <circle cx="236" cy="104" r="59" fill="#c7653d"/>
+    <path d="M0 132Q76 66 162 117L231 146 329 107T480 75V196H0Z" fill="#b3b18f"/>
+    <path d="M0 124L90 105 244 165 426 108 480 119V196H0Z" fill="#87917b"/>
+    <path d="M0 172H480V278H0Z" fill="#96a58d"/>
+    <g stroke="#e6dbae" fill="none" stroke-width="2">
+    <path d="M0 202h91m60-3h65m-39 7h99m75-10h121m-68 7h59M30 217h96m-71 6h94m36 9h124m-66 9h91m-196 7h77m-44 7h115m-52 8h38M339 213h82m-36 12h60M68 238h32m199-23h25M158 270h94m-68-86h43m45 5h21"/>
+    </g><path d="M0 278V211Q64 212 125 278ZM480 278V213L308 278Z" fill="#55614f"/>
+    <g stroke="#49382b" stroke-width="3" fill="none">
+    <path d="M-8 92Q217 -33 493 86M-5 118Q221 -9 490 105"/>
+    <path d="M-8 105Q213 -20 493 97" stroke-width="25" stroke-dasharray="4 16"/>
+    <path fill="#76634e" d="M-5 110Q223 -22 485 101V175H440C432 126 363 115 344 176H333C318 54 188 39 162 183H152C137 119 47 122 31 177H-5Z"/>
+    <path d="M156 180C182 36 321 48 339 175M0 119Q222 -10 480 110"/>
+    </g>
+    <g fill="#3e3025"><path d="M190 211H296L279 222H206Z"/>
+    <path d="M205 211L215 194H261L272 211Z" fill="#d3ae78" stroke="#3e3025" stroke-width="3"/>
+    <path d="M219 203H263" stroke="#3e3025" stroke-dasharray="7 5" stroke-width="10"/>
+    <path d="M236 193V181M282 190L312 227" stroke="#3e3025" stroke-width="3"/></g>
+    <path stroke="#524b34" d="M0 23Q52 38 117 0" stroke-width="8" fill="none"/>
+    <path d="M6 25Q9 73 20 111L11 27M19 27Q18 56 34 81L24 27M32 28Q37 76 61 90L37 25M60 23Q58 56 82 78L65 21M72 20Q70 66 91 101L76 17M93 13Q93 53 112 73L99 10M108 5Q106 54 132 81L113 0" fill="#697251"/>
+    </svg><span class="stamp">LIFE<br>BOOK</span></div>"""
+
+
+def route():
+    return """<svg class="route" aria-hidden="true" viewBox="0 0 480 144">
+    <g stroke="#ead7ac" fill="none" stroke-width="2">
+    <path d="M0 32L95 19 165 32 247 10 371 26 480 10M0 71L120 38 160 63 266 41 370 54 480 20M0 115L80 84 162 96 214 76 324 86 480 61M0 139L83 117 192 130 284 99 367 117 482 88"/>
+    <path d="M22 0L11 43 49 91 38 144M94 0L68 55 81 97 112 144M151 0L143 62 191 141M242 0L202 76 245 144M309 0L286 98 312 144M396 0L371 65 410 144M451 0L429 99 467 144"/>
+    </g><path d="M-4 116C94 120 109 27 180 33S259 148 338 122 421 87 489 78" fill="none" stroke="#98a98e" stroke-width="13"/>
+    <path d="M42 75C106 87 120 0 183 11S275 102 339 88Q368 84 410 49" fill="none" stroke="#b84e30" stroke-width="3" stroke-dasharray="7 8"/>
+    <circle cx="42" cy="75" r="7" fill="#b84e30"/>
+    <path d="M410 51C406 44 393 33 393 23A17 17 0 0 1 427 23C427 32 414 44 410 51Z" fill="#b84e30"/>
+    <circle cx="410" cy="23" r="6" fill="#fff2d0"/>
     </svg>"""
 
 
 def river():
-    ripples = []
-    for i in range(38):
-        x, y = (i * 211 + 25) % 606, 260 + (i * 47) % 139
-        ripples.append(f'<path d="M{x} {y}h{12 + i * 7 % 103}"/>')
-    return """<svg class="river" aria-hidden="true" viewBox="0 0 600 440" preserveAspectRatio="xMidYMax slice">
-    <circle cx="388" cy="148" r="79" fill="#edb66e"/>
-    <g fill="none" stroke="#f7dfaf" stroke-width="1.25">
-      <path d="M97 104h202m-99-10h110m94 31h126m-70-9h93M85 111h170" opacity=".52"/>
-      <path d="M185 42q11 0 17 10 1-11 15-17m13 28q7 0 13 7 1-8 11-11m11-32q5-1 11 6 2-7 9-9" stroke-width="2.5"/>
-    </g>
-    <path fill="#bdc7a8" d="M0 215Q67 136 137 167t133-2q51-42 107 5t110-16q68-61 113-39v180H0Z"/>
-    <path fill="#7caa97" d="M0 106q62 9 101 54t115 42 141 2q99 4 148-38t95-23v162H0Z"/>
-    <path fill="#397b73" d="M0 151q44-13 125 50t194 24q39-22 137-15t144-45v140H0Z"/>
-    <path fill="#e9d7aa" d="M0 240h600v200H0z"/>
-    <path fill="#9fbbae" d="M0 247h448l-63 11 109 10-154 18 145 4-83 20 65 36H0Z"/>
-    <path fill="#518c82" d="M0 250h267l-97 17 119 6-207 11 137 19-26 39 323-2v100H0Z"/>
-    <path fill="#245d57" d="M0 183q103 35 166 35t96 28H0ZM600 190q-31 31-95 37t-80 17h175Z"/>
-    <g stroke="#f6e8c8" fill="none" stroke-width="1.35" opacity=".7">""" + "".join(ripples) + """</g>
-    <g fill="#153f3d">
-      <path d="M0 273q95 49 183 51 43 2 120 33L0 391ZM600 253q-39 18-45 32l-56 10-57 32 158 43Z"/>
-      <path d="M0 371q167-56 245-21t189-15Q551 278 600 303v137H0Z"/>
-      <path d="m31 308 13-128 11 128m5-3 11-84 9 91m411 11 13-91 10 85m-4 0 19-136 12 125m9-12 16-163 19 155Z"/>
-    </g>
-    <g fill="#113533">
-      <path d="M0 350q95-42 178 8t201 14q131-58 221-35v110H0Z"/>
-      <path d="m16 366 21-159 12 159m12 2 18-135 12 135m7-5 8-101 14 107m370 21 14-99 10 102m13-18 15-119 13 123m17 0 15-183 14 175Z"/>
-    </g>
-    <g transform="translate(304 251)"><path d="m-27 39 36 12 46-11-22 19H-7Z" fill="#143f3f"/>
-      <path d="M8 46V-13L-22 39Z" fill="#fff7db"/><path d="M12 3v43l27-6Z" fill="#ba593e"/>
-      <path d="M10-15v65M-12 63h53m-45 6h31" stroke="#18403d" stroke-width="1.7"/></g>
-    <path d="M48 403h221m60 0h223" stroke="#d2b982" stroke-width="1"/>
-    <path d="m283 403 17-7 17 7-17 7Z" fill="#d2b982"/>
-    </svg>"""
+    """The family anthology and private autobiography share this cover illustration."""
+    return postcard() + route()
 
 
 CSS = """
-:root{color-scheme:light;--ink:#193d39;--gold:#9e603a;--paper:#fffdf4;--rule:#d9d1bb;
+:root{color-scheme:light;--ink:#4b3729;--gold:#a04527;--paper:#fbefd0;--rule:#dcc79f;
 --song:'Songti SC','STSong','Noto Serif CJK SC','Source Han Serif SC',SimSun,serif;
 --sans:'PingFang SC','Microsoft YaHei',system-ui,sans-serif;--roman:'Iowan Old Style',Baskerville,Georgia,serif}
 *{box-sizing:border-box}
-body{margin:0;background:#e3e1d7;color:var(--ink);font-family:var(--song);overflow-wrap:anywhere}
+body{margin:0;background:#cfaa78;color:var(--ink);font-family:var(--song);overflow-wrap:anywhere}
 main{width:min(1080px,calc(100% - 88px));margin:42px auto 64px}
 a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid #ba7245;outline-offset:4px}
 h1,h2,h3,p,ol,li{margin:0;padding:0}ol{list-style:none}
-.spread{position:relative;display:grid;grid-template-columns:1fr 1fr;margin:0 0 40px;
-background:var(--paper);box-shadow:0 17px 40px #172e2723,0 4px 5px #513a241a,0 2px #e6dfc9,0 4px #fffaf0}
+.spread{position:relative;display:grid;grid-template-columns:1fr 1fr;margin:0 0 40px;border:13px solid #795232;
+border-radius:25px;background:var(--paper);box-shadow:0 13px 24px #59311459,inset 0 -4px #d1b381}
 .spread>*{min-width:0}
 .spread:after{content:'';pointer-events:none;position:absolute;inset:0;
-background:linear-gradient(90deg,transparent 46%,#402d1110 49.3%,#0c180e33 49.94%,#fff8d519 50%,#67543420 50.2%,transparent 53%)}
-.cover,.contents{min-height:692px}
-.cover{position:relative;overflow:hidden;text-align:center;background:#153f3d;color:#fff4d6;isolation:isolate;
-display:flex;flex-direction:column;align-items:center}
-.cover:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;
-background:linear-gradient(90deg,#011b1944,transparent 2.4%,#06181750 3%,#fffdd112 3.7%,transparent 5%),
-repeating-linear-gradient(95deg,#fff0b606 0,#fff0b606 1px,transparent 1px,transparent 4px)}
+background:linear-gradient(90deg,transparent 46%,#6040192c 49.5%,#42240455 50%,#8b5b2422 50.5%,transparent 54%)}
+.spread:before{content:'';position:absolute;top:14px;bottom:14px;left:50%;transform:translateX(-50%);
+width:50px;pointer-events:none;z-index:2;background:
+linear-gradient(transparent 40%,#543925 41%,#a67d54 44%,#c89f70 46%,#936d4c 51%,#533922 56%,transparent 57%) center / 88% 56px repeat-y,
+radial-gradient(circle at 9% 49%,#412714 6%,transparent 10%) center / 100% 56px repeat-y,
+radial-gradient(circle at 91% 49%,#412714 6%,transparent 10%) center / 100% 56px repeat-y;
+filter:drop-shadow(0 2px 1px #51311977)}
+.cover,.contents{min-height:650px}
+.cover{display:flex;flex-direction:column;align-items:center;text-align:center;padding:41px 10% 23px}
 .brand{font:21px var(--roman);letter-spacing:-.45px;white-space:nowrap}
-.brand b{font-weight:650}.brand i{font-weight:400}
-.cover .brand{margin-top:55px;color:#ecd7a3}
-.cover .tag{font:12px var(--sans);letter-spacing:6px;padding-left:6px;margin:41px 0 14px;color:#f2d799}
-.cover h1{font-size:clamp(38px,4.4vw,55px);font-weight:600;line-height:1.36;letter-spacing:.1em;padding-left:.1em;
-width:88%;text-wrap:balance}.cover h1.long{font-size:31px;letter-spacing:.03em}
-.byline{font-size:17px;font-weight:500;letter-spacing:4px;margin:24px 0 0;max-width:85%}
-.river{display:block;width:100%;margin-top:auto}
-.contents,.leaf{padding:54px clamp(30px,4.4vw,65px) 40px;display:flex;flex-direction:column}
-.running,.folio{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#67746a;
+.brand b{font-weight:650}.brand i{font-weight:600}
+.cover .brand{align-self:flex-start;color:#6d4029}
+.cover .tag{font:italic 15px var(--roman);letter-spacing:2px;align-self:flex-end;margin:-21px 0 42px;color:var(--gold)}
+.cover h1{font-size:clamp(32px,3.8vw,48px);font-weight:600;line-height:1.36;letter-spacing:.1em;padding-left:.1em;
+width:100%;text-wrap:balance}.cover h1.long{font-size:28px;letter-spacing:.03em}
+.byline{font-size:18px;color:var(--gold);letter-spacing:3px;margin-top:10px;max-width:90%}
+.snapshot,.picture{position:relative;background:#fffbef;box-shadow:0 3px 7px #4f331f38;
+padding:3% 3% 7%;width:94%;transform:rotate(-4deg);margin:38px auto 0}
+.snapshot:before,.picture:before{content:'';position:absolute;left:31%;top:-5%;width:35%;height:12%;background:#c9ac69a8;transform:rotate(-5deg)}
+.snapshot svg,.route,.picture svg{width:100%;display:block}
+.stamp{position:absolute;right:-6%;bottom:-8%;display:grid;place-items:center;width:24%;aspect-ratio:1;
+border:4px double;border-radius:50%;color:#a34227;transform:rotate(14deg);font:bold 13px/1.15 var(--roman);
+letter-spacing:.13em;background:#fbefd0d9}
+.route{margin:auto 0 0;padding-top:30px}
+.contents,.leaf{position:relative;padding:54px clamp(34px,4.4vw,65px) 40px;display:flex;flex-direction:column}
+.contents:before{content:'';position:absolute;top:0;right:11%;width:22px;height:39px;
+background:#ae482d;border-bottom:6px solid #dcad76}
+.running,.folio{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#795639;
 font:12px var(--sans);letter-spacing:2px}
 .running{border-bottom:1px solid var(--rule);padding:0 0 13px}
 .running .brand{font-size:16px;letter-spacing:-.15px}
 .contents h2{font-size:35px;letter-spacing:.2em;margin:24px 0 14px;font-weight:600}
 .toc{display:grid;align-items:baseline;grid-template-columns:32px minmax(0,1fr) auto;
-gap:6px;padding:14px 0;border-bottom:1px solid var(--rule);transition:color .2s}
-.toc:hover,.folio a:hover,.next a:hover{color:#b15c32}
+gap:6px;padding:12px 0;border-bottom:1px solid var(--rule);transition:color .2s}
+.toc:hover,.folio a:hover,.next a:hover{color:#96391d}
 .toc .num,.pageno{color:var(--gold);font:italic 17px var(--roman);letter-spacing:.5px}
 .toc strong{font-size:20px;line-height:1.45;font-weight:600;letter-spacing:1px}
-.toc small{font:12px/1.6 var(--sans);letter-spacing:1px;color:#72685a;text-align:right}
+.toc small{font:12px/1.6 var(--sans);letter-spacing:1px;color:#725f48;text-align:right}
 .contents li:last-child .toc{border:0}
-.contents .folio{margin-top:auto;padding-top:24px}.folio a{padding:7px 0}
+.contents .folio{margin-top:auto;padding-top:34px;display:block}
+.ticket{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 7%;letter-spacing:.05em;
+background:#e9ae88;color:#512d1e;border:1px solid #af6c44;outline:1px solid #af6c44;outline-offset:-6px;
+box-shadow:0 3px 5px #50322228;transform:rotate(1.7deg);font:15px/1.6 var(--song)}
+.ticket span{border-left:1px dashed #915534;padding:18px 0 18px 7%}
+.folio a{padding:7px 0}.folio .ticket{padding:2px 7%}
 .empty{margin:65px 0 25px;font-size:19px;line-height:2}
-.empty-note{font:14px/2 var(--sans);color:#6b6a5e}
+.empty-note{font:14px/2 var(--sans);color:#6b5440}
 .chapter{scroll-margin-top:23px;min-height:530px}
-.front{background:#f5f1e3;text-align:center}
-.front-inner{position:sticky;top:0;min-height:530px;padding:97px 8% 52px;
+.front{text-align:center}
+.front-inner{position:sticky;top:0;min-height:530px;padding:72px 9% 52px;
 display:flex;align-items:center;flex-direction:column;justify-content:center}
 .chapter-no{color:var(--gold);font-size:15px;letter-spacing:5px;padding-left:5px}
 .front h2{font-size:clamp(30px,3.1vw,40px);font-weight:600;line-height:1.5;letter-spacing:.09em;margin-top:14px}
-.scene{width:90%;display:block;margin:42px auto 12px}
+.picture{margin:37px auto 18px;transform:rotate(-2.25deg)}
 .subjects{margin:23px 0 6px;font:14px/2.2 var(--song);letter-spacing:1px;
 color:#67553b;text-wrap:balance}
 .subjects a{white-space:nowrap;padding:6px 0;border-bottom:1px solid #cebea0}
 .subjects a:hover{color:#a14325;border-color:currentColor}
 .body section{scroll-margin-top:48px}.body section:target h3{color:#984320}
 .body section:target h3:before{content:'◆';font:11px var(--song);margin-right:9px;vertical-align:middle}
-.leaf{background:#fffdf6;line-break:strict}
+.leaf{border-radius:0 12px 12px 0;background:#fff6df;line-break:strict}
 .body{padding:5px 0 27px}
 h3{color:var(--gold);font:600 20px/1.5 var(--song);letter-spacing:.08em;margin:25px 0 10px;break-after:avoid}
-.prose{font:18px/1.98 var(--song);color:#283731;text-align:justify;white-space:pre-wrap;unicode-bidi:plaintext;
+.prose{font:18px/2.1 var(--song);color:#402e22;text-align:justify;white-space:pre-wrap;unicode-bidi:plaintext;
+background:repeating-linear-gradient(transparent 0 calc(2.1em - 1px),#b0935638 calc(2.1em - 1px) 2.1em);
 hanging-punctuation:allow-end;orphans:2;widows:2}
-.prose+.prose{text-indent:2em;margin-top:6px}
+.prose+.prose{text-indent:2em}
 .leaf .folio{border-top:1px solid var(--rule);padding-top:11px;margin-top:auto}
 .tail{letter-spacing:2px;color:var(--gold)}
+/* Let translated headings wrap independently of the chapter number and page fold. */
+html:not(:lang(zh)) .cover .tag{align-self:center;margin:14px 0 20px;letter-spacing:.04em}
+html:not(:lang(zh)) .toc{grid-template-columns:30px minmax(0,1fr);gap:1px 8px;padding-block:8px}
+html:not(:lang(zh)) .toc small{grid-column:2;text-align:start;white-space:normal;letter-spacing:0}
+html:not(:lang(zh)) .toc strong,html:not(:lang(zh)) h2,html:not(:lang(zh)) h3{letter-spacing:.015em}
+html:not(:lang(zh)) .subjects a{white-space:normal}
+html:not(:lang(zh)) .prose{text-align:start}
+html:not(:lang(zh)) .running,html:not(:lang(zh)) .folio{letter-spacing:.025em}
+html:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)){--song:var(--roman);--sans:system-ui,sans-serif}
+h1,.byline{unicode-bidi:plaintext}
+html[dir=rtl] .brand{direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] .contents:before{right:auto;left:11%}
+html[dir=rtl] .ticket span{border:0;border-inline-start:1px dashed #915534;padding:18px 7% 18px 0}
+html[dir=rtl] .leaf{border-radius:12px 0 0 12px}
+html:is(:lang(ar),:lang(hi),:lang(th)) :is(.cover h1,.byline,.front h2,.running,.chapter-no,h3,.folio,.ticket,.ticket span,.subjects,.toc strong,.tag){letter-spacing:normal}
 @media screen and (max-width:980px){main{width:calc(100% - 40px);margin:20px auto}.toc small{display:none}
-.contents,.leaf{padding:37px 32px}.cover,.contents{min-height:614px}.toc{padding:13px 0}.toc strong{font-size:18px}
-.front-inner{min-height:460px}.prose{font-size:17px}}
-@media screen and (max-width:740px){body{background:#f2efe6}main{width:min(100%,600px);margin:0 auto}
-.spread{display:block;box-shadow:none;margin:0 0 14px}.spread:after{display:none}.cover{min-height:0}
-.cover .brand{margin-top:42px}.cover .tag{margin:33px 0 12px}.cover h1{font-size:clamp(32px,8.6vw,46px)}
-.cover h1.long{font-size:26px}.byline{margin-top:16px;font-size:15px}.river{margin-top:19px}
-.contents{min-height:0;padding:35px 7%}.toc small{display:block;font-size:11px;letter-spacing:0}.contents h2{font-size:28px}
-.toc{grid-template-columns:26px minmax(0,1fr) auto}.toc strong{font-size:18px;letter-spacing:0}
-.chapter,.front-inner{min-height:0}.front-inner{padding:53px 5% 27px;position:static}.scene{width:76%;max-width:310px;margin:16px auto 0}
-.front h2{font-size:31px;margin-top:9px}.leaf{padding:24px 7% 20px}.leaf .running{display:none}
-h3{margin:18px 0 11px}.prose{font-size:18px;line-height:1.92}.running,.folio{letter-spacing:1px}}
-@media screen and (max-width:390px){.toc{grid-template-columns:24px minmax(0,1fr)}.toc small{grid-column:2;text-align:left}}
+.contents,.leaf{padding:47px 33px 35px}.cover,.contents{min-height:550px}.toc strong{font-size:18px}
+.front-inner{min-height:460px}.prose{font-size:17px}.spread:before{width:35px}.stamp{font-size:11px}}
+@media screen and (max-width:740px){main{width:min(100%,600px);margin:0 auto}
+.spread{display:block;box-shadow:none;border-width:7px;border-radius:12px;margin:0 0 14px}.spread:after,.spread:before{display:none}
+.cover{min-height:0;padding:33px 8% 0}.cover .tag{margin-bottom:37px}.cover h1{font-size:clamp(32px,8.6vw,46px)}
+.cover h1.long{font-size:26px}.byline{margin-top:16px;font-size:15px}.route{max-width:405px}
+.contents{min-height:0;padding:42px 7%}.toc small{display:block;font-size:11px;letter-spacing:0}.contents h2{font-size:28px}
+.contents:before{height:27px}.toc{grid-template-columns:26px minmax(0,1fr) auto}.toc strong{font-size:18px;letter-spacing:0}
+.chapter,.front-inner{min-height:0}.front-inner{padding:48px 6% 24px;position:static}.picture{max-width:340px;margin-top:30px}
+.front h2{font-size:31px;margin-top:9px}.leaf{padding:24px 7% 20px;border-radius:0}.leaf .running{display:none}
+h3{margin:18px 0 11px}.running,.folio{letter-spacing:1px}.stamp{font-size:clamp(10px,3vw,14px)}}
+@media screen and (max-width:390px){.toc{grid-template-columns:24px minmax(0,1fr)}.toc small{grid-column:2;text-align:left}
+.ticket{font-size:14px}.cover .brand{font-size:17px}.cover .tag{margin-top:-19px}}
 @media print{@page{size:A5;margin:15mm 15mm 16mm}body,main{width:100%;margin:0;background:white}
-*{print-color-adjust:exact;-webkit-print-color-adjust:exact} .spread{display:block;box-shadow:none;margin:0}
-.spread:after,.leaf .running,.folio,.subjects,.cover:before,.body section:target h3:before{display:none}
-.cover,.contents{min-height:0;break-after:page}.river{flex-shrink:0}
-.cover .tag{margin:36px 0 12px}.cover h1{font-size:34px}.cover h1.long{font-size:25px}
-.river{margin-top:40px}.contents,.leaf{padding:0;background:white}.chapter{min-height:0;break-before:page}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.spread{display:block;box-shadow:none;margin:0;background:white;border:0}
+.spread:after,.spread:before,.leaf .running,.folio,.subjects,.contents:before,.body section:target h3:before{display:none}
+.cover,.contents{min-height:0;break-after:page}.cover{padding:24px 10% 0}
+.cover .tag{margin-bottom:28px}.cover h1{font-size:34px}.cover h1.long{font-size:24px}
+.snapshot{width:85%;margin-top:28px}.stamp{font-size:10px}.route{width:85%;padding-top:22px}
+.contents,.leaf{padding:0;background:white}.chapter{min-height:0;break-before:page}
 .front,.front-inner{break-inside:avoid;background:white}.front-inner{position:static;min-height:0;padding:10px 0 0}
-.front h2{margin-top:6px;font-size:27px}.scene{width:45%;margin:4px auto}.prose{font-size:12pt;line-height:1.8}
-.toc{padding:12px 0}h3{font-size:14pt}.body{padding:0}}
+.front h2{margin-top:6px;font-size:27px}.picture{width:50%;margin:15px auto}
+.prose{font-size:12pt;line-height:1.8;background:none}
+.toc{padding:10px 0}h3{font-size:14pt}.body{padding:0}}
 """
 
 
@@ -227,52 +271,64 @@ def fragment(chapter, section):
     return f"{chapter.key}-{code}"
 
 
-def render(chapters, title=DEFAULT_TITLE, author=""):
+def render(chapters, title=None, author="", lang="en"):
     """One document, no external links or scripts. Only titles and approved prose."""
+    lang = locale(lang)
+    ui = LABELS[lang]
+    if title is None:
+        title = ui.life
+    next_arrow = "←" if lang == "ar" else "→"
+
+    def chapter_name(ch):
+        return escape(CHAPTERS[lang].get(ch.key, ch.title))
+
+    def topic_name(section):
+        return TOPICS[lang].get(section.title, section.title)
+
     label = escape(title)
     byline = f'<p class="byline">{escape(author)}</p>' if author else ""
     size = ' class="long"' if len(title) > 7 else ""
-    output = ["""<!doctype html>
-<html lang="zh-CN" translate="no"><head><meta charset="utf-8">
+    output = [html_open(lang), """
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>""" + label + " · Tecillas mylifebook</title><style>", CSS, "</style></head><body><main>",
               '<div class="spread opening" id="cover"><header class="cover">',
-              BRAND, '<p class="tag">自传</p>', f'<h1{size}>{label}</h1>', byline, river(),
-              '</header><nav id="contents" class="contents" aria-label="本书目录">',
-              f'<div class="running">{BRAND}<span>自传</span></div><h2>目录</h2>']
+              BRAND, f'<p class="tag">{ui.memoir}</p>', f'<h1{size}>{label}</h1>', byline, river(),
+              f'</header><nav id="contents" class="contents" aria-label="{ui.contents}">',
+              f'<div class="running">{BRAND}<span>{ui.memoir}</span></div><h2>{ui.contents}</h2>']
     if not chapters:
-        output.extend(['<p class="empty">这本书里还没有内容。</p>',
-                       '<p class="empty-note">在已接入的聊天里说一件自己的事，末尾加上 -t 再发送。重新打开这本书，就能看到保存的故事。</p>'])
+        output.extend([f'<p class="empty">{ui.empty}</p>', f'<p class="empty-note">{ui.hint}</p>'])
     else:
         output.append("<ol>")
         for i, chapter in enumerate(chapters, 1):
-            sub = " · ".join(section.title for section in chapter.sections[:2])
+            sub = " · ".join(topic_name(section) for section in chapter.sections[:2])
             output.append(f'<li><a class="toc" href="#{chapter.key}"><span class="num">{i:02}</span>'
-                          f'<strong>{escape(chapter.title)}</strong><small>{escape(sub)}</small></a></li>')
+                          f'<strong>{chapter_name(chapter)}</strong><small>{escape(sub)}</small></a></li>')
         output.append('</ol>')
-        output.append(f'<div class="folio"><a href="#{chapters[0].key}">从第一章读起　→</a><span>卷首</span></div>')
+        topic_count = sum(len(chapter.sections) for chapter in chapters)
+        output.append(f'<div class="folio"><a class="ticket" href="#{chapters[0].key}">'
+                      f'{count(lang, "chapters", len(chapters))} · {count(lang, "topics", topic_count)}<span>{ui.start}　{next_arrow}</span></a></div>')
     output.append("</nav></div>")
     for i, chapter in enumerate(chapters, 1):
-        number = "第" + NUMBERS[i-1] + "章"
+        number = ui.chapter_no.format(NUMBERS[i-1] if lang.startswith("zh") else i)
         subjects = ""
         if len(chapter.sections) > 1:
-            links = [f'<a href="#{fragment(chapter, section)}">{escape(section.title)}</a>'
+            links = [f'<a href="#{fragment(chapter, section)}">{escape(topic_name(section))}</a>'
                      for section in chapter.sections]
-            subjects = '<nav class="subjects" aria-label="本章主题">' + "　·　".join(links) + "</nav>"
+            subjects = f'<nav class="subjects" aria-label="{ui.topics}">' + "　·　".join(links) + "</nav>"
         output.append(f'<article class="spread chapter" id="{chapter.key}">'
                       f'<header class="front"><div class="front-inner"><p class="chapter-no">{number}</p>'
-                      f'<h2>{escape(chapter.title)}</h2>{scene(chapter.key)}{subjects}</div></header>'
+                      f'<h2>{chapter_name(chapter)}</h2>{scene(chapter.key)}{subjects}</div></header>'
                       f'<div class="leaf"><div class="running">{BRAND}<span class="pageno">{i:02}</span></div>'
                       '<div class="body">')
         for section in chapter.sections:
-            output.append(f'<section id="{fragment(chapter, section)}"><h3>{escape(section.title)}</h3>')
+            output.append(f'<section id="{fragment(chapter, section)}"><h3>{escape(topic_name(section))}</h3>')
             for paragraph in section.paragraphs:
                 output.append(f'<p class="prose">{escape(paragraph, quote=False)}</p>')
             output.append("</section>")
-        more = (f'<a href="#{chapters[i].key}">下一章　→</a>' if i < len(chapters)
-                else '<a class="tail" href="#cover">回到封面　↑</a>')
-        output.append(f'</div><footer class="folio"><a href="#contents">目录</a>{more}</footer></div></article>')
+        more = (f'<a href="#{chapters[i].key}">{ui.next_chapter}　{next_arrow}</a>' if i < len(chapters)
+                else f'<a class="tail" href="#cover">{ui.cover}　↑</a>')
+        output.append(f'</div><footer class="folio"><a href="#contents">{ui.contents}</a>{more}</footer></div></article>')
     output.append("</main></body></html>")
     return "\n".join(output)

@@ -1,0 +1,2092 @@
+{
+  "en": {
+    "family-radio": [
+      "You can record ten seconds at home. Where do you put the mic?",
+      "In the kitchen, to catch the sounds of cooking",
+      "At the table, to catch a familiar turn of phrase",
+      "By the window, to catch the sounds of our street"
+    ],
+    "photo-back": [
+      "One line fits on the back of an old photo. What do you write?",
+      "Everyone’s nicknames",
+      "What someone said right before the shutter clicked",
+      "What the place looks like now"
+    ],
+    "kitchen-note": [
+      "What note would you add to a family recipe?",
+      "The one spice you can’t swap out",
+      "How much “a little” actually means",
+      "When we usually make it"
+    ],
+    "plot-twist": [
+      "Something absurd just happened. How do you tell a friend?",
+      "You’ll never guess what happened next.",
+      "Here, look at this photo first.",
+      "It all started when I left the house."
+    ],
+    "first-day-note": [
+      "A friend has opening-night jitters. What do you text?",
+      "I’ll be in the front row. Just talk to me.",
+      "Want to run through your first two lines?",
+      "Find me afterward. Dinner’s on me."
+    ],
+    "museum-caption": [
+      "Your chipped mug gets a museum label. What does it say?",
+      "Still on duty. No plans to retire.",
+      "The chip is right where my hand isn’t.",
+      "Want the story? Fill it up first."
+    ],
+    "teach-one-trick": [
+      "You have a minute to teach a trick. Where do you start?",
+      "Show the move that matters most",
+      "Let them try and offer pointers",
+      "Compare two finished examples"
+    ],
+    "old-neighborhood": [
+      "A friend moves to your old neighborhood. What do you map?",
+      "A place to get a hot meal late at night",
+      "A shortcut that works even in the rain",
+      "A bench for a ten-minute breather"
+    ],
+    "handwritten-manual": [
+      "You’re passing on a favorite tool. What tip goes with it?",
+      "How it sounds when it’s working properly",
+      "Which part they can replace themselves",
+      "The little feature I use most"
+    ],
+    "cafe-budget": [
+      "Your pop-up café opens tonight. Where’s the last dollar going?",
+      "A drink you can only order tonight",
+      "Comfier chairs so people stay awhile",
+      "A group photo for each table to take home"
+    ],
+    "one-workshop": [
+      "Which weekend workshop would you sign up for on the spot?",
+      "One where I make something I’ve wanted for ages",
+      "One taught by someone I admire",
+      "One I can take with a friend I rarely see"
+    ],
+    "project-hour": [
+      "Your project debuts tomorrow. How do you use the last hour?",
+      "Watch someone try it and see where they get stuck",
+      "Fine-tune my favorite detail",
+      "Practice explaining it in three sentences"
+    ],
+    "empty-afternoon": [
+      "Two free hours in a new city. Where do you go?",
+      "The bustling market around the corner",
+      "That little shop I bookmarked before the trip",
+      "A window seat to watch the street"
+    ],
+    "postcard-space": [
+      "You can bring home one pocket-sized souvenir. Which one?",
+      "A ticket with the day’s route on the back",
+      "Something local I’ll use every day",
+      "A postcard from a travel companion"
+    ],
+    "train-seat": [
+      "Three hours on a train by yourself. Pick one seat preference.",
+      "A window for the view",
+      "An aisle so I can stretch my legs",
+      "The quiet car for a book or a nap"
+    ],
+    "soundtrack": [
+      "Which moment at home deserves its own theme song?",
+      "Opening the curtains in the morning",
+      "The first sizzle in the pan",
+      "Just before I switch off the last light"
+    ],
+    "spare-chair": [
+      "Friends arrive in ten minutes. What do you get ready first?",
+      "A pot of tea for when they walk in",
+      "Chairs in a circle so we can talk",
+      "A song to play when everyone’s here"
+    ],
+    "five-free-minutes": [
+      "The kettle takes five minutes. What do you do while you wait?",
+      "Look outside to see what’s happening",
+      "Play a song I can finish in time",
+      "Put away the things I just used"
+    ]
+  },
+  "zh-TW": {
+    "family-radio": [
+      "錄下家裡的十秒鐘，你想把麥克風放在哪裡？",
+      "廚房裡，錄下做菜的聲音",
+      "餐桌旁，錄下一句熟悉的口頭禪",
+      "窗邊，錄下每天聽見的街聲"
+    ],
+    "photo-back": [
+      "老照片背面只夠寫一行，你會寫什麼？",
+      "照片裡每個人的小名",
+      "按下快門前有人說的那句話",
+      "拍照的地方後來變成什麼樣"
+    ],
+    "kitchen-note": [
+      "要給家常菜的食譜加張便條，你會寫什麼？",
+      "哪種調味料換了就走味",
+      "做菜的人說的「差不多」到底是多少",
+      "家裡通常在哪些日子做這道菜"
+    ],
+    "plot-twist": [
+      "剛遇到一件超扯的小事，傳訊息給朋友，你會怎麼開頭？",
+      "你一定猜不到後來發生什麼事。",
+      "先給你看張現場照片。",
+      "事情得從我出門那一刻說起。"
+    ],
+    "first-day-note": [
+      "朋友第一次上台有點緊張，你會傳什麼訊息？",
+      "我坐第一排，你就當作在跟我聊天。",
+      "開頭兩句要不要先跟我練一次？",
+      "下台來找我，我們去吃頓好的。"
+    ],
+    "museum-caption": [
+      "家裡的博物館要展出你那個掉漆的杯子，說明牌上會寫什麼？",
+      "天天值班，暫時不打算退休。",
+      "缺口剛好在我握杯子的另一邊。",
+      "想聽故事？先幫我倒杯水。"
+    ],
+    "teach-one-trick": [
+      "只有一分鐘教朋友一件拿手的事，你會怎麼開始？",
+      "先示範最關鍵的動作",
+      "讓對方先試，我在旁邊提醒",
+      "拿兩件成品指出差別"
+    ],
+    "old-neighborhood": [
+      "朋友搬到你熟悉的社區，你會先在地圖上標哪裡？",
+      "晚歸也能吃到熱飯的小店",
+      "下雨也能走的捷徑",
+      "坐十分鐘就能喘口氣的長椅"
+    ],
+    "handwritten-manual": [
+      "常用的老物件要交給別人，你會在說明書上補什麼？",
+      "什麼聲音代表運作正常",
+      "哪個零件壞了可以自己換",
+      "哪個不起眼的小功能最常用"
+    ],
+    "cafe-budget": [
+      "和好友開一晚限定咖啡店，最後一筆預算要花在哪裡？",
+      "調一杯今晚限定的特飲",
+      "換更舒服的椅子，讓大家多坐一會兒",
+      "幫每桌拍張可以帶回家的合照"
+    ],
+    "one-workshop": [
+      "哪一種週末手作課會讓你立刻報名？",
+      "能做出一直想用的東西",
+      "能跟欣賞已久的老師學習",
+      "能約難得見面的朋友一起去"
+    ],
+    "project-hour": [
+      "作品明天就要亮相，最後一小時你想做什麼？",
+      "找個人試用，看看哪裡會卡住",
+      "再琢磨最在意的細節",
+      "練習用三句話講清楚"
+    ],
+    "empty-afternoon": [
+      "在陌生城市突然空出兩小時，你會去哪裡？",
+      "轉角熱鬧的市場",
+      "出發前收藏的那家小店",
+      "找個窗邊座位慢慢看街景"
+    ],
+    "postcard-space": [
+      "只能帶回一件巴掌大的紀念品，你會選哪個？",
+      "背面寫滿當天路線的車票",
+      "每天都能用的在地小物",
+      "旅伴寫給我的明信片"
+    ],
+    "train-seat": [
+      "獨自搭三小時火車，只能選一項座位偏好，你會選哪個？",
+      "靠窗看風景",
+      "靠走道方便起身走動",
+      "安靜車廂，安心看書或睡覺"
+    ],
+    "soundtrack": [
+      "家裡哪個日常片刻最適合配上主題曲？",
+      "早上拉開窗簾時",
+      "鍋裡傳來第一聲滋滋響時",
+      "晚上關掉最後一盞燈前"
+    ],
+    "spare-chair": [
+      "朋友十分鐘後到家裡聚會，你會先準備什麼？",
+      "泡一壺進門就能喝的茶",
+      "把椅子圍成一圈方便聊天",
+      "挑一首人到齊時播放的歌"
+    ],
+    "five-free-minutes": [
+      "水還有五分鐘才燒開，你會做什麼？",
+      "去窗邊看看樓下的動靜",
+      "播一首剛好能聽完的歌",
+      "順手把剛用過的東西歸位"
+    ]
+  },
+  "es": {
+    "family-radio": [
+      "¿Dónde grabarías diez segundos de tu casa?",
+      "En la cocina, mientras se prepara la comida",
+      "En la mesa, para captar una frase de siempre",
+      "En la ventana, para oír la calle"
+    ],
+    "photo-back": [
+      "¿Qué anotarías al dorso de una foto antigua?",
+      "Los apodos de todos",
+      "Lo que alguien dijo justo antes de la foto",
+      "Cómo ha cambiado el lugar"
+    ],
+    "kitchen-note": [
+      "¿Qué añadirías a una receta familiar?",
+      "El condimento que no se puede sustituir",
+      "Cuánto es exactamente «un poquito»",
+      "En qué ocasiones la preparamos"
+    ],
+    "plot-twist": [
+      "Te acaba de pasar algo absurdo. ¿Cómo lo cuentas?",
+      "No adivinas lo que pasó después.",
+      "Mira primero esta foto.",
+      "Todo empezó cuando salí de casa."
+    ],
+    "first-day-note": [
+      "Una amiga debuta en el escenario. ¿Qué mensaje le mandas?",
+      "Estoy en primera fila. Imagina que hablas conmigo.",
+      "¿Ensayamos las dos primeras frases?",
+      "Al salir vamos a cenar algo rico."
+    ],
+    "museum-caption": [
+      "Tu taza desportillada llega al museo. ¿Qué dice la placa?",
+      "En servicio diario, sin planes de jubilación.",
+      "La muesca queda justo al otro lado de mi mano.",
+      "¿Quieres saber su historia? Llénala primero."
+    ],
+    "teach-one-trick": [
+      "Tienes un minuto para enseñar un truco. ¿Cómo empiezas?",
+      "Demuestro el paso clave",
+      "Dejo que lo intente y le doy pistas",
+      "Comparo dos ejemplos terminados"
+    ],
+    "old-neighborhood": [
+      "Alguien se muda a tu barrio. ¿Qué le marcas en el mapa?",
+      "Dónde comer algo caliente a deshora",
+      "Un atajo incluso cuando llueve",
+      "Un banco para tomar un respiro"
+    ],
+    "handwritten-manual": [
+      "Regalas una herramienta muy usada. ¿Qué consejo dejas?",
+      "Cómo suena cuando funciona bien",
+      "Qué pieza se puede cambiar en casa",
+      "La función poco conocida que más uso"
+    ],
+    "cafe-budget": [
+      "Tu café abre una sola noche. ¿En qué gastas lo que queda?",
+      "Una bebida exclusiva",
+      "Sillas más cómodas para alargar la charla",
+      "Una foto de recuerdo para cada mesa"
+    ],
+    "one-workshop": [
+      "¿Qué taller de fin de semana te convence al instante?",
+      "Uno para fabricar algo que siempre he querido",
+      "Una clase con alguien a quien admiro",
+      "Uno para ir con alguien a quien apenas veo"
+    ],
+    "project-hour": [
+      "Mañana estrenas tu proyecto. ¿Qué haces la última hora?",
+      "Observar dónde se atasca alguien al probarlo",
+      "Pulir mi detalle favorito",
+      "Ensayar cómo explicarlo en tres frases"
+    ],
+    "empty-afternoon": [
+      "Dos horas libres en una ciudad nueva. ¿Adónde vas?",
+      "Al animado mercado de la esquina",
+      "A esa tienda que guardé antes del viaje",
+      "A mirar la calle desde una ventana"
+    ],
+    "postcard-space": [
+      "¿Qué recuerdo pequeño traerías de un viaje?",
+      "Un billete con la ruta del día anotada",
+      "Un objeto local de uso diario",
+      "Una postal de quien viajó conmigo"
+    ],
+    "train-seat": [
+      "Viajas tres horas en tren. ¿Qué asiento eliges?",
+      "Ventanilla para ver el paisaje",
+      "Pasillo para estirar las piernas",
+      "Vagón silencioso para leer o dormir"
+    ],
+    "soundtrack": [
+      "¿Qué instante en casa merece su propia canción?",
+      "Al abrir las cortinas por la mañana",
+      "El primer chisporroteo de la sartén",
+      "Antes de apagar la última luz"
+    ],
+    "spare-chair": [
+      "En diez minutos llegan tus amigos. ¿Qué preparas primero?",
+      "Una tetera para recibirlos",
+      "Las sillas en círculo para conversar",
+      "Una canción para cuando estén todos"
+    ],
+    "five-free-minutes": [
+      "El agua tarda cinco minutos en hervir. ¿Qué haces?",
+      "Miro por la ventana",
+      "Escucho una canción entera",
+      "Guardo lo que acabo de usar"
+    ]
+  },
+  "fr": {
+    "family-radio": [
+      "Où enregistrer dix secondes de votre vie à la maison ?",
+      "En cuisine, au son des casseroles",
+      "À table, pour saisir une expression familière",
+      "À la fenêtre, pour le bruit de la rue"
+    ],
+    "photo-back": [
+      "Une ligne au dos d’une vieille photo. Qu’y écrire ?",
+      "Les surnoms de chacun",
+      "La petite phrase juste avant la photo",
+      "Ce que le lieu est devenu"
+    ],
+    "kitchen-note": [
+      "Quel détail ajouter à une recette de famille ?",
+      "L’épice irremplaçable",
+      "La vraie quantité derrière « un peu »",
+      "Les occasions où on la prépare"
+    ],
+    "plot-twist": [
+      "Une aventure insolite à raconter. Par quoi commencer ?",
+      "Tu ne devineras jamais la suite.",
+      "Regarde d’abord cette photo.",
+      "Tout a commencé en sortant de chez moi."
+    ],
+    "first-day-note": [
+      "Un proche a le trac avant sa première. Que lui écrire ?",
+      "Je serai au premier rang. Parle-moi comme d’habitude.",
+      "On répète les deux premières phrases ?",
+      "Après, on va se régaler au resto."
+    ],
+    "museum-caption": [
+      "Votre tasse ébréchée entre au musée. Quelle légende ?",
+      "En service tous les jours, loin de la retraite.",
+      "L’éclat tombe juste à l’opposé de ma main.",
+      "Pour connaître son histoire, remplissez-la d’abord."
+    ],
+    "teach-one-trick": [
+      "Une minute pour enseigner un tour de main. Comment faire ?",
+      "Montrer le geste clé",
+      "Laisser l’autre essayer et le guider",
+      "Comparer deux réalisations"
+    ],
+    "old-neighborhood": [
+      "Un ami s’installe dans votre quartier. Quelle adresse noter ?",
+      "Un endroit où manger chaud même tard",
+      "Un raccourci praticable sous la pluie",
+      "Un banc pour souffler dix minutes"
+    ],
+    "handwritten-manual": [
+      "Vous cédez un vieil outil. Quel conseil laisser ?",
+      "Le bruit qu’il fait quand tout va bien",
+      "La pièce qu’on peut remplacer soi-même",
+      "La fonction discrète qui sert le plus"
+    ],
+    "cafe-budget": [
+      "Votre café ouvre un seul soir. Que financer en dernier ?",
+      "Une boisson unique pour ce soir",
+      "Des chaises où s’attarder",
+      "Une photo souvenir pour chaque table"
+    ],
+    "one-workshop": [
+      "Quel atelier du week-end vous tente sur-le-champ ?",
+      "Fabriquer cet objet dont je rêve",
+      "Apprendre auprès de quelqu’un que j’admire",
+      "Retrouver un ami que je vois peu"
+    ],
+    "project-hour": [
+      "Votre projet sort demain. À quoi consacrer la dernière heure ?",
+      "Regarder où bloque une personne qui le teste",
+      "Peaufiner mon détail préféré",
+      "M’entraîner à le présenter en trois phrases"
+    ],
+    "empty-afternoon": [
+      "Deux heures libres dans une ville inconnue. Où aller ?",
+      "Au marché animé du coin",
+      "Dans la boutique repérée avant le départ",
+      "Près d’une fenêtre pour observer la rue"
+    ],
+    "postcard-space": [
+      "Quel petit souvenir de voyage rapporter ?",
+      "Un billet avec l’itinéraire du jour",
+      "Un objet local utile au quotidien",
+      "Une carte écrite par mon compagnon de voyage"
+    ],
+    "train-seat": [
+      "Trois heures de train en solo. Quelle place choisir ?",
+      "Côté fenêtre pour le paysage",
+      "Côté couloir pour me dégourdir les jambes",
+      "En voiture calme pour lire ou dormir"
+    ],
+    "soundtrack": [
+      "Quel instant chez vous mérite son propre générique ?",
+      "L’ouverture des rideaux le matin",
+      "Le premier grésillement dans la poêle",
+      "Juste avant d’éteindre la dernière lampe"
+    ],
+    "spare-chair": [
+      "Vos amis arrivent dans dix minutes. Que préparer en premier ?",
+      "Du thé pour les accueillir",
+      "Des chaises en cercle pour discuter",
+      "Une chanson à lancer une fois tout le monde là"
+    ],
+    "five-free-minutes": [
+      "L’eau bout dans cinq minutes. Que faire en attendant ?",
+      "Regarder par la fenêtre",
+      "Écouter une chanson entière",
+      "Ranger ce que je viens d’utiliser"
+    ]
+  },
+  "de": {
+    "family-radio": [
+      "Wo würdest du zehn Sekunden deines Zuhauses aufnehmen?",
+      "In der Küche beim Kochen",
+      "Am Tisch für einen vertrauten Spruch",
+      "Am Fenster für die Geräusche der Straße"
+    ],
+    "photo-back": [
+      "Eine Zeile auf der Rückseite eines alten Fotos. Was steht da?",
+      "Die Spitznamen aller Personen",
+      "Der Satz kurz vor dem Auslösen",
+      "Wie der Ort heute aussieht"
+    ],
+    "kitchen-note": [
+      "Was würdest du zu einem Familienrezept notieren?",
+      "Das eine unersetzliche Gewürz",
+      "Wie viel „ein bisschen“ wirklich ist",
+      "Wann es das bei uns gibt"
+    ],
+    "plot-twist": [
+      "Dir ist etwas Skurriles passiert. Wie fängst du an?",
+      "Du errätst nie, was dann passiert ist.",
+      "Schau dir erst mal dieses Foto an.",
+      "Es fing an, als ich aus dem Haus ging."
+    ],
+    "first-day-note": [
+      "Jemand hat vor dem ersten Auftritt Lampenfieber. Deine SMS?",
+      "Ich sitze ganz vorn. Sprich einfach mit mir.",
+      "Wollen wir die ersten zwei Sätze üben?",
+      "Danach gehen wir lecker essen."
+    ],
+    "museum-caption": [
+      "Deine angeschlagene Tasse kommt ins Museum. Was steht dabei?",
+      "Täglich im Dienst. Keine Rente in Sicht.",
+      "Die Macke ist genau gegenüber meiner Hand.",
+      "Du willst die Geschichte hören? Erst mal nachfüllen."
+    ],
+    "teach-one-trick": [
+      "Eine Minute für einen Trick. Wie zeigst du ihn jemandem?",
+      "Den wichtigsten Handgriff vormachen",
+      "Ausprobieren lassen und Tipps geben",
+      "Zwei fertige Beispiele vergleichen"
+    ],
+    "old-neighborhood": [
+      "Jemand zieht in deine Gegend. Was markierst du auf der Karte?",
+      "Ein Lokal mit warmer Küche bis spätabends",
+      "Eine Abkürzung, die auch bei Regen geht",
+      "Eine Bank zum Durchatmen"
+    ],
+    "handwritten-manual": [
+      "Du gibst ein altes Werkzeug weiter. Welchen Tipp gibst du mit?",
+      "Wie es klingt, wenn es richtig läuft",
+      "Welches Teil man selbst austauschen kann",
+      "Die unscheinbare Funktion, die ich am meisten nutze"
+    ],
+    "cafe-budget": [
+      "Ein Café für einen Abend. Wofür gibst du das letzte Geld aus?",
+      "Ein Getränk nur für heute Abend",
+      "Bequemere Stühle zum Verweilen",
+      "Ein Gruppenfoto für jeden Tisch"
+    ],
+    "one-workshop": [
+      "Für welchen Wochenendkurs meldest du dich sofort an?",
+      "Etwas bauen, das ich schon lange haben will",
+      "Bei jemandem lernen, den ich bewundere",
+      "Mit jemandem hingehen, den ich selten sehe"
+    ],
+    "project-hour": [
+      "Morgen stellst du dein Projekt vor. Wofür die letzte Stunde?",
+      "Beobachten, wo jemand beim Testen hängen bleibt",
+      "An meinem Lieblingsdetail feilen",
+      "Eine Erklärung in drei Sätzen üben"
+    ],
+    "empty-afternoon": [
+      "Zwei freie Stunden in einer fremden Stadt. Wohin geht’s?",
+      "Auf den belebten Markt um die Ecke",
+      "In den vorab gespeicherten kleinen Laden",
+      "An einen Fensterplatz mit Blick auf die Straße"
+    ],
+    "postcard-space": [
+      "Welches kleine Andenken nimmst du mit?",
+      "Eine Fahrkarte mit der Tagesroute",
+      "Etwas aus dem Ort für den täglichen Gebrauch",
+      "Eine Postkarte von meiner Reisebegleitung"
+    ],
+    "train-seat": [
+      "Drei Stunden allein im Zug. Welcher Platz darf es sein?",
+      "Am Fenster für die Aussicht",
+      "Am Gang zum Aufstehen",
+      "Im Ruhebereich zum Lesen oder Schlafen"
+    ],
+    "soundtrack": [
+      "Welcher Moment zu Hause verdient eine Titelmelodie?",
+      "Wenn ich morgens die Vorhänge aufziehe",
+      "Das erste Brutzeln in der Pfanne",
+      "Bevor das letzte Licht ausgeht"
+    ],
+    "spare-chair": [
+      "In zehn Minuten kommen Freunde. Was zuerst?",
+      "Tee zur Begrüßung kochen",
+      "Stühle zum Plaudern im Kreis aufstellen",
+      "Ein Lied für den Moment, wenn alle da sind"
+    ],
+    "five-free-minutes": [
+      "Das Wasser kocht in fünf Minuten. Was machst du bis dahin?",
+      "Aus dem Fenster schauen",
+      "Ein Lied ganz anhören",
+      "Die benutzten Sachen wegräumen"
+    ]
+  },
+  "ja": {
+    "family-radio": [
+      "家の音を10秒だけ録るなら、マイクをどこに置きますか？",
+      "料理の音がする台所",
+      "聞き慣れた口癖が飛び交う食卓",
+      "いつもの通りの音が聞こえる窓辺"
+    ],
+    "photo-back": [
+      "古い写真の裏に一行だけ書くなら、何を書きますか？",
+      "写っている人全員のあだ名",
+      "シャッターを押す直前の誰かの一言",
+      "今その場所がどうなっているか"
+    ],
+    "kitchen-note": [
+      "わが家のレシピに一言書き足すなら？",
+      "ほかのものでは代用できない調味料",
+      "「適量」が実際どのくらいか",
+      "家でどんな日に作る料理か"
+    ],
+    "plot-twist": [
+      "とんでもないことが起きました。友達への第一声は？",
+      "このあと何が起きたと思う？",
+      "まずこの写真見て。",
+      "話は家を出たところから始まるんだけどね。"
+    ],
+    "first-day-note": [
+      "初舞台で緊張している友達に、どんなメッセージを送りますか？",
+      "最前列にいるから、私に話すつもりでね。",
+      "出だしの二行、一緒に練習する？",
+      "終わったらおいしいもの食べに行こう。"
+    ],
+    "museum-caption": [
+      "少し欠けた愛用のマグカップ。博物館の説明文をつけるなら？",
+      "今も毎日現役。引退の予定なし。",
+      "欠けたのは、ちょうど手が当たらない側。",
+      "話が聞きたい？まずは一杯注いで。"
+    ],
+    "teach-one-trick": [
+      "得意なことを1分で教えるなら、何から始めますか？",
+      "いちばん大事な動きを見せる",
+      "まず試してもらい、横から助言する",
+      "完成品を2つ並べて違いを見せる"
+    ],
+    "old-neighborhood": [
+      "よく知る街に友達が引っ越します。地図に印をつけるなら？",
+      "夜遅くても温かい食事ができる店",
+      "雨の日でも使える近道",
+      "10分ほどひと息つけるベンチ"
+    ],
+    "handwritten-manual": [
+      "使い込んだ道具を譲るとき、何を伝えますか？",
+      "いつも通り動いているときの音",
+      "自分で交換できる部品",
+      "目立たないけれどよく使う機能"
+    ],
+    "cafe-budget": [
+      "今夜限りのカフェを開きます。残りの予算は何に使いますか？",
+      "今夜しか飲めない特製ドリンク",
+      "つい長居したくなる椅子",
+      "各テーブルに持ち帰ってもらう記念写真"
+    ],
+    "one-workshop": [
+      "週末のものづくり教室。すぐに申し込みたくなるのは？",
+      "ずっと欲しかったものを作れる教室",
+      "憧れの先生に教わる教室",
+      "なかなか会えない友達と通える教室"
+    ],
+    "project-hour": [
+      "明日は作品のお披露目です。最後の1時間で何をしますか？",
+      "誰かに試してもらい、どこで戸惑うか見る",
+      "こだわりの部分にもうひと手間かける",
+      "三文で説明できるように練習する"
+    ],
+    "empty-afternoon": [
+      "知らない街で2時間空きました。どこに行きますか？",
+      "角を曲がった先のにぎやかな市場",
+      "旅の前にチェックした小さな店",
+      "通りを眺められる窓際の席"
+    ],
+    "postcard-space": [
+      "旅先で手のひらサイズのお土産を一つ選ぶなら？",
+      "その日の道のりを裏に書いた切符",
+      "毎日使える地元の小物",
+      "一緒に旅した人からの絵はがき"
+    ],
+    "train-seat": [
+      "一人で3時間の列車旅。座席の希望を一つ出すなら？",
+      "景色が楽しめる窓側",
+      "気軽に立って歩ける通路側",
+      "読書や昼寝ができる静かな車両"
+    ],
+    "soundtrack": [
+      "家の日常にテーマ曲をつけるなら、どんな場面にしますか？",
+      "朝、カーテンを開ける瞬間",
+      "フライパンがジュッと鳴る瞬間",
+      "夜、最後の明かりを消す直前"
+    ],
+    "spare-chair": [
+      "あと10分で友達が来ます。何を先に用意しますか？",
+      "着いたらすぐに飲めるお茶",
+      "輪になって話せるように並べた椅子",
+      "全員そろったら流す曲"
+    ],
+    "five-free-minutes": [
+      "お湯が沸くまであと5分。何をして待ちますか？",
+      "窓の外の様子を眺める",
+      "ちょうど最後まで聴ける曲をかける",
+      "今使ったものを片づける"
+    ]
+  },
+  "ko": {
+    "family-radio": [
+      "집에서 딱 10초만 녹음한다면 마이크를 어디에 둘까요?",
+      "요리하는 소리가 들리는 부엌",
+      "익숙한 말버릇을 담을 수 있는 식탁",
+      "늘 듣던 거리의 소리가 들리는 창가"
+    ],
+    "photo-back": [
+      "오래된 사진 뒤에 한 줄만 쓴다면 무엇을 적을까요?",
+      "사진 속 사람들의 별명",
+      "사진을 찍기 직전에 누군가 한 말",
+      "사진을 찍은 곳의 지금 모습"
+    ],
+    "kitchen-note": [
+      "우리 집 요리법에 메모를 남긴다면 무엇을 적을까요?",
+      "다른 걸로 바꾸면 그 맛이 안 나는 양념",
+      "‘적당히’가 정확히 어느 정도인지",
+      "우리 집에서 이 요리를 주로 하는 날"
+    ],
+    "plot-twist": [
+      "방금 황당한 일이 있었어요. 친구에게 어떻게 이야기를 꺼낼까요?",
+      "그다음에 무슨 일이 있었는지 상상도 못 할걸.",
+      "일단 이 사진부터 봐.",
+      "내가 집을 나설 때부터 얘기해야 하는데."
+    ],
+    "first-day-note": [
+      "첫 무대를 앞두고 긴장한 친구에게 어떤 문자를 보낼까요?",
+      "나 맨 앞줄에 있어. 나한테 얘기하듯 해.",
+      "처음 두 줄만 같이 맞춰 볼까?",
+      "끝나고 만나서 맛있는 거 먹자."
+    ],
+    "museum-caption": [
+      "이가 나간 내 머그잔이 박물관에 전시된다면 설명을 어떻게 쓸까요?",
+      "매일 근무 중. 은퇴 계획 없음.",
+      "딱 손이 닿지 않는 쪽에만 이가 나갔다.",
+      "사연이 궁금해? 일단 물부터 한 잔 따라 줘."
+    ],
+    "teach-one-trick": [
+      "내 비법을 1분 안에 알려 준다면 어떻게 시작할까요?",
+      "가장 중요한 동작을 보여 준다",
+      "먼저 해 보게 한 뒤 요령을 알려 준다",
+      "완성품 두 개를 놓고 차이를 보여 준다"
+    ],
+    "old-neighborhood": [
+      "친구가 내가 잘 아는 동네로 이사해요. 지도에 어디부터 표시할까요?",
+      "밤늦게도 따뜻한 밥을 먹을 수 있는 식당",
+      "비가 와도 다닐 수 있는 지름길",
+      "10분쯤 숨을 돌릴 수 있는 벤치"
+    ],
+    "handwritten-manual": [
+      "아끼던 도구를 물려줄 때 어떤 요령을 알려 줄까요?",
+      "정상적으로 작동할 때 나는 소리",
+      "직접 바꿀 수 있는 부품",
+      "눈에 잘 안 띄지만 가장 자주 쓰는 기능"
+    ],
+    "cafe-budget": [
+      "오늘 밤만 여는 카페예요. 남은 예산을 어디에 쓸까요?",
+      "오늘만 맛볼 수 있는 특별한 음료",
+      "오래 머물고 싶어지는 편한 의자",
+      "테이블마다 찍어 나눠 줄 기념사진"
+    ],
+    "one-workshop": [
+      "어떤 주말 공방 수업이라면 바로 신청할까요?",
+      "오래전부터 갖고 싶던 걸 만드는 수업",
+      "평소 존경하던 선생님께 배우는 수업",
+      "자주 못 보는 친구와 함께 듣는 수업"
+    ],
+    "project-hour": [
+      "내일 내 작품을 공개해요. 마지막 한 시간을 어떻게 쓸까요?",
+      "누군가 직접 써 보게 하고 어디서 막히는지 살핀다",
+      "가장 마음에 드는 부분을 한 번 더 다듬는다",
+      "세 문장으로 설명하는 연습을 한다"
+    ],
+    "empty-afternoon": [
+      "낯선 도시에서 두 시간이 비었어요. 어디로 갈까요?",
+      "길모퉁이의 활기찬 시장",
+      "여행 전에 저장해 둔 작은 가게",
+      "거리를 구경할 수 있는 창가 자리"
+    ],
+    "postcard-space": [
+      "여행에서 손바닥만 한 기념품을 하나 가져온다면?",
+      "뒷면에 그날의 경로를 적은 표",
+      "매일 쓸 수 있는 현지 소품",
+      "함께 여행한 사람이 써 준 엽서"
+    ],
+    "train-seat": [
+      "혼자 세 시간 기차 여행을 한다면 어떤 자리를 고를까요?",
+      "풍경을 볼 수 있는 창가",
+      "일어나 몸을 풀기 편한 통로 쪽",
+      "책을 읽거나 낮잠을 잘 수 있는 조용한 객실"
+    ],
+    "soundtrack": [
+      "집에서의 일상에 주제곡을 붙인다면 어떤 장면에 넣을까요?",
+      "아침에 커튼을 여는 순간",
+      "팬에서 처음으로 지글거리는 소리가 날 때",
+      "밤에 마지막 불을 끄기 직전"
+    ],
+    "spare-chair": [
+      "친구들이 10분 뒤에 도착해요. 무엇부터 준비할까요?",
+      "오자마자 마실 수 있는 차 한 주전자",
+      "둘러앉아 이야기할 수 있게 놓은 의자",
+      "모두 모였을 때 틀 노래"
+    ],
+    "five-free-minutes": [
+      "물이 끓기까지 5분 남았어요. 무엇을 할까요?",
+      "창밖으로 무슨 일이 있나 본다",
+      "딱 한 곡 듣기 좋은 노래를 튼다",
+      "방금 쓴 물건을 제자리에 둔다"
+    ]
+  },
+  "it": {
+    "family-radio": [
+      "Dieci secondi di suoni di casa. Dove metti il microfono?",
+      "In cucina, per sentire i rumori dei fornelli",
+      "A tavola, per cogliere una frase di famiglia",
+      "Alla finestra, per i suoni della nostra via"
+    ],
+    "photo-back": [
+      "Sul retro di una vecchia foto ci sta una riga. Cosa scrivi?",
+      "I soprannomi di chi c’è nella foto",
+      "La battuta di un attimo prima dello scatto",
+      "Com’è cambiato quel posto"
+    ],
+    "kitchen-note": [
+      "Che appunto aggiungeresti a una ricetta di famiglia?",
+      "La spezia che non si può sostituire",
+      "Quanto vuol dire davvero «quanto basta»",
+      "In quali occasioni la prepariamo"
+    ],
+    "plot-twist": [
+      "Ti capita una cosa assurda. Come la racconti a un amico?",
+      "Non indovinerai mai cos’è successo dopo.",
+      "Prima guarda questa foto.",
+      "Tutto è iniziato appena ho chiuso la porta di casa."
+    ],
+    "first-day-note": [
+      "Un’amica ha paura del debutto. Che cosa le scrivi?",
+      "Sono in prima fila. Fai finta di parlare con me.",
+      "Ripassiamo insieme le prime due battute?",
+      "Ci vediamo dopo, andiamo a mangiare qualcosa di buono."
+    ],
+    "museum-caption": [
+      "La tua tazza scheggiata è al museo. Che dice la targhetta?",
+      "Ancora in servizio. La pensione può aspettare.",
+      "La scheggiatura è proprio dalla parte opposta alla mano.",
+      "Vuoi sapere la storia? Prima riempimi la tazza."
+    ],
+    "teach-one-trick": [
+      "Hai un minuto per insegnare un trucco. Da dove cominci?",
+      "Mostro il gesto più importante",
+      "Lascio provare e do qualche consiglio",
+      "Metto a confronto due lavori finiti"
+    ],
+    "old-neighborhood": [
+      "Un amico si trasferisce nel tuo quartiere. Cosa gli segnali?",
+      "Dove mangiare qualcosa di caldo anche tardi",
+      "Una scorciatoia comoda anche con la pioggia",
+      "Una panchina per riprendere fiato dieci minuti"
+    ],
+    "handwritten-manual": [
+      "Regali un attrezzo a cui tieni. Che consiglio lasci?",
+      "Il suono che fa quando funziona bene",
+      "Quale pezzo si può cambiare senza aiuto",
+      "La funzione poco nota che uso di più"
+    ],
+    "cafe-budget": [
+      "Apri un bar per una sera. Come spendi gli ultimi euro?",
+      "Una bevanda speciale solo per stasera",
+      "Sedie più comode per chi vuole restare",
+      "Una foto ricordo per ogni tavolo"
+    ],
+    "one-workshop": [
+      "A quale laboratorio del weekend ti iscriveresti al volo?",
+      "Quello dove realizzo un oggetto che desidero da tempo",
+      "Quello tenuto da una persona che ammiro",
+      "Quello a cui posso andare con un amico che vedo di rado"
+    ],
+    "project-hour": [
+      "Domani presenti il tuo progetto. Come usi l’ultima ora?",
+      "Osservo dove si blocca chi lo prova",
+      "Curo ancora il dettaglio a cui tengo di più",
+      "Mi alleno a spiegarlo in tre frasi"
+    ],
+    "empty-afternoon": [
+      "Due ore libere in una città nuova. Dove vai?",
+      "Al mercato pieno di vita dietro l’angolo",
+      "Al negozietto che avevo segnato prima del viaggio",
+      "A un tavolino alla finestra per guardare la strada"
+    ],
+    "postcard-space": [
+      "Un solo ricordo di viaggio, formato tascabile. Quale scegli?",
+      "Un biglietto con il percorso del giorno sul retro",
+      "Un oggetto del posto da usare ogni giorno",
+      "Una cartolina scritta da chi viaggia con me"
+    ],
+    "train-seat": [
+      "Tre ore in treno per conto tuo. Quale posto scegli?",
+      "Al finestrino per il panorama",
+      "Sul corridoio per sgranchirmi le gambe",
+      "In carrozza silenziosa per leggere o dormire"
+    ],
+    "soundtrack": [
+      "Quale momento a casa merita una sigla tutta sua?",
+      "Quando apro le tende al mattino",
+      "Il primo sfrigolio in padella",
+      "L’attimo prima di spegnere l’ultima luce"
+    ],
+    "spare-chair": [
+      "Tra dieci minuti arrivano gli amici. Cosa prepari per prima cosa?",
+      "Una teiera pronta al loro arrivo",
+      "Le sedie in cerchio per chiacchierare",
+      "Una canzone per quando ci saremo tutti"
+    ],
+    "five-free-minutes": [
+      "L’acqua bolle tra cinque minuti. Intanto cosa fai?",
+      "Guardo fuori dalla finestra per vedere cosa succede",
+      "Metto una canzone che riesco ad ascoltare fino alla fine",
+      "Rimetto a posto quello che ho appena usato"
+    ]
+  },
+  "pt-BR": {
+    "family-radio": [
+      "Dez segundos de sons da sua casa. Onde você põe o microfone?",
+      "Na cozinha, para ouvir o preparo da comida",
+      "À mesa, para captar uma frase que todo mundo conhece",
+      "Na janela, para ouvir os sons da nossa rua"
+    ],
+    "photo-back": [
+      "Só cabe uma linha atrás de uma foto antiga. O que você escreve?",
+      "Os apelidos de quem aparece na foto",
+      "O que alguém disse um segundo antes do clique",
+      "Como está aquele lugar hoje"
+    ],
+    "kitchen-note": [
+      "Que anotação você faria numa receita de família?",
+      "Qual tempero não dá para substituir",
+      "Quanto é, de verdade, aquele “só um pouquinho”",
+      "Em que ocasiões a gente costuma fazer esse prato"
+    ],
+    "plot-twist": [
+      "Acabou de acontecer algo absurdo. Como você conta a um amigo?",
+      "Você não vai acreditar no que aconteceu depois.",
+      "Olha só esta foto antes de eu te contar.",
+      "Tudo começou na hora em que saí de casa."
+    ],
+    "first-day-note": [
+      "Uma amiga está nervosa com a estreia. Que mensagem você manda?",
+      "Vou estar na primeira fila. Faz de conta que está falando comigo.",
+      "Vamos ensaiar as duas primeiras frases?",
+      "Depois me procura pra gente comer algo gostoso."
+    ],
+    "museum-caption": [
+      "Sua caneca lascada vai para um museu. O que diz a plaquinha?",
+      "Ainda na ativa. Sem planos de aposentadoria.",
+      "A lasca fica bem do lado oposto à minha mão.",
+      "Quer ouvir a história? Primeiro enche a caneca."
+    ],
+    "teach-one-trick": [
+      "Você tem um minuto para ensinar um truque. Por onde começa?",
+      "Mostro o movimento mais importante",
+      "Deixo a pessoa tentar e dou umas dicas",
+      "Comparo dois exemplos prontos"
+    ],
+    "old-neighborhood": [
+      "Um amigo se muda para seu antigo bairro. O que você marca no mapa?",
+      "Onde comer algo quentinho até tarde",
+      "Um atalho que dá para usar mesmo com chuva",
+      "Um banco para respirar um pouco por dez minutos"
+    ],
+    "handwritten-manual": [
+      "Vai passar adiante sua ferramenta favorita. Que dica você dá?",
+      "O som que ela faz quando está funcionando bem",
+      "Qual peça a pessoa consegue trocar por conta própria",
+      "A função escondida que eu mais uso"
+    ],
+    "cafe-budget": [
+      "Seu café só abre hoje à noite. Onde vai o resto do dinheiro?",
+      "Uma bebida especial só para esta noite",
+      "Cadeiras mais confortáveis para o pessoal ficar mais tempo",
+      "Uma foto de cada mesa para levar de lembrança"
+    ],
+    "one-workshop": [
+      "Em qual oficina de fim de semana você se inscreveria na hora?",
+      "Na que ensina a fazer algo que sempre quis ter",
+      "Na de alguém que admiro há tempos",
+      "Na que posso fazer com uma pessoa que quase nunca vejo"
+    ],
+    "project-hour": [
+      "Amanhã é a estreia do seu projeto. Como usar a última hora?",
+      "Observo alguém testando para ver onde se atrapalha",
+      "Capricho no detalhe de que mais gosto",
+      "Treino como explicar tudo em três frases"
+    ],
+    "empty-afternoon": [
+      "Duas horas livres numa cidade nova. Para onde você vai?",
+      "À feira animada da esquina",
+      "À lojinha que salvei antes da viagem",
+      "A uma mesa na janela para ver a rua"
+    ],
+    "postcard-space": [
+      "Só dá para trazer uma lembrancinha de viagem. Qual você traz?",
+      "Uma passagem com o roteiro do dia no verso",
+      "Um objeto local que vou usar todo dia",
+      "Um cartão-postal escrito por quem viajou comigo"
+    ],
+    "train-seat": [
+      "Três horas de trem por conta própria. Qual lugar você prefere?",
+      "Na janela para curtir a vista",
+      "No corredor para poder esticar as pernas",
+      "No vagão silencioso para ler ou tirar um cochilo"
+    ],
+    "soundtrack": [
+      "Que momento em casa merece uma música de abertura?",
+      "A hora de abrir as cortinas de manhã",
+      "A primeira chiada da frigideira",
+      "O instante antes de apagar a última luz"
+    ],
+    "spare-chair": [
+      "Seus amigos chegam em dez minutos. O que você prepara primeiro?",
+      "Um bule de chá para a chegada",
+      "Uma roda de cadeiras para bater papo",
+      "Uma música para tocar quando todo mundo chegar"
+    ],
+    "five-free-minutes": [
+      "Faltam cinco minutos para a água ferver. O que você faz?",
+      "Olho pela janela para ver o movimento",
+      "Coloco uma música que dá tempo de ouvir até o fim",
+      "Guardo as coisas que acabei de usar"
+    ]
+  },
+  "ru": {
+    "family-radio": [
+      "Что записать дома за десять секунд? Куда поставите микрофон?",
+      "На кухню, чтобы слышать, как готовится еда",
+      "К столу, чтобы поймать знакомую фразу",
+      "К окну, чтобы записать звуки нашей улицы"
+    ],
+    "photo-back": [
+      "На обороте старого фото место для одной строки. Что напишете?",
+      "Домашние прозвища всех, кто на фото",
+      "Что кто-то сказал за миг до снимка",
+      "Как теперь выглядит это место"
+    ],
+    "kitchen-note": [
+      "Что бы вы приписали к семейному рецепту?",
+      "Какую приправу ни в коем случае нельзя заменять",
+      "Сколько на самом деле значит «совсем чуть-чуть»",
+      "По каким случаям мы это готовим"
+    ],
+    "plot-twist": [
+      "С вами случилось что-то нелепое. Что напишете другу?",
+      "Ни за что не угадаешь, что случилось потом.",
+      "Сначала посмотри на это фото.",
+      "А началось всё с моего выхода из дома."
+    ],
+    "first-day-note": [
+      "Друг волнуется перед первым выходом на сцену. Что напишете?",
+      "Я в первом ряду. Представь, что говоришь со мной.",
+      "Хочешь, прогоним первые две реплики?",
+      "Найди меня после выступления, пойдём вкусно поедим."
+    ],
+    "museum-caption": [
+      "Ваша кружка со сколом попала в музей. Что на табличке?",
+      "В строю каждый день. На пенсию не собирается.",
+      "Скол как раз там, где я не держусь рукой.",
+      "Хотите узнать её историю? Для начала налейте мне воды."
+    ],
+    "teach-one-trick": [
+      "Как за минуту научить друга вашему фирменному приёму?",
+      "Показать самое важное движение",
+      "Дать попробовать и подсказывать по ходу",
+      "Сравнить два готовых примера"
+    ],
+    "old-neighborhood": [
+      "Друг переехал в ваш старый район. Что отметите на карте?",
+      "Место, где и поздно вечером подают горячую еду",
+      "Короткий путь, по которому можно пройти даже в дождь",
+      "Скамейку, где можно передохнуть десять минут"
+    ],
+    "handwritten-manual": [
+      "Передаёте любимый инструмент. Что подскажете новому владельцу?",
+      "Как он звучит, когда всё в порядке",
+      "Какую деталь можно заменить без посторонней помощи",
+      "О какой незаметной, но очень полезной функции стоит знать"
+    ],
+    "cafe-budget": [
+      "Ваше кафе откроется на один вечер. На что потратите остаток?",
+      "На особый напиток только для этого вечера",
+      "На удобные стулья, чтобы гости задержались подольше",
+      "На общее фото на память для каждого столика"
+    ],
+    "one-workshop": [
+      "На какой мастер-класс выходного дня вы запишетесь сразу?",
+      "Где можно сделать вещь, о которой я давно мечтаю",
+      "К мастеру, которым я восхищаюсь",
+      "Куда получится пойти с другом, которого редко вижу"
+    ],
+    "project-hour": [
+      "Завтра вы покажете свой проект. На что уйдёт последний час?",
+      "Понаблюдать, что вызовет затруднения у первого пользователя",
+      "Отшлифовать любимую деталь",
+      "Потренироваться объяснять всё в трёх предложениях"
+    ],
+    "empty-afternoon": [
+      "Два свободных часа в незнакомом городе. Куда пойдёте?",
+      "На шумный рынок за углом",
+      "В магазинчик, который есть в моих закладках",
+      "Сяду у окна и понаблюдаю за улицей"
+    ],
+    "postcard-space": [
+      "Из поездки можно привезти один маленький сувенир. Какой?",
+      "Билет с маршрутом дня на обороте",
+      "Местную вещицу на каждый день",
+      "Открытку от попутчика"
+    ],
+    "train-seat": [
+      "Три часа в поезде без компании. Какое место выберете?",
+      "У окна, чтобы любоваться видом",
+      "У прохода, чтобы было удобно размять ноги",
+      "В тихом вагоне, чтобы почитать или поспать"
+    ],
+    "soundtrack": [
+      "Какой домашний момент заслуживает своей музыкальной заставки?",
+      "Утром, когда раздвигаю шторы",
+      "Когда на сковороде начинает шипеть масло",
+      "За мгновение до того, как выключу последний свет"
+    ],
+    "spare-chair": [
+      "Через десять минут придут друзья. Что приготовите первым делом?",
+      "Чай к их приходу",
+      "Стулья по кругу, чтобы было удобно болтать",
+      "Песню, которую включу, когда все соберутся"
+    ],
+    "five-free-minutes": [
+      "До закипания чайника пять минут. Чем займётесь?",
+      "Выгляну в окно, посмотрю, что делается на улице",
+      "Включу песню, которую успею дослушать",
+      "Уберу на место то, что только что понадобилось"
+    ]
+  },
+  "nl": {
+    "family-radio": [
+      "Tien seconden geluid van thuis. Waar zet je de microfoon?",
+      "In de keuken, voor de geluiden van het koken",
+      "Aan tafel, voor een vertrouwde uitspraak",
+      "Bij het raam, voor de geluiden van onze straat"
+    ],
+    "photo-back": [
+      "Op de achterkant van een oude foto past één zin. Wat schrijf je?",
+      "De bijnamen van iedereen op de foto",
+      "Wat iemand vlak voor de klik zei",
+      "Hoe die plek er nu uitziet"
+    ],
+    "kitchen-note": [
+      "Wat zou je bij een familierecept schrijven?",
+      "Welke specerij je echt niet kunt vervangen",
+      "Hoeveel ‘een beetje’ precies is",
+      "Bij welke gelegenheden we dit gerecht maken"
+    ],
+    "plot-twist": [
+      "Er is net iets absurds gebeurd. Hoe vertel je het aan een vriend?",
+      "Je raadt nooit wat er toen gebeurde.",
+      "Kijk eerst maar even naar deze foto.",
+      "Het begon allemaal toen ik de deur uitging."
+    ],
+    "first-day-note": [
+      "Een vriend heeft plankenkoorts bij zijn debuut. Wat app je?",
+      "Ik zit vooraan. Doe maar alsof je tegen mij praat.",
+      "Zullen we de eerste twee zinnen samen oefenen?",
+      "Zoek me straks op, dan gaan we lekker eten."
+    ],
+    "museum-caption": [
+      "Je mok met een scherfje eraf staat in een museum. Wat staat erbij?",
+      "Nog elke dag in dienst. Geen plannen voor pensioen.",
+      "Het stukje ontbreekt precies waar ik mijn hand niet houd.",
+      "Wil je het verhaal horen? Schenk dan eerst maar in."
+    ],
+    "teach-one-trick": [
+      "Je hebt één minuut om iemand een truc te leren. Hoe begin je?",
+      "Ik doe de belangrijkste beweging voor",
+      "Ik laat de ander proberen en geef tips",
+      "Ik laat de verschillen zien tussen twee eindresultaten"
+    ],
+    "old-neighborhood": [
+      "Een vriend verhuist naar je oude buurt. Wat zet je op de kaart?",
+      "Een plek waar je ook laat nog warm kunt eten",
+      "Een kortere route die ook bij regen begaanbaar is",
+      "Een bankje om tien minuten op adem te komen"
+    ],
+    "handwritten-manual": [
+      "Je geeft je favoriete gereedschap door. Welke tip geef je mee?",
+      "Hoe het klinkt als alles goed werkt",
+      "Welk onderdeel je zelf kunt vervangen",
+      "De onopvallende functie die ik het vaakst gebruik"
+    ],
+    "cafe-budget": [
+      "Je café is één avond open. Waar gaat het laatste geld naartoe?",
+      "Een drankje dat je alleen vanavond kunt bestellen",
+      "Fijnere stoelen zodat iedereen wat langer blijft",
+      "Een groepsfoto per tafel om mee naar huis te nemen"
+    ],
+    "one-workshop": [
+      "Voor welke weekendworkshop schrijf je je meteen in?",
+      "Eentje waar ik iets maak dat ik al tijden wil hebben",
+      "Eentje van iemand die ik bewonder",
+      "Eentje die ik kan volgen met een vriend die ik zelden zie"
+    ],
+    "project-hour": [
+      "Morgen presenteer je je project. Wat doe je in het laatste uur?",
+      "Kijken waar iemand bij het uitproberen vastloopt",
+      "Nog even schaven aan mijn favoriete detail",
+      "Oefenen om het in drie zinnen uit te leggen"
+    ],
+    "empty-afternoon": [
+      "Twee uur vrij in een nieuwe stad. Waar ga je heen?",
+      "De drukke markt om de hoek",
+      "Dat winkeltje dat ik voor de reis had opgeslagen",
+      "Een plekje aan het raam met uitzicht op straat"
+    ],
+    "postcard-space": [
+      "Je mag één klein souvenir meenemen. Wat wordt het?",
+      "Een kaartje met de route van die dag achterop",
+      "Iets uit de streek dat ik elke dag kan gebruiken",
+      "Een ansichtkaart van een reisgenoot"
+    ],
+    "train-seat": [
+      "Drie uur alleen in de trein. Waar zit je het liefst?",
+      "Bij het raam voor het uitzicht",
+      "Aan het gangpad om mijn benen te kunnen strekken",
+      "In de stiltecoupé om te lezen of te dutten"
+    ],
+    "soundtrack": [
+      "Welk moment thuis verdient een eigen herkenningsmelodie?",
+      "Als ik ’s ochtends de gordijnen opendoe",
+      "Het eerste gesis in de pan",
+      "Net voor ik het laatste licht uitdoe"
+    ],
+    "spare-chair": [
+      "Je vrienden zijn er over tien minuten. Wat zet je het eerst klaar?",
+      "Een pot thee voor als ze binnenkomen",
+      "Stoelen in een kring om gezellig te praten",
+      "Een liedje voor als iedereen er is"
+    ],
+    "five-free-minutes": [
+      "Het duurt vijf minuten voor het water kookt. Wat doe je intussen?",
+      "Uit het raam kijken wat er op straat gebeurt",
+      "Een liedje opzetten dat ik net kan afluisteren",
+      "De spullen opruimen die ik net heb gebruikt"
+    ]
+  },
+  "pl": {
+    "family-radio": [
+      "Dziesięć sekund domowych dźwięków. Gdzie ustawisz mikrofon?",
+      "W kuchni, żeby nagrać odgłosy gotowania",
+      "Przy stole, żeby uchwycić znajome powiedzonko",
+      "Przy oknie, żeby nagrać dźwięki naszej ulicy"
+    ],
+    "photo-back": [
+      "Z tyłu starego zdjęcia zmieści się jedna linijka. Co napiszesz?",
+      "Przezwiska wszystkich osób ze zdjęcia",
+      "Co ktoś powiedział tuż przed zrobieniem zdjęcia",
+      "Jak to miejsce wygląda dzisiaj"
+    ],
+    "kitchen-note": [
+      "Co dopiszesz na marginesie rodzinnego przepisu?",
+      "Której przyprawy nie da się zastąpić",
+      "Ile dokładnie znaczy „odrobina”",
+      "Na jakie okazje zwykle robimy to danie"
+    ],
+    "plot-twist": [
+      "Właśnie zdarzyło się coś absurdalnego. Co napiszesz do znajomego?",
+      "Nigdy nie zgadniesz, co było dalej.",
+      "Najpierw zobacz to zdjęcie.",
+      "Wszystko zaczęło się w chwili wyjścia z domu."
+    ],
+    "first-day-note": [
+      "Znajomy ma tremę przed debiutem. Co mu napiszesz?",
+      "Siedzę w pierwszym rzędzie. Mów po prostu do mnie.",
+      "Przećwiczymy razem pierwsze dwa zdania?",
+      "Znajdź mnie po występie, pójdziemy na coś dobrego."
+    ],
+    "museum-caption": [
+      "Twój wyszczerbiony kubek trafia do muzeum. Jaki ma podpis?",
+      "Codziennie na służbie. Na emeryturę się nie wybiera.",
+      "Wyszczerbienie jest akurat po drugiej stronie niż moja dłoń.",
+      "Chcesz poznać tę historię? Najpierw mi nalej."
+    ],
+    "teach-one-trick": [
+      "Masz minutę na nauczenie kogoś sztuczki. Od czego zaczniesz?",
+      "Pokażę najważniejszy ruch",
+      "Dam komuś spróbować i podpowiem, co poprawić",
+      "Pokażę różnice między dwoma gotowymi przykładami"
+    ],
+    "old-neighborhood": [
+      "Znajomy zamieszka w twojej dawnej okolicy. Co zaznaczysz na mapie?",
+      "Lokal, gdzie nawet późno można zjeść coś ciepłego",
+      "Skrót, którym da się przejść nawet w deszczu",
+      "Ławkę, na której można odetchnąć przez dziesięć minut"
+    ],
+    "handwritten-manual": [
+      "Przekazujesz komuś ulubione narzędzie. Jaką dasz wskazówkę?",
+      "Jaki dźwięk wydaje, gdy działa poprawnie",
+      "Którą część można wymienić samodzielnie",
+      "Z której mało znanej funkcji korzystam najczęściej"
+    ],
+    "cafe-budget": [
+      "Otwierasz kawiarnię na jeden wieczór. Na co wydasz resztę?",
+      "Na napój dostępny tylko dziś wieczorem",
+      "Na wygodniejsze krzesła, żeby goście zostali dłużej",
+      "Na pamiątkowe zdjęcie dla każdego stolika"
+    ],
+    "one-workshop": [
+      "Na które weekendowe warsztaty zapiszesz się bez wahania?",
+      "Na te, gdzie zrobię coś, o czym od dawna marzę",
+      "Na te prowadzone przez osobę, którą podziwiam",
+      "Na te, na które mogę iść z kimś, kogo rzadko widuję"
+    ],
+    "project-hour": [
+      "Jutro pokażesz swój projekt. Jak wykorzystasz ostatnią godzinę?",
+      "Zobaczę, co sprawia trudność osobie, która go wypróbuje",
+      "Dopracuję ulubiony szczegół",
+      "Poćwiczę wyjaśnianie wszystkiego w trzech zdaniach"
+    ],
+    "empty-afternoon": [
+      "Dwie wolne godziny w nowym mieście. Dokąd pójdziesz?",
+      "Na gwarny targ za rogiem",
+      "Do sklepiku z mojej listy sprzed wyjazdu",
+      "Usiądę przy oknie i poobserwuję ulicę"
+    ],
+    "postcard-space": [
+      "Z podróży możesz przywieźć jedną małą pamiątkę. Co wybierzesz?",
+      "Bilet z trasą dnia na odwrocie",
+      "Lokalny drobiazg, którego będę używać codziennie",
+      "Pocztówkę od osoby, z którą podróżuję"
+    ],
+    "train-seat": [
+      "Trzy godziny w pociągu bez towarzystwa. Gdzie chcesz usiąść?",
+      "Przy oknie, żeby podziwiać widoki",
+      "Przy przejściu, żeby móc rozprostować nogi",
+      "W strefie ciszy, żeby poczytać albo się zdrzemnąć"
+    ],
+    "soundtrack": [
+      "Który domowy moment zasługuje na własną muzyczną czołówkę?",
+      "Poranne odsłanianie zasłon",
+      "Pierwsze skwierczenie na patelni",
+      "Chwila przed zgaszeniem ostatniego światła"
+    ],
+    "spare-chair": [
+      "Za dziesięć minut przyjdą znajomi. Co przygotujesz najpierw?",
+      "Dzbanek herbaty na powitanie",
+      "Krzesła ustawione w kręgu, żeby wygodnie rozmawiać",
+      "Piosenkę, którą włączę, kiedy wszyscy się zbiorą"
+    ],
+    "five-free-minutes": [
+      "Woda zagotuje się za pięć minut. Co zrobisz w tym czasie?",
+      "Wyjrzę przez okno, żeby zobaczyć, co się dzieje",
+      "Włączę piosenkę, której zdążę posłuchać do końca",
+      "Odłożę na miejsce rzeczy, które były mi przed chwilą potrzebne"
+    ]
+  },
+  "sv": {
+    "family-radio": [
+      "Du kan spela in tio sekunder hemma. Var ställer du mikrofonen?",
+      "I köket för att fånga ljuden från matlagningen",
+      "Vid bordet för att fånga ett välbekant uttryck",
+      "Vid fönstret för att få med ljuden från vår gata"
+    ],
+    "photo-back": [
+      "En rad får plats på baksidan av ett gammalt foto. Vad skriver du?",
+      "Smeknamnen på alla på bilden",
+      "Vad någon sa precis innan det klickade",
+      "Hur platsen ser ut i dag"
+    ],
+    "kitchen-note": [
+      "Vad skulle du skriva till i ett familjerecept?",
+      "Vilken krydda som absolut inte går att byta ut",
+      "Hur mycket ”en skvätt” egentligen är",
+      "Vid vilka tillfällen vi brukar laga rätten"
+    ],
+    "plot-twist": [
+      "Något helt galet har just hänt. Hur berättar du det för en vän?",
+      "Du kan aldrig gissa vad som hände sen.",
+      "Titta på den här bilden först.",
+      "Allt började när jag gick hemifrån."
+    ],
+    "first-day-note": [
+      "En vän är nervös inför sin scendebut. Vad skriver du?",
+      "Jag sitter längst fram. Låtsas att du pratar med mig.",
+      "Ska vi öva på de första två replikerna?",
+      "Leta upp mig efteråt så går vi och äter något gott."
+    ],
+    "museum-caption": [
+      "Din kantstötta mugg hamnar på museum. Vad står det på skylten?",
+      "I tjänst varje dag. Inga planer på pension.",
+      "Flisan gick ur på precis den sida jag inte håller i.",
+      "Vill du höra historien? Fyll på först."
+    ],
+    "teach-one-trick": [
+      "Du har en minut på dig att lära ut ett knep. Hur börjar du?",
+      "Jag visar den viktigaste rörelsen",
+      "Jag låter den andra prova och ger tips",
+      "Jag jämför två färdiga exempel"
+    ],
+    "old-neighborhood": [
+      "En vän flyttar till ditt gamla kvarter. Vad märker du ut på kartan?",
+      "Ett ställe som serverar varm mat sent på kvällen",
+      "En genväg som funkar även när det regnar",
+      "En bänk där man kan hämta andan i tio minuter"
+    ],
+    "handwritten-manual": [
+      "Du ger bort ett favoritverktyg. Vilket tips skickar du med?",
+      "Hur det låter när allt fungerar som det ska",
+      "Vilken del man kan byta själv",
+      "Den lilla finess jag använder mest"
+    ],
+    "cafe-budget": [
+      "Du öppnar kafé för en kväll. Vad går de sista kronorna till?",
+      "En specialdryck som bara finns i kväll",
+      "Skönare stolar så att folk stannar längre",
+      "Ett gruppfoto per bord att ta med hem"
+    ],
+    "one-workshop": [
+      "Vilken helgkurs skulle du anmäla dig till direkt?",
+      "En där jag får göra något jag länge velat ha",
+      "En med en lärare jag beundrar",
+      "En jag kan gå med en vän jag sällan träffar"
+    ],
+    "project-hour": [
+      "I morgon visar du upp ditt projekt. Hur använder du sista timmen?",
+      "Låter någon prova och ser var det tar stopp",
+      "Finslipar min favoritdetalj",
+      "Övar på att förklara det i tre meningar"
+    ],
+    "empty-afternoon": [
+      "Två lediga timmar i en ny stad. Vart går du?",
+      "Till den livliga marknaden runt hörnet",
+      "Till den lilla butiken jag sparade före resan",
+      "Till en fönsterplats där jag kan kika ut på gatan"
+    ],
+    "postcard-space": [
+      "Du får ta hem en enda liten souvenir. Vilken väljer du?",
+      "En biljett med dagens resväg på baksidan",
+      "Något lokalt som jag använder varje dag",
+      "Ett vykort från en reskamrat"
+    ],
+    "train-seat": [
+      "Tre timmar på tåget på egen hand. Var sitter du helst?",
+      "Vid fönstret för utsikten",
+      "Vid gången så att jag kan sträcka på benen",
+      "I tyst avdelning för att läsa eller ta en tupplur"
+    ],
+    "soundtrack": [
+      "Vilken stund hemma förtjänar en egen signaturmelodi?",
+      "När jag drar undan gardinerna på morgonen",
+      "Det första fräset i stekpannan",
+      "Precis innan jag släcker den sista lampan"
+    ],
+    "spare-chair": [
+      "Vännerna kommer om tio minuter. Vad fixar du först?",
+      "En kanna te som står klar när de kommer",
+      "Stolar i en ring så att vi kan prata",
+      "En låt att spela när alla är här"
+    ],
+    "five-free-minutes": [
+      "Det tar fem minuter att koka upp vattnet. Vad gör du så länge?",
+      "Tittar ut genom fönstret för att se vad som händer",
+      "Sätter på en låt jag hinner lyssna klart på",
+      "Plockar undan det jag just använt"
+    ]
+  },
+  "tr": {
+    "family-radio": [
+      "Evde on saniye ses kaydedeceksin. Mikrofonu nereye koyarsın?",
+      "Yemek seslerini almak için mutfağa",
+      "Tanıdık bir sözü yakalamak için sofraya",
+      "Sokağımızın seslerini duymak için pencere kenarına"
+    ],
+    "photo-back": [
+      "Eski bir fotoğrafın arkasında tek satır yer var. Ne yazarsın?",
+      "Fotoğraftaki herkesin lakabını",
+      "Fotoğraf çekilmeden hemen önce söylenen sözü",
+      "O yerin bugünkü hâlini"
+    ],
+    "kitchen-note": [
+      "Bir aile tarifine hangi notu eklersin?",
+      "Hangi baharatın yerini hiçbir şeyin tutmadığını",
+      "“Göz kararı” denen ölçünün tam olarak ne kadar olduğunu",
+      "Bu yemeği genelde hangi günlerde yaptığımızı"
+    ],
+    "plot-twist": [
+      "Az önce çok tuhaf bir şey oldu. Arkadaşına nasıl anlatırsın?",
+      "Sonra ne oldu, asla tahmin edemezsin.",
+      "Önce şu fotoğrafa bir bak.",
+      "Her şey evden çıktığım anda başladı."
+    ],
+    "first-day-note": [
+      "Arkadaşın ilk kez sahneye çıkacak ve çok heyecanlı. Ne yazarsın?",
+      "Ön sıradayım. Benimle konuşuyormuş gibi düşün.",
+      "İlk iki cümleyi birlikte prova edelim mi?",
+      "Çıkışta beni bul, güzel bir şeyler yemeye gidelim."
+    ],
+    "museum-caption": [
+      "Kenarı kırık kupan müzeye girdi. Etiketinde ne yazıyor?",
+      "Her gün görev başında. Emeklilik düşünmüyor.",
+      "Kırık, tam da elimi koymadığım tarafta.",
+      "Hikâyesini mi merak ettin? Önce bir doldur bakalım."
+    ],
+    "teach-one-trick": [
+      "Bir püf noktası öğretmek için bir dakikan var. Nasıl başlarsın?",
+      "En önemli hareketi gösteririm",
+      "Önce denemesini ister, sonra ipuçları veririm",
+      "Bitmiş iki örneği karşılaştırırım"
+    ],
+    "old-neighborhood": [
+      "Arkadaşın eski mahallene taşınıyor. Haritada nereyi işaretlersin?",
+      "Geç saatte bile sıcak yemek bulabileceği yeri",
+      "Yağmurda bile kullanılabilen kestirme yolu",
+      "On dakika soluklanabileceği bir bankı"
+    ],
+    "handwritten-manual": [
+      "Sevdiğin bir aleti devrederken hangi ipucunu verirsin?",
+      "Düzgün çalışırken nasıl ses çıkardığını",
+      "Hangi parçayı kendi başına değiştirebileceğini",
+      "En sık kullandığım, pek fark edilmeyen özelliğini"
+    ],
+    "cafe-budget": [
+      "Tek gecelik bir kafe açıyorsun. Kalan parayı neye harcarsın?",
+      "Sadece bu gece sunulacak özel bir içeceğe",
+      "Herkes biraz daha kalsın diye rahat sandalyelere",
+      "Her masaya hatıra olarak verilecek bir grup fotoğrafına"
+    ],
+    "one-workshop": [
+      "Hangi hafta sonu atölyesine hemen yazılırsın?",
+      "Uzun zamandır istediğim bir şeyi yapabileceğim atölyeye",
+      "Hayran olduğum birinin verdiği atölyeye",
+      "Nadiren görüştüğüm bir arkadaşımla katılabileceğim atölyeye"
+    ],
+    "project-hour": [
+      "Yarın projeni tanıtıyorsun. Son bir saati nasıl kullanırsın?",
+      "Birine denetir, nerede takıldığına bakarım",
+      "En sevdiğim ayrıntıya son bir dokunuş yaparım",
+      "Üç cümlede anlatmayı prova ederim"
+    ],
+    "empty-afternoon": [
+      "Yeni bir şehirde iki saatin boş. Nereye gidersin?",
+      "Köşedeki hareketli pazara",
+      "Yola çıkmadan önce kaydettiğim küçük dükkâna",
+      "Sokağı izleyebileceğim bir pencere kenarına"
+    ],
+    "postcard-space": [
+      "Geziden tek bir küçük hatıra getireceksin. Hangisini seçersin?",
+      "Arkasına günün rotasını yazdığım bileti",
+      "Her gün kullanacağım yöresel bir eşyayı",
+      "Yol arkadaşımın bana yazdığı kartpostalı"
+    ],
+    "train-seat": [
+      "Üç saatlik tren yolculuğunda yalnızsın. Hangi yeri seçersin?",
+      "Manzarayı görmek için cam kenarını",
+      "Rahatça kalkıp dolaşmak için koridor tarafını",
+      "Kitap okumak ya da uyumak için sessiz vagonu"
+    ],
+    "soundtrack": [
+      "Evdeki hangi anın kendine ait bir müziği olsun isterdin?",
+      "Sabah perdeleri açtığım anın",
+      "Tavadan ilk cızırtının geldiği anın",
+      "Gece son ışığı kapatmadan hemen önceki anın"
+    ],
+    "spare-chair": [
+      "Arkadaşların on dakika sonra geliyor. Önce ne hazırlarsın?",
+      "Gelir gelmez içebilecekleri bir demlik çay",
+      "Sohbet için daire şeklinde dizilmiş sandalyeler",
+      "Herkes geldiğinde çalacağım bir şarkı"
+    ],
+    "five-free-minutes": [
+      "Suyun kaynamasına beş dakika var. Bu sırada ne yaparsın?",
+      "Pencereden dışarıda neler olduğuna bakarım",
+      "Sonuna kadar dinleyebileceğim bir şarkı açarım",
+      "Az önce kullandığım eşyaları yerlerine koyarım"
+    ]
+  },
+  "id": {
+    "family-radio": [
+      "Rekam sepuluh detik suara di rumah. Mikrofon mau ditaruh di mana?",
+      "Di dapur, untuk merekam suara orang memasak",
+      "Di meja makan, untuk menangkap ucapan khas keluarga",
+      "Di dekat jendela, untuk merekam suara jalanan sehari-hari"
+    ],
+    "photo-back": [
+      "Hanya muat satu baris di balik foto lama. Apa yang kamu tulis?",
+      "Nama panggilan semua orang di foto",
+      "Ucapan seseorang sesaat sebelum foto diambil",
+      "Keadaan tempat itu sekarang"
+    ],
+    "kitchen-note": [
+      "Catatan apa yang ingin kamu tambahkan ke resep keluarga?",
+      "Bumbu yang sama sekali tak bisa diganti",
+      "Berapa banyak sebenarnya takaran “secukupnya”",
+      "Kapan biasanya kami membuat hidangan ini"
+    ],
+    "plot-twist": [
+      "Baru saja terjadi hal konyol. Bagaimana kamu cerita ke teman?",
+      "Kamu pasti nggak bisa tebak apa yang terjadi setelah itu.",
+      "Coba lihat foto ini dulu.",
+      "Semuanya berawal waktu aku keluar rumah."
+    ],
+    "first-day-note": [
+      "Temanmu gugup menjelang pentas pertama. Apa pesanmu?",
+      "Aku duduk paling depan. Anggap aja lagi ngobrol sama aku.",
+      "Mau latihan dua kalimat pertama bareng aku?",
+      "Cari aku setelah pentas, kita makan enak, yuk."
+    ],
+    "museum-caption": [
+      "Cangkirmu yang gompal masuk museum. Apa tulisan di labelnya?",
+      "Masih bertugas setiap hari. Belum ada rencana pensiun.",
+      "Bagian yang gompal pas di sisi yang tak kupegang.",
+      "Mau tahu ceritanya? Isi dulu cangkirnya."
+    ],
+    "teach-one-trick": [
+      "Punya semenit untuk mengajarkan satu trik. Mulai dari mana?",
+      "Peragakan gerakan yang paling penting",
+      "Biarkan dia mencoba dulu, lalu beri petunjuk",
+      "Bandingkan dua contoh yang sudah jadi"
+    ],
+    "old-neighborhood": [
+      "Teman pindah ke lingkungan lamamu. Apa yang kamu tandai di peta?",
+      "Tempat makan yang masih menyajikan makanan hangat larut malam",
+      "Jalan pintas yang bisa dilewati meski hujan",
+      "Bangku untuk beristirahat sepuluh menit"
+    ],
+    "handwritten-manual": [
+      "Saat memberikan alat kesayanganmu, tips apa yang kamu bagikan?",
+      "Bunyinya saat berfungsi dengan baik",
+      "Bagian yang bisa diganti sendiri",
+      "Fitur kecil yang paling sering kupakai"
+    ],
+    "cafe-budget": [
+      "Buka kafe semalam saja. Sisa anggarannya untuk apa?",
+      "Minuman spesial yang hanya dijual malam ini",
+      "Kursi yang lebih nyaman supaya orang betah",
+      "Foto bersama untuk dibawa pulang oleh setiap rombongan"
+    ],
+    "one-workshop": [
+      "Kelas akhir pekan mana yang bikin kamu langsung mendaftar?",
+      "Kelas membuat barang yang sudah lama kuinginkan",
+      "Kelas yang diajar seseorang yang kukagumi",
+      "Kelas yang bisa kuikuti bersama teman yang jarang kutemui"
+    ],
+    "project-hour": [
+      "Besok proyekmu diluncurkan. Bagaimana memakai satu jam terakhir?",
+      "Lihat di mana orang yang mencobanya menemui kesulitan",
+      "Poles lagi detail favoritku",
+      "Latihan menjelaskannya dalam tiga kalimat"
+    ],
+    "empty-afternoon": [
+      "Ada dua jam luang di kota baru. Mau ke mana?",
+      "Ke pasar ramai di ujung jalan",
+      "Ke toko kecil yang kutandai sebelum berangkat",
+      "Duduk dekat jendela sambil mengamati jalanan"
+    ],
+    "postcard-space": [
+      "Hanya bisa bawa satu suvenir kecil. Pilih yang mana?",
+      "Tiket dengan catatan rute hari itu di belakangnya",
+      "Barang khas setempat yang akan kupakai setiap hari",
+      "Kartu pos tulisan teman seperjalanan"
+    ],
+    "train-seat": [
+      "Tiga jam naik kereta sendiri. Pilih tempat duduk yang mana?",
+      "Dekat jendela untuk menikmati pemandangan",
+      "Di sisi lorong supaya mudah bangun dan meregangkan kaki",
+      "Di gerbong tenang untuk membaca atau tidur sebentar"
+    ],
+    "soundtrack": [
+      "Momen apa di rumah yang pantas punya lagu tema sendiri?",
+      "Saat membuka tirai pada pagi hari",
+      "Saat terdengar desis pertama dari wajan",
+      "Sesaat sebelum mematikan lampu terakhir"
+    ],
+    "spare-chair": [
+      "Teman-teman datang sepuluh menit lagi. Apa yang disiapkan dulu?",
+      "Seteko teh untuk menyambut mereka",
+      "Kursi yang ditata melingkar agar enak mengobrol",
+      "Lagu yang akan kuputar begitu semuanya tiba"
+    ],
+    "five-free-minutes": [
+      "Air mendidih lima menit lagi. Sambil menunggu, kamu mau apa?",
+      "Melihat apa yang terjadi di luar jendela",
+      "Memutar lagu yang bisa kudengarkan sampai habis",
+      "Membereskan barang yang baru kupakai"
+    ]
+  },
+  "vi": {
+    "family-radio": [
+      "Bạn có 10 giây để ghi âm ở nhà. Bạn đặt mic ở đâu?",
+      "Trong bếp để thu tiếng nấu nướng",
+      "Bên bàn ăn để thu một câu cửa miệng quen thuộc",
+      "Cạnh cửa sổ để thu những âm thanh quen thuộc ngoài phố"
+    ],
+    "photo-back": [
+      "Mặt sau ảnh cũ chỉ đủ viết một dòng. Bạn viết gì?",
+      "Biệt danh của từng người trong ảnh",
+      "Câu ai đó nói ngay trước khi bấm máy",
+      "Nơi chụp ảnh bây giờ trông thế nào"
+    ],
+    "kitchen-note": [
+      "Bạn sẽ ghi chú gì vào công thức món ăn gia đình?",
+      "Gia vị nào nhất định không thể thay thế",
+      "“Một chút” thực ra là bao nhiêu",
+      "Nhà mình thường nấu món này vào dịp nào"
+    ],
+    "plot-twist": [
+      "Vừa xảy ra một chuyện khó tin. Bạn mở lời với bạn thân thế nào?",
+      "Đố cậu đoán được chuyện gì xảy ra tiếp theo đấy.",
+      "Xem tấm ảnh này trước đã.",
+      "Chuyện là thế này, từ lúc tớ bước ra khỏi nhà…"
+    ],
+    "first-day-note": [
+      "Bạn mình hồi hộp trước lần đầu lên sân khấu. Bạn nhắn gì?",
+      "Tớ ngồi hàng đầu, cứ coi như đang nói chuyện với tớ nhé.",
+      "Tập thử hai câu mở đầu với tớ không?",
+      "Diễn xong tìm tớ nhé, mình đi ăn món gì ngon ngon."
+    ],
+    "museum-caption": [
+      "Chiếc cốc mẻ của bạn vào bảo tàng. Bảng chú thích ghi gì?",
+      "Vẫn đi làm mỗi ngày. Chưa có ý định nghỉ hưu.",
+      "Chỗ mẻ vừa hay nằm phía đối diện tay cầm của tôi.",
+      "Muốn nghe chuyện à? Rót đầy cốc trước đã."
+    ],
+    "teach-one-trick": [
+      "Chỉ có một phút để dạy bạn một mẹo. Bạn bắt đầu từ đâu?",
+      "Làm mẫu động tác quan trọng nhất",
+      "Để bạn thử trước rồi gợi ý",
+      "Đặt hai thành phẩm cạnh nhau để chỉ ra điểm khác biệt"
+    ],
+    "old-neighborhood": [
+      "Bạn thân chuyển tới khu phố cũ của bạn. Bạn đánh dấu nơi nào?",
+      "Quán vẫn có đồ ăn nóng lúc đêm muộn",
+      "Lối tắt đi được cả khi trời mưa",
+      "Chiếc ghế dài để nghỉ chân mười phút"
+    ],
+    "handwritten-manual": [
+      "Khi trao lại món đồ nghề yêu thích, bạn sẽ dặn điều gì?",
+      "Âm thanh lúc nó hoạt động bình thường",
+      "Bộ phận nào có thể tự thay",
+      "Tính năng nhỏ ít ai để ý mà tôi dùng nhiều nhất"
+    ],
+    "cafe-budget": [
+      "Quán cà phê chỉ mở tối nay. Bạn dùng số tiền còn lại làm gì?",
+      "Làm món đồ uống chỉ bán tối nay",
+      "Đổi ghế êm hơn để mọi người ngồi chơi lâu hơn",
+      "Chụp cho mỗi bàn một tấm ảnh chung mang về"
+    ],
+    "one-workshop": [
+      "Lớp thủ công cuối tuần nào khiến bạn đăng ký ngay?",
+      "Lớp làm món đồ mình đã muốn có từ lâu",
+      "Lớp của một người mình rất ngưỡng mộ",
+      "Lớp có thể rủ một người bạn hiếm khi gặp đi cùng"
+    ],
+    "project-hour": [
+      "Mai bạn ra mắt dự án. Bạn dành giờ cuối cùng để làm gì?",
+      "Xem người dùng thử gặp khó khăn ở đâu",
+      "Chỉnh thêm chi tiết mình thích nhất",
+      "Tập giải thích thật rõ trong ba câu"
+    ],
+    "empty-afternoon": [
+      "Có hai giờ rảnh ở một thành phố lạ. Bạn đi đâu?",
+      "Khu chợ nhộn nhịp ngay góc phố",
+      "Tiệm nhỏ mình đã lưu trước chuyến đi",
+      "Một chỗ cạnh cửa sổ để ngắm phố"
+    ],
+    "postcard-space": [
+      "Chỉ mang về một món quà lưu niệm nhỏ. Bạn chọn gì?",
+      "Tấm vé có ghi lộ trình hôm ấy ở mặt sau",
+      "Một món đồ địa phương mình sẽ dùng mỗi ngày",
+      "Tấm bưu thiếp do bạn đồng hành viết cho mình"
+    ],
+    "train-seat": [
+      "Đi tàu một mình ba tiếng. Bạn thích ngồi ở đâu?",
+      "Cạnh cửa sổ để ngắm cảnh",
+      "Cạnh lối đi để dễ đứng lên duỗi chân",
+      "Trong toa yên tĩnh để đọc sách hoặc chợp mắt"
+    ],
+    "soundtrack": [
+      "Khoảnh khắc nào ở nhà xứng đáng có nhạc hiệu riêng?",
+      "Lúc kéo rèm đón buổi sáng",
+      "Khi tiếng xèo đầu tiên vang lên trong chảo",
+      "Ngay trước khi tắt ngọn đèn cuối cùng"
+    ],
+    "spare-chair": [
+      "Mười phút nữa bạn bè sẽ đến. Bạn chuẩn bị gì trước?",
+      "Một ấm trà để mời mọi người ngay khi đến",
+      "Xếp ghế thành vòng tròn để trò chuyện",
+      "Chọn một bài hát để bật khi mọi người đến đủ"
+    ],
+    "five-free-minutes": [
+      "Năm phút nữa nước mới sôi. Bạn làm gì trong lúc chờ?",
+      "Nhìn ra cửa sổ xem bên ngoài có gì",
+      "Bật một bài hát vừa đủ thời gian nghe hết",
+      "Cất những món đồ mình vừa dùng"
+    ]
+  },
+  "th": {
+    "family-radio": [
+      "ถ้ามีเวลาอัดเสียงที่บ้านสิบวินาที จะวางไมค์ไว้ตรงไหน?",
+      "ในครัว ให้ได้ยินเสียงทำกับข้าว",
+      "ข้างโต๊ะกินข้าว ให้ได้ยินคำพูดติดปากที่คุ้นเคย",
+      "ริมหน้าต่าง ให้ได้ยินเสียงถนนที่ได้ยินทุกวัน"
+    ],
+    "photo-back": [
+      "หลังรูปเก่าเขียนได้แค่บรรทัดเดียว จะเขียนอะไร?",
+      "ชื่อเล่นของทุกคนในรูป",
+      "ประโยคที่ใครสักคนพูดก่อนกดชัตเตอร์",
+      "สถานที่ในรูปเปลี่ยนไปอย่างไรบ้าง"
+    ],
+    "kitchen-note": [
+      "ถ้าจะจดอะไรเพิ่มในสูตรอาหารประจำบ้าน จะจดอะไร?",
+      "เครื่องปรุงที่เปลี่ยนแล้วรสจะไม่เหมือนเดิม",
+      "ที่บอกว่า “นิดหน่อย” จริง ๆ แล้วเท่าไร",
+      "ที่บ้านมักทำเมนูนี้ในโอกาสไหน"
+    ],
+    "plot-twist": [
+      "เพิ่งเจอเรื่องพิลึกมา จะเริ่มเล่าให้เพื่อนฟังอย่างไร?",
+      "เดาไม่ออกแน่ว่าเกิดอะไรขึ้นต่อ",
+      "ดูรูปนี้ก่อนนะ",
+      "เรื่องมันเริ่มตั้งแต่ตอนออกจากบ้านเลย"
+    ],
+    "first-day-note": [
+      "เพื่อนตื่นเต้นก่อนขึ้นเวทีครั้งแรก จะส่งข้อความว่าอะไร?",
+      "เรานั่งแถวหน้านะ คิดซะว่าคุยกับเราอยู่",
+      "ลองซ้อมสองประโยคแรกด้วยกันไหม?",
+      "ลงเวทีแล้วมาหาเรานะ ไปหาอะไรกินอร่อย ๆ กัน"
+    ],
+    "museum-caption": [
+      "แก้วใบโปรดที่บิ่นได้ไปอยู่ในพิพิธภัณฑ์ ป้ายจะเขียนว่าอะไร?",
+      "ยังทำงานทุกวัน ไม่มีแผนจะเกษียณ",
+      "บิ่นตรงข้ามกับด้านที่มือจับพอดี",
+      "อยากฟังเรื่องของแก้วใบนี้เหรอ? เติมน้ำให้เต็มก่อนสิ"
+    ],
+    "teach-one-trick": [
+      "มีเวลาหนึ่งนาทีสอนเคล็ดลับให้เพื่อน จะเริ่มอย่างไร?",
+      "ทำท่าที่สำคัญที่สุดให้ดูก่อน",
+      "ให้เพื่อนลองทำแล้วคอยบอกวิธี",
+      "นำผลงานสองชิ้นมาเทียบให้ดูว่าแตกต่างกันอย่างไร"
+    ],
+    "old-neighborhood": [
+      "เพื่อนย้ายไปอยู่ย่านเก่าของคุณ จะปักหมุดตรงไหนให้เพื่อน?",
+      "ร้านที่ยังมีข้าวร้อน ๆ ให้กินตอนดึก",
+      "ทางลัดที่เดินได้แม้ฝนตก",
+      "ม้านั่งที่แวะพักหายใจได้สักสิบนาที"
+    ],
+    "handwritten-manual": [
+      "จะส่งต่อเครื่องมือชิ้นโปรด อยากบอกเคล็ดลับอะไร?",
+      "ตอนทำงานปกติเสียงเป็นอย่างไร",
+      "ชิ้นส่วนไหนเปลี่ยนเองได้",
+      "ลูกเล่นเล็ก ๆ ที่ใช้บ่อยที่สุด"
+    ],
+    "cafe-budget": [
+      "เปิดคาเฟ่แค่คืนเดียว จะใช้งบที่เหลือทำอะไร?",
+      "ทำเครื่องดื่มพิเศษที่สั่งได้แค่คืนนี้",
+      "เปลี่ยนเก้าอี้ให้นั่งสบาย จะได้อยู่นานขึ้น",
+      "ถ่ายรูปหมู่ให้แต่ละโต๊ะเอากลับบ้าน"
+    ],
+    "one-workshop": [
+      "คลาสงานฝีมือวันหยุดแบบไหนที่เห็นแล้วสมัครเลย?",
+      "คลาสที่ได้ทำของที่อยากได้มานาน",
+      "คลาสที่สอนโดยคนที่ชื่นชม",
+      "คลาสที่ชวนเพื่อนที่ไม่ค่อยได้เจอไปด้วยกันได้"
+    ],
+    "project-hour": [
+      "พรุ่งนี้จะเปิดตัวผลงาน จะใช้ชั่วโมงสุดท้ายทำอะไร?",
+      "ให้คนลองใช้แล้วดูว่าติดขัดตรงไหน",
+      "เก็บรายละเอียดส่วนที่ชอบที่สุดอีกครั้ง",
+      "ซ้อมอธิบายให้เข้าใจในสามประโยค"
+    ],
+    "empty-afternoon": [
+      "มีเวลาว่างสองชั่วโมงในเมืองที่ไม่คุ้นเคย จะไปไหน?",
+      "ตลาดคึกคักตรงหัวมุม",
+      "ร้านเล็ก ๆ ที่บันทึกไว้ก่อนออกเดินทาง",
+      "หาที่นั่งริมหน้าต่างมองผู้คนบนถนน"
+    ],
+    "postcard-space": [
+      "เอาของที่ระลึกชิ้นเล็กกลับได้ชิ้นเดียว จะเลือกอะไร?",
+      "ตั๋วที่จดเส้นทางวันนั้นไว้ด้านหลัง",
+      "ของพื้นบ้านที่ใช้ได้ทุกวัน",
+      "โปสการ์ดที่เพื่อนร่วมทางเขียนให้"
+    ],
+    "train-seat": [
+      "นั่งรถไฟคนเดียวสามชั่วโมง อยากได้ที่นั่งแบบไหน?",
+      "ริมหน้าต่างเพื่อชมวิว",
+      "ริมทางเดินจะได้ลุกมายืดเส้นง่าย ๆ",
+      "ตู้เงียบ ๆ จะได้อ่านหนังสือหรืองีบหลับ"
+    ],
+    "soundtrack": [
+      "ช่วงไหนที่บ้านควรมีเพลงประจำฉากเป็นของตัวเอง?",
+      "ตอนเปิดม่านยามเช้า",
+      "ตอนเสียงฉ่าแรกดังจากกระทะ",
+      "ก่อนปิดไฟดวงสุดท้ายตอนกลางคืน"
+    ],
+    "spare-chair": [
+      "อีกสิบนาทีเพื่อนจะมาถึงบ้าน จะเตรียมอะไรก่อน?",
+      "ชาหนึ่งกาให้เพื่อนดื่มทันทีที่มาถึง",
+      "จัดเก้าอี้เป็นวงให้นั่งคุยกัน",
+      "เลือกเพลงไว้เปิดตอนทุกคนมาครบ"
+    ],
+    "five-free-minutes": [
+      "อีกห้านาทีน้ำจะเดือด ระหว่างรอจะทำอะไร?",
+      "มองออกไปนอกหน้าต่างว่ามีอะไรเกิดขึ้นบ้าง",
+      "เปิดเพลงที่ฟังได้จบพอดีหนึ่งเพลง",
+      "เก็บของที่เพิ่งใช้เข้าที่"
+    ]
+  },
+  "hi": {
+    "family-radio": [
+      "घर की दस सेकंड की आवाज़ रिकॉर्ड करनी है। माइक कहाँ रखेंगे?",
+      "रसोई में, ताकि खाना बनने की आवाज़ आए",
+      "खाने की मेज़ पर, ताकि घर का कोई जाना-पहचाना जुमला सुनाई दे",
+      "खिड़की के पास, ताकि गली की रोज़ की आवाज़ें आएँ"
+    ],
+    "photo-back": [
+      "पुरानी तस्वीर के पीछे एक ही पंक्ति की जगह है। क्या लिखेंगे?",
+      "तस्वीर में दिख रहे सबके घर के नाम",
+      "फ़ोटो खिंचने से ठीक पहले किसी की कही हुई बात",
+      "आज वह जगह कैसी दिखती है"
+    ],
+    "kitchen-note": [
+      "घर की किसी ख़ास रेसिपी के साथ क्या नोट लिखेंगे?",
+      "कौन सा मसाला बदलते ही स्वाद बदल जाता है",
+      "‘थोड़ा सा’ असल में कितना होता है",
+      "हमारे घर में यह पकवान कब बनता है"
+    ],
+    "plot-twist": [
+      "अभी कुछ अजीब हुआ है। दोस्त को बताने की शुरुआत कैसे करेंगे?",
+      "सोच भी नहीं सकते कि उसके बाद क्या हुआ!",
+      "पहले ये फ़ोटो देखो।",
+      "बात मेरे घर से निकलने के वक़्त से शुरू होती है।"
+    ],
+    "first-day-note": [
+      "दोस्त पहली बार मंच पर जाने से घबरा रहा है। क्या संदेश भेजेंगे?",
+      "मैं पहली कतार में हूँ। मान लो मुझसे ही बात कर रहे हो।",
+      "पहली दो लाइनें मेरे साथ दोहरानी हैं?",
+      "बाद में मिलना, कहीं चलकर कुछ अच्छा खाते हैं।"
+    ],
+    "museum-caption": [
+      "आपका चटका हुआ मग संग्रहालय में है। उसके नीचे क्या लिखा होगा?",
+      "रोज़ ड्यूटी पर। रिटायर होने का इरादा नहीं।",
+      "किनारा ठीक उस तरफ़ से टूटा है जहाँ मेरा हाथ नहीं जाता।",
+      "कहानी सुननी है? पहले मग तो भर दो।"
+    ],
+    "teach-one-trick": [
+      "एक मिनट में दोस्त को कोई हुनर सिखाना है। शुरुआत कहाँ से करेंगे?",
+      "सबसे ज़रूरी हरकत करके दिखाना",
+      "पहले उसे कोशिश करने देना और बीच में सुझाव देना",
+      "दो तैयार नमूने दिखाकर उनका फ़र्क समझाना"
+    ],
+    "old-neighborhood": [
+      "दोस्त आपके पुराने मोहल्ले में आया है। नक़्शे पर क्या दिखाएँगे?",
+      "वह जगह जहाँ देर रात भी गरम खाना मिलता है",
+      "वह छोटा रास्ता जो बारिश में भी काम आता है",
+      "वह बेंच जहाँ दस मिनट बैठकर सुस्ता सकते हैं"
+    ],
+    "handwritten-manual": [
+      "अपना पसंदीदा औज़ार किसी को देते वक़्त क्या बताएँगे?",
+      "ठीक से चलने पर कैसी आवाज़ आती है",
+      "कौन सा पुर्ज़ा ख़ुद बदला जा सकता है",
+      "वह छोटी सी ख़ूबी जो मेरे सबसे ज़्यादा काम आती है"
+    ],
+    "cafe-budget": [
+      "सिर्फ़ एक शाम के लिए कैफ़े खोला है। बचा पैसा कहाँ लगाएँगे?",
+      "सिर्फ़ आज की शाम मिलने वाले ख़ास पेय पर",
+      "आरामदेह कुर्सियों पर ताकि लोग कुछ देर और बैठें",
+      "हर मेज़ के लोगों को साथ ले जाने के लिए एक ग्रुप फ़ोटो देने पर"
+    ],
+    "one-workshop": [
+      "वीकेंड की किस कार्यशाला के लिए तुरंत नाम लिखवाएँगे?",
+      "जहाँ वह चीज़ बना सकूँ जो मुझे कब से चाहिए",
+      "जहाँ किसी ऐसे शख़्स से सीख सकूँ जिसका मैं क़ायल हूँ",
+      "जहाँ उस दोस्त के साथ जा सकूँ जिससे कम ही मिलना होता है"
+    ],
+    "project-hour": [
+      "कल अपना काम सबको दिखाना है। आख़िरी एक घंटे में क्या करेंगे?",
+      "किसी को आज़माने देकर देखना कि कहाँ मुश्किल आती है",
+      "अपनी पसंदीदा बारीकी को और निखारना",
+      "तीन वाक्यों में समझाने का अभ्यास करना"
+    ],
+    "empty-afternoon": [
+      "नए शहर में दो घंटे ख़ाली हैं। कहाँ जाएँगे?",
+      "नुक्कड़ के चहल-पहल वाले बाज़ार में",
+      "उस छोटी सी दुकान पर जिसे सफ़र से पहले सहेजा था",
+      "खिड़की के पास बैठकर सड़क का नज़ारा देखने"
+    ],
+    "postcard-space": [
+      "सफ़र से एक छोटी सी निशानी ला सकते हैं। क्या चुनेंगे?",
+      "वह टिकट जिसके पीछे दिन भर का रास्ता लिखा है",
+      "वहाँ की बनी कोई चीज़ जो रोज़ काम आए",
+      "हमसफ़र का मेरे नाम लिखा पोस्टकार्ड"
+    ],
+    "train-seat": [
+      "अकेले तीन घंटे का रेल सफ़र है। कैसी सीट चाहेंगे?",
+      "खिड़की के पास, ताकि बाहर का नज़ारा देख सकूँ",
+      "रास्ते की तरफ़, ताकि आसानी से उठकर टहल सकूँ",
+      "शांत डिब्बे में, ताकि किताब पढ़ सकूँ या झपकी ले सकूँ"
+    ],
+    "soundtrack": [
+      "घर के किस पल का अपना एक ख़ास गाना होना चाहिए?",
+      "सुबह परदे खोलते वक़्त",
+      "जब कड़ाही में पहली बार छन की आवाज़ आती है",
+      "रात को आख़िरी बत्ती बुझाने से ठीक पहले"
+    ],
+    "spare-chair": [
+      "दस मिनट में दोस्त आ रहे हैं। सबसे पहले क्या तैयार करेंगे?",
+      "उनके आते ही परोसने के लिए एक केतली चाय",
+      "गोल घेरे में कुर्सियाँ ताकि सब बातें कर सकें",
+      "सबके आ जाने पर बजाने के लिए एक गाना"
+    ],
+    "five-free-minutes": [
+      "पानी उबलने में पाँच मिनट हैं। तब तक क्या करेंगे?",
+      "खिड़की से झाँककर देखना कि बाहर क्या चल रहा है",
+      "इतनी देर में पूरा सुन सकूँ ऐसा कोई गाना बजाना",
+      "अभी इस्तेमाल की हुई चीज़ें वापस जगह पर रखना"
+    ]
+  },
+  "ar": {
+    "family-radio": [
+      "لديك عشر ثوانٍ لتسجيل أصوات البيت. أين تضع الميكروفون؟",
+      "في المطبخ لأسمع أصوات إعداد الطعام",
+      "عند المائدة لألتقط عبارة مألوفة تتكرر في بيتنا",
+      "قرب النافذة لأسجل أصوات شارعنا المعتادة"
+    ],
+    "photo-back": [
+      "على ظهر صورة قديمة مساحة لسطر واحد. ماذا تكتب؟",
+      "أسماء الدلع لكل من في الصورة",
+      "ما قاله أحدهم قبل التقاط الصورة بلحظة",
+      "كيف يبدو المكان اليوم"
+    ],
+    "kitchen-note": [
+      "أي ملاحظة تضيف إلى وصفة عائلية؟",
+      "ما البهار الذي لا يمكن استبداله",
+      "كم تعني «رشة صغيرة» بالضبط",
+      "في أي مناسبات نعدّ هذا الطبق عادةً"
+    ],
+    "plot-twist": [
+      "حدث لك شيء غريب للتو. كيف تبدأ الحديث مع صديقك؟",
+      "لن تصدق ما حدث بعد ذلك!",
+      "انظر إلى هذه الصورة أولًا.",
+      "بدأت الحكاية من لحظة خروجي من البيت."
+    ],
+    "first-day-note": [
+      "صديقك متوتر قبل أول ظهور له على المسرح. ماذا تكتب له؟",
+      "أنا في الصف الأول. تخيّل أنك تتحدث معي.",
+      "ما رأيك أن نراجع أول جملتين معًا؟",
+      "تعال إليّ بعد العرض لنأكل شيئًا لذيذًا."
+    ],
+    "museum-caption": [
+      "كوبك المثلوم معروض في متحف. ماذا كُتب على بطاقته؟",
+      "في الخدمة يوميًا. لا ينوي التقاعد.",
+      "الثلمة في الجهة المقابلة تمامًا ليدي.",
+      "تريد أن تسمع الحكاية؟ املأ الكوب أولًا."
+    ],
+    "teach-one-trick": [
+      "أمامك دقيقة لتعلّم صديقك حيلة تتقنها. بمَ تبدأ؟",
+      "أعرض عليه أهم حركة",
+      "أدعه يجرّب أولًا ثم أعطيه بعض النصائح",
+      "أُريه الفرق بين نموذجين جاهزين"
+    ],
+    "old-neighborhood": [
+      "انتقل صديقك إلى حيّك القديم. أي مكان تحدّد له على الخريطة؟",
+      "مطعم يقدّم طعامًا ساخنًا حتى في وقت متأخر",
+      "طريق مختصر يمكن سلوكه حتى في المطر",
+      "مقعد يلتقط عليه أنفاسه لعشر دقائق"
+    ],
+    "handwritten-manual": [
+      "ستعطي أداتك المفضلة لشخص آخر. بماذا تنصحه؟",
+      "أصف له صوتها حين تعمل جيدًا",
+      "أخبره أي قطعة يمكنه تبديلها بنفسه",
+      "أدلّه على ميزة صغيرة أستخدمها كثيرًا"
+    ],
+    "cafe-budget": [
+      "مقهاك يفتح لليلة واحدة. كيف تنفق ما بقي من الميزانية؟",
+      "مشروب خاص لا يُقدَّم إلا الليلة",
+      "كراسٍ أريح ليطيل الضيوف الجلوس",
+      "صورة جماعية يأخذها رواد كل طاولة معهم"
+    ],
+    "one-workshop": [
+      "في أي ورشة ستسجّل فورًا لعطلة نهاية الأسبوع؟",
+      "ورشة أصنع فيها شيئًا طالما أردته",
+      "ورشة يقدّمها شخص أُعجب به",
+      "ورشة أحضرها مع صديق نادرًا ما أراه"
+    ],
+    "project-hour": [
+      "غدًا تعرض مشروعك. كيف تقضي الساعة الأخيرة؟",
+      "أراقب شخصًا يجرّبه لأعرف أين يتعثر",
+      "أحسّن التفصيل الذي أحبه أكثر من غيره",
+      "أتدرّب على شرحه في ثلاث جمل"
+    ],
+    "empty-afternoon": [
+      "لديك ساعتان في مدينة جديدة. إلى أين تذهب؟",
+      "إلى السوق النابض بالحياة عند ناصية الشارع",
+      "إلى المتجر الصغير الذي حفظت موقعه قبل السفر",
+      "إلى مقعد قرب النافذة أراقب منه الشارع"
+    ],
+    "postcard-space": [
+      "تستطيع إحضار تذكار واحد بحجم الكف. ماذا تختار؟",
+      "تذكرة كتبت على ظهرها مسار اليوم",
+      "قطعة محلية أستخدمها كل يوم",
+      "بطاقة بريدية كتبها لي رفيق الرحلة"
+    ],
+    "train-seat": [
+      "ثلاث ساعات بمفردك في القطار. أي مقعد تفضّل؟",
+      "قرب النافذة للاستمتاع بالمناظر",
+      "على الممر لأتمكن من النهوض ومدّ ساقيّ",
+      "في العربة الهادئة لأقرأ أو أغفو"
+    ],
+    "soundtrack": [
+      "أي لحظة في البيت تستحق موسيقى خاصة بها؟",
+      "لحظة فتح الستائر صباحًا",
+      "أول صوت أزيز يصدر من المقلاة",
+      "قبل أن أطفئ آخر ضوء في الليل"
+    ],
+    "spare-chair": [
+      "يصل أصدقاؤك بعد عشر دقائق. ماذا تحضّر أولًا؟",
+      "إبريق شاي ليشربوا منه فور وصولهم",
+      "أرتّب الكراسي في دائرة لنتحدث معًا",
+      "أختار أغنية أشغّلها حين يكتمل الجمع"
+    ],
+    "five-free-minutes": [
+      "يحتاج الماء إلى خمس دقائق ليغلي. ماذا تفعل وأنت تنتظر؟",
+      "أنظر من النافذة لأرى ما يحدث في الخارج",
+      "أشغّل أغنية يكفي الوقت لسماعها كاملة",
+      "أعيد الأشياء التي استخدمتها للتو إلى أماكنها"
+    ]
+  }
+}

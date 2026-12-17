@@ -159,7 +159,7 @@ class MemoirTests(unittest.TestCase):
         self.assertEqual(links(), initial[1:])
 
     def test_cover_is_literal_offline_and_can_be_reset(self):
-        self.assertIn("<h1>我的人生</h1>", self.read())
+        self.assertIn("<h1>My Life</h1>", self.read())
         self.assertTrue(self.submit("我和朋友把船取名为 A & B。-t"))
         original = self.read()
         title, author = "河岸</title><script>&", "阿泉<img src=x>"
@@ -185,7 +185,7 @@ class MemoirTests(unittest.TestCase):
         self.assertEqual(core.run(["card"])["book"], str(self.book))
         self.assertEqual(self.read(), customized)
         core.run(["cover"], io.BytesIO(b"\n\n"))
-        self.assertIn("<h1>我的人生</h1>", self.read())
+        self.assertIn("<h1>My Life</h1>", self.read())
         self.assertEqual(self.read(), original)
 
     def test_forget_removes_the_story_from_both_views_and_subsequent_rebuilds(self):

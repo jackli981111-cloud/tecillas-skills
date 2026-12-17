@@ -21,6 +21,16 @@
   const selector = composers[location.hostname];
   if (!selector || window !== window.top) return;
 
+  // A popup may ask for exactly one public attribute. Never send the raw
+  // attribute, a URL or any part of the page's text in this reply.
+  const pageLanguage = () => bookLanguage(document.documentElement?.lang);
+  chrome.runtime.onMessage.addListener((message, sender, reply) => {
+    if (sender.id === chrome.runtime.id && sender.url === chrome.runtime.getURL("recall.html") &&
+        message?.type === "pageLanguage" && Object.keys(message).length === 1) {
+      reply(pageLanguage());
+    }
+  });
+
   const buttons = {
     "muse.ai": 'button[aria-label="Send"]',
     "chat.qwen.ai": '.message-input-right-button-send',
@@ -125,7 +135,11 @@
       const current = editor.isConnected ? editor : document.querySelector(selector);
       if (current && !textOf(current).trim()) {
         pending.delete(editor);
-        chrome.runtime.sendMessage({ type: "submit", prompt }).catch(() => {});
+        const message = { type: "submit", prompt };
+        // A browser UI fallback is for the popup only. Never replace an AI preference with it.
+        const aiLanguage = pageLanguage();
+        if (aiLanguage) message.aiLanguage = aiLanguage;
+        chrome.runtime.sendMessage(message).catch(() => {});
       } else if (!delays.length || (current && textOf(current) !== prompt)) {
         pending.delete(editor);
       } else {

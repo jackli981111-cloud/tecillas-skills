@@ -11,10 +11,12 @@ import tempfile
 from contextlib import contextmanager, redirect_stdout, redirect_stderr
 
 
-VERSION = "0.9.0"
+VERSION = "0.10.0"
 INSTALLER = Path(__file__).resolve()
 PACKAGE = INSTALLER.parent if (INSTALLER.parent / "SKILL.md").is_file() else INSTALLER.parent / "persona-core"
 RUNTIME_FILES = (
+    "scripts/language.py", "scripts/book_languages.py", "studio/locale.js",
+    "browser/language.js", "browser/recall_languages.js", "references/quiz-i18n.json",
     "scripts/personal.py", "scripts/profile_suggestions.py", "scripts/resume_render.py", "scripts/resume_pdf.h",
     "studio/profile.css", "studio/profile.js", "studio/social.js",
     "scripts/install_check.py", "scripts/studio.py", "scripts/studio_data.py", "scripts/studio_mac.m",
@@ -28,7 +30,7 @@ RUNTIME_FILES = (
     "browser/manifest.json", "browser/background.js", "browser/composer.js",
     "browser/recall.html", "browser/recall.js", "browser/recall.css",
 )
-FILES = ("INSTALL.md", "Studio.command", "快速上手.html", "install.py", "README.md", "Install.command", "Read.command", "Codex-Tab.command", "Recall.command",
+FILES = ("Quickstart.html", "INSTALL.md", "Studio.command", "快速上手.html", "install.py", "README.md", "Install.command", "Read.command", "Codex-Tab.command", "Recall.command",
          "SKILL.md", "LICENSE", *RUNTIME_FILES)
 CLIENT_NAMES = {"codex": "Codex", "claude-code": "Claude Code"}
 CLIENTS = tuple(CLIENT_NAMES)
@@ -212,7 +214,8 @@ def selected_clients(client, project, *, fallback=True):
     return detected or (("codex",) if fallback else ())
 
 
-def install(client="auto", project=None, home=None, filevault=False, *, clear_legacy_filevault=False, agent=False):
+def install(client="auto", project=None, home=None, filevault=False, *, clear_legacy_filevault=False,
+            agent=False, ai_language=None):
     os.umask(0o077)
     if project is not None:
         if client == "browser":
@@ -226,6 +229,14 @@ def install(client="auto", project=None, home=None, filevault=False, *, clear_le
     # Load only release code, never scripts in legacy or project directories.
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(PACKAGE / "scripts"))
+    # Pass only a supported tag to init. Preferences never belong in hook
+    # commands, assistant configuration, installation receipts or chat logs.
+    language_args = []
+    if ai_language:
+        from language import normalize
+        tag = normalize(ai_language)
+        if tag:
+            language_args = ["--ai-language", tag]
     from profile_location import (bind_home, clear_legacy_filevault_policy, installed_home, private_dir,
                                   require_encrypted_archive, requires_filevault, unbind_home)
     from local_volume import require_filevault, require_local_volume
@@ -301,11 +312,11 @@ def install(client="auto", project=None, home=None, filevault=False, *, clear_le
             bind_home(runtime, profile)
         retire_legacy(migrate=True)
         result = subprocess.run([sys.executable, "-E", "-s", "-S", "-B", str(runtime / "scripts/core.py"),
-                                 "--home", str(profile), "init"], capture_output=True, text=True)
+                                 "--home", str(profile), "init", *language_args], capture_output=True, text=True)
         if result.returncode:
             if "mylifebook.html" in result.stderr:
-                raise ValueError("无法生成 mylifebook.html。请检查文件权限。如有同名文件或手动修改，"
-                                 "请先将它改名保留，再重新安装。")
+                raise ValueError("Could not write mylifebook.html. Check your file permissions. "
+                                 "If you already have a file with this name or have made edits, rename it before reinstalling.")
             raise ValueError("Could not initialize the private archive. Check the selected directory and its permissions.")
         state = json.loads(result.stdout)
         bind_home(runtime, profile)
@@ -318,31 +329,35 @@ def install(client="auto", project=None, home=None, filevault=False, *, clear_le
             browser_message = register_browsers(runtime)
     if agent:
         return clients, browser
-    print(f"Tecillas mylifebook {VERSION} · 离线自传已就绪")
-    print("双击 Studio.command 写第一页、导入旧资料、查看变化或做一本小书。")
-    print(f"阅读自传 · {profile / 'mylifebook.html'}")
-    print("在 Mac 上双击 Read.command 即可阅读。")
-    print(f"私人底稿 · {profile / 'PERSONA.md'}")
+    print(f"Tecillas mylifebook {VERSION} · Your offline journal is ready.")
+    if sys.platform == "darwin":
+        print("Double-click Studio.command to write a memory or import stories.")
+        print("Use the language menu in the upper right to choose a language or follow your AI.")
+    print(f"Your book · {profile / 'mylifebook.html'}")
+    if sys.platform == "darwin":
+        print("Double-click Read.command to open your book.")
+    print(f"Private notes · {profile / 'PERSONA.md'}")
     if clients:
-        print("已注册本地消息钩子 · " + "、".join(CLIENT_NAMES[host] for host in clients))
-        print("若助手提示审核，请启用本地钩子并新开会话。")
-        if "codex" in clients and os.name == "posix":
-            print("Codex 终端如需 Tab 补全，请从 Codex-Tab.command 启动。普通启动时 Tab 可能直接发送。")
+        print("Local hooks registered · " + ", ".join(CLIENT_NAMES[host] for host in clients))
+        print("Review any hook prompts in your assistant, then start a new session.")
+        if "codex" in clients and sys.platform == "darwin":
+            print("For Tab completion, launch Codex with Codex-Tab.command. In a regular session, Tab may send your draft.")
         if claude_hooks_disabled:
-            print("Claude Code 当前配置中 disableAllHooks 已开启。该助手需要启用钩子才可自动记录。")
+            print("Claude Code has disableAllHooks enabled. Automatic capture is off for that client.")
     if browser_message:
         print(browser_message)
     print("FileVault protection verified and required for future writes." if strong else
           "Local storage verified. Tecillas keeps the archive on this device.")
-    print("回顾已存记忆 · 双击 Recall.command 或点击浏览器扩展图标。在回顾窗口输入问题，结果仅本机可见。")
+    if sys.platform == "darwin":
+        print("Double-click Recall.command to search your memories on this Mac.")
     if state.get("enabled"):
-        print("消息默认自动筛选，末尾加 -t 主动记入，-n 整条跳过。")
+        print("Capture is selective by default. Add -t to keep the full message or -n to skip it.")
     else:
-        print("本机记录已暂停。使用 resume 恢复后生效。")
+        print("Capture is paused. Use the resume command when you want to start again.")
 
 
 
-MAC_FILES = ("Studio.command", "Read.command", "Recall.command", "Codex-Tab.command", "快速上手.html")
+MAC_FILES = ("Quickstart.html", "Studio.command", "Read.command", "Recall.command", "Codex-Tab.command", "快速上手.html")
 MAC_FOLDER = "Applications/Tecillas mylifebook/" + VERSION
 
 
@@ -393,7 +408,8 @@ def _interpreter():
 
 def _agent_result(args):
     if (args.project or args.home or args.daily or args.upgrade or args.clear_legacy_filevault
-            or args.require_filevault or args.local_volume_only or args.client == "all"):
+            or args.require_filevault or args.local_volume_only or args.client == "all"
+            or (args.check and args.ai_language is not None)):
         return {"ok": False, "error": "unsupported_agent_option"}
     problem = _interpreter()
     if problem:
@@ -419,7 +435,7 @@ def _agent_result(args):
                 return {"ok": False, "error": "linked_browser_directory"}
         if mac_launchers(False) == "conflict":
             return {"ok": False, "error": "launcher_conflict"}
-        clients, browser = install(args.client, agent=True)
+        clients, browser = install(args.client, agent=True, ai_language=args.ai_language)
     result = check(runtime, contents, clients, browser=browser)
     result["launchers"] = mac_launchers(args.agent and result["ok"])
     result["studio"] = "mac_only"
@@ -501,6 +517,8 @@ def main():
                         help="Use configured assistants and browser support (default), all supported hosts, or one")
     parser.add_argument("--project", help="Limit the local hook to this workspace")
     parser.add_argument("--home", help="Absolute private local archive directory")
+    parser.add_argument("--ai-language", metavar="TAG",
+                        help="Preferred AI reply language as a BCP 47 tag (e.g. zh-CN). Optional on install only.")
     storage = parser.add_mutually_exclusive_group()
     storage.add_argument("--require-filevault", action="store_true",
                          help="Opt in to verified FileVault before installation and each capture on macOS")
@@ -514,7 +532,7 @@ def main():
         return agent_main(args)
     try:
         install(args.client, args.project, args.home, args.require_filevault,
-                clear_legacy_filevault=args.clear_legacy_filevault)
+                clear_legacy_filevault=args.clear_legacy_filevault, ai_language=args.ai_language)
     except (OSError, ValueError) as exc:
         print(f"Installation stopped. {exc}", file=sys.stderr)
         return 1

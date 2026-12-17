@@ -79,5 +79,5 @@ def register_browsers(runtime):
             if any(p.is_symlink() for p in (folder, *folder.parents) if p != Path.home().parent):
                 raise ValueError("A browser configuration directory contains a symbolic link.")
             _publish(folder / (HOST_NAME + ".json"), data, 0o600)
-    return ("网页聊天 · 在 Chrome 或 Edge 扩展页打开开发者模式，点“加载已解压的扩展程序”，选择 "
-            + str(runtime / "browser") + "，然后刷新聊天页。")
+    return ("In Chrome or Edge, open Extensions, turn on Developer mode and choose Load unpacked. "
+            + "Select " + str(runtime / "browser") + " and refresh your chat page.")

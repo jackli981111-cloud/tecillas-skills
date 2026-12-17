@@ -1,21 +1,27 @@
 <!doctype html>
-<html lang="zh-CN"><head>
+<html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data: blob:; media-src data: blob:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'">
-<title>Tecillas mylifebook · 我的书房</title>
+<title>Tecillas mylifebook · My journal</title>
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="profile.css">
-<script defer src="social.js"></script><script defer src="profile.js"></script><script defer src="app.js"></script></head>
+<script defer src="locale.js"></script><script defer src="social.js"></script><script defer src="profile.js"></script><script defer src="app.js"></script></head>
 <body>
 <aside>
-  <div class="brand">Tecillas <i>mylifebook</i></div>
-  <button id="new">＋　写一段回忆</button>
-  <nav id="nav" aria-label="书房导航"></nav>
-  <div class="status"><span id="mode">仅在本机</span><button class="ghost" id="refresh">刷新</button></div>
+  <button class="brand" id="brand" aria-label="Tecillas mylifebook · My journal">mylifebook</button>
+  <div id="quick" role="navigation" aria-label="Quick links"></div>
+  <div class="trip-tools">
+    <select id="language" aria-label="Language" dir="ltr"></select>
+    <details id="drawer"><summary>Menu</summary><div class="drawer-body">
+      <nav id="nav" aria-label="All pages"></nav>
+      <div class="status"><span id="mode">On this device</span><button class="ghost" id="refresh">Refresh</button></div>
+    </div></details>
+    <button id="new">＋ Write a memory</button>
+  </div>
 </aside>
 <main id="main" tabindex="-1">
-  <header><div><div class="kicker" id="kicker">TECILLAS　 /　 MY LIFEBOOK</div><h1 id="title">我的书房</h1></div>
+  <header><div><div class="kicker" id="kicker">TECILLAS　 /　 MY LIFEBOOK</div><h1 id="title">My journal</h1></div>
   <div class="row" id="commands"></div></header>
-  <section id="view"><p>正在翻开本机档案…</p></section>
+  <section id="view"><p>Opening your journal…</p></section>
 </main>
 <dialog id="dialog"><div id="inside"></div></dialog>
 <div id="toast" role="status" hidden></div>

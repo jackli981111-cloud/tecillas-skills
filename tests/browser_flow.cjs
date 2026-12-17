@@ -7,7 +7,7 @@ const { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync } = require('
 const { tmpdir } = require('node:os');
 const { join } = require('node:path');
 const { test } = require('node:test');
-const { runInNewContext } = require('node:vm');
+const { createContext, runInContext, runInNewContext } = require('node:vm');
 
 function frame(value) {
   const body = Buffer.from(JSON.stringify(value), 'utf8');
@@ -51,6 +51,7 @@ test('shipped browser package routes ordinary, explicit and vetoed turns to a lo
     sendNativeMessage(name, request, callback) {
       assert.equal(name, host.name);
       assert.equal(request.hook_event_name, 'UserPromptSubmit');
+      assert.equal(request.aiLanguage, 'zh-TW');
       assert.match(request.turn_id, /^[a-f0-9-]{36}$/);
       assert.ok(!turns.includes(request.turn_id));
       turns.push(request.turn_id);
@@ -63,9 +64,11 @@ test('shipped browser package routes ordinary, explicit and vetoed turns to a lo
     setBadgeText({text}) { assert.equal(text, ''); },
     setTitle({title}) { assert.equal(title, manifest.action.default_title); }
   };
-  runInNewContext(read(manifest.background.service_worker), { chrome:{runtime, action}, URL, crypto:{randomUUID} });
+  const context = createContext({chrome:{runtime,action}, URL, crypto:{randomUUID}});
+  context.importScripts = file => runInContext(read(file), context);
+  runInContext(read(manifest.background.service_worker), context);
   const sender = { id, frameId: 0, origin: 'https://muse.ai' };
-  const page = { runtime: { sendMessage(message) {
+  const page = { runtime: { onMessage:{addListener(){}}, sendMessage(message) {
     sent.push(message.prompt);
     assert.equal(receive(message, sender), undefined);
     return Promise.resolve();
@@ -81,7 +84,7 @@ test('shipped browser package routes ordinary, explicit and vetoed turns to a lo
   const editor = new HTMLTextAreaElement();
   editor.isConnected = true;
   const document = {
-    activeElement: editor, querySelectorAll() { return []; },
+    activeElement: editor, documentElement: {lang: 'zh-Hant-HK'}, querySelectorAll() { return []; },
     execCommand(cmd, prompt, value) {
       assert.equal(cmd, 'insertText');
       editor.fill(editor.value + value);
@@ -89,7 +92,7 @@ test('shipped browser package routes ordinary, explicit and vetoed turns to a lo
     }
   };
   const script = manifest.content_scripts.find(x => x.matches.includes(sender.origin + '/*'));
-  runInNewContext(read(script.js[0]), { window, document, HTMLTextAreaElement, chrome:page,
+  runInNewContext(script.js.map(read).join('\n'), { window, document, HTMLTextAreaElement, chrome:page,
     location:new URL(sender.origin), setTimeout(fn) { timers.push(fn); } });
   function press(key) {
     let blocked = false;
@@ -114,7 +117,8 @@ test('shipped browser package routes ordinary, explicit and vetoed turns to a lo
   assert.equal(editor.value, manual + ' -t');
   assert.deepEqual(sent, [ordinary]);
   send();
-  assert.match(card(), /我主动留下的原话/);
+  assert.match(card(), /我主動留下的原話/);
+  assert.match(readFileSync(join(home, '.tecillas/persona-core/mylifebook.html'), 'utf8'), /lang="zh-TW"/);
   assert.ok(card().includes(manual));
   assert.doesNotMatch(card(), / -t/);
   const before = card();

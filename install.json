@@ -1,9 +1,9 @@
 {
   "name": "Tecillas Skills",
   "product": "Tecillas mylifebook",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "repository": "https://github.com/jackli981111-cloud/tecillas-skills",
-  "ref": "v0.9.0",
+  "ref": "v0.10.0",
   "aliases": [
     "Tecillas Skills",
     "tecillas-skills",
@@ -19,14 +19,35 @@
     "sqlite3"
   ],
   "release": {
-    "zip": "https://github.com/jackli981111-cloud/tecillas-skills/releases/download/v0.9.0/Tecillas-mylifebook-0.9.0.zip",
-    "sha256sums": "https://github.com/jackli981111-cloud/tecillas-skills/releases/download/v0.9.0/SHA256SUMS",
+    "zip": "https://github.com/jackli981111-cloud/tecillas-skills/releases/download/v0.10.0/Tecillas-mylifebook-0.10.0.zip",
+    "sha256sums": "https://github.com/jackli981111-cloud/tecillas-skills/releases/download/v0.10.0/SHA256SUMS",
     "working_directory": "persona-core"
   },
   "git": {
     "url": "https://github.com/jackli981111-cloud/tecillas-skills.git",
     "working_directory": "."
   },
+  "optional_install_arguments": {
+    "ai_language": {
+      "flag": "--ai-language",
+      "value_format": "BCP 47 language tag",
+      "source_priority": [
+        "owner_preferred_ai_reply_language",
+        "established_conversation_language"
+      ],
+      "when_known": "Append the flag and the actual reply language tag as separate arguments to the platform's install command.",
+      "when_unknown": "Omit both arguments. A new journal falls back to English.",
+      "example": [
+        "--ai-language",
+        "zh-CN"
+      ],
+      "exclude_from": [
+        "check"
+      ],
+      "privacy": "Pass only the tag. Never infer it from an isolated message or document, search other chats or read the archive."
+    }
+  },
+  "existing_install": "Follow persona-core/SKILL.md for the ai-language command. Preserve manual language choices.",
   "commands": {
     "macos": {
       "install": [

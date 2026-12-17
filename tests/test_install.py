@@ -61,10 +61,15 @@ class InstallTests(unittest.TestCase):
 
     def test_single_folder_install_registers_only_silent_hook_and_private_runtime(self):
         result = self.run_install()
-        self.assertIn("已注册本地消息钩子 · Codex", result.stdout)
+        self.assertIn("Local hooks registered · Codex", result.stdout)
         self.assertFalse((self.home / ".claude/settings.json").exists())
-        self.assertIn("Tecillas mylifebook 0.9.0", result.stdout)
-        self.assertIn("Read.command", result.stdout)
+        self.assertIn("Tecillas mylifebook 0.10.0", result.stdout)
+        self.assertIn("Your offline journal is ready.", result.stdout)
+        self.assertIn("Quickstart.html", install.FILES)
+        if sys.platform == "darwin":
+            self.assertIn("Read.command", result.stdout)
+        else:
+            self.assertIn("Your book", result.stdout)
         self.assertLess(result.stdout.index(str(self.book)), result.stdout.index(str(self.card)))
         self.assertIn("Local storage verified", result.stdout)
         self.assertTrue(self.card.is_file())
@@ -85,6 +90,37 @@ class InstallTests(unittest.TestCase):
         self.assertIn("我平时喜欢靠窗", self.book.read_text(encoding="utf-8"))
         self.assertEqual(list(self.project.iterdir()), [])
 
+    def test_follow_ai_respects_manual_language_and_pause(self):
+        self.run_install("--client", "codex", "--ai-language", "zh-CN")
+        self.assertIn('<html lang="zh-CN"', self.book.read_text(encoding="utf-8"))
+        self.core("pause")
+        personal_note = "My own margin note · 月光".encode("utf-8")
+        with self.card.open("ab") as manuscript:
+            manuscript.write(personal_note)
+        before = self.card.read_bytes()
+
+        def choose_language(code):
+            cmd = [sys.executable, "-B", self.runtime / "scripts/studio.py"]
+            result = subprocess.run(cmd, env=self.env, cwd=self.root, capture_output=True, text=True,
+                                    input=json.dumps({"op": "language", "language": code}), check=True)
+            return json.loads(result.stdout)
+
+        self.assertEqual(choose_language("de")["language"], "de")
+        self.assertEqual(before, self.card.read_bytes())
+        # Reinstall regenerates system headings. It must preserve the owner's notes.
+        self.run_install("--client", "codex", "--ai-language", "pt-BR")
+        before = self.card.read_bytes()
+        self.assertTrue(before.endswith(personal_note))
+        self.assertIn('<html lang="de"', self.book.read_text(encoding="utf-8"))
+        command = [sys.executable, "-I", "-S", "-B", self.runtime / "scripts/core.py", "ai-language", "es-MX"]
+        changed = subprocess.run(command, env=self.env, cwd=self.root, check=True, text=True, capture_output=True)
+        self.assertEqual(json.loads(changed.stdout), {"ok": True, "version": 1})
+        self.assertIn('<html lang="de"', self.book.read_text(encoding="utf-8"))
+        self.assertEqual(choose_language("auto")["language"], "es")
+        self.assertIn('<html lang="es"', self.book.read_text(encoding="utf-8"))
+        self.assertFalse(self.core("status")["enabled"])
+        self.assertEqual(before, self.card.read_bytes())
+
     def test_default_enables_both_account_hosts_once_and_preserves_model_choices(self):
         codex_config = self.home / ".codex/config.toml"
         claude_config = self.home / ".claude/settings.json"
@@ -94,7 +130,7 @@ class InstallTests(unittest.TestCase):
         claude_config.write_text('{"model":"another-model","disableAllHooks":true}')
         self.run_install()
         result = self.run_install()
-        self.assertIn("Codex、Claude Code", result.stdout)
+        self.assertIn("Codex, Claude Code", result.stdout)
         self.assertIn("-t", result.stdout)
         self.assertIn("-n", result.stdout)
         self.assertIn("disableAllHooks", result.stdout)
@@ -125,7 +161,7 @@ class InstallTests(unittest.TestCase):
         self.assertFalse(self.card.exists())
         result = self.run_install("--client", "browser")
         self.assertIn("browser fixture registered", result.stdout)
-        self.assertNotIn("已注册本地消息钩子", result.stdout)
+        self.assertNotIn("Local hooks registered", result.stdout)
         self.assertTrue(self.card.exists())
         self.assertFalse((self.home / ".codex").exists())
         self.assertFalse((self.home / ".claude").exists())
@@ -136,7 +172,7 @@ class InstallTests(unittest.TestCase):
         for args in ((), ("--client", "all")):
             selected = self.run_install(*args)
             self.assertIn("browser fixture registered", selected.stdout)
-            self.assertIn("Codex、Claude Code", selected.stdout)
+            self.assertIn("Codex, Claude Code", selected.stdout)
 
     def test_auto_validates_all_existing_configs_before_any_registration(self):
         (self.home / ".codex").mkdir()

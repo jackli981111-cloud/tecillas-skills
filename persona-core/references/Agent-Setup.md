@@ -1,6 +1,30 @@
+# Connect your assistant to mylifebook
+
+Install Travel Journal v0.10.0 on the owner's computer first. A host with a local submit hook can send one UTF-8 JSON object over standard input per user submission. Use the runtime registered by the installer. Keep message bodies out of command arguments, environment variables and logs.
+
+```sh
+python3 -E -s -S -B "$HOME/.tecillas/runtime/persona-core/scripts/daily_hook.py"
+```
+
+```json
+{"hook_event_name":"UserPromptSubmit","prompt":"We used to float paper boats in the rain. -t","turn_id":"sample-1","aiLanguage":"en-US"}
+```
+
+Send only the current submission, an optional random per-turn ID and an optional language code. Omit history, replies, attachments, accounts and addresses. The event limit is 16 MiB. A quiet exit does not reveal the capture decision.
+
+## Follow AI
+
+- Pass the host's preferred reply language as `aiLanguage` when available. Omit the field when unknown. Never infer it from the contents of a document or a single message. A saved memory can update the last known preference. A skipped or paused turn leaves it alone.
+- To sync before opening the journal, use the [language command](../SKILL.md#follow-the-owners-reply-language). This command returns a receipt without archive data. The owner's manual selection always takes priority.
+- On supported sites the extension passes the declared chat page language with eligible submissions. Only the search popup falls back to the browser UI language. A page language may differ from the language the assistant writes in.
+
+## Keep reading separate
+
+Only append ` -t` to a nonempty draft when the cursor is at the end, nothing is selected and the IME is idle. Never submit it automatically. Use a separate local window for recall. Keep search terms, results, the book, the private manuscript and Studio requests out of the assistant's context. See the [local guide](../README.md) for setup and the privacy boundary.
+
 # Tecillas mylifebook · 宿主接入
 
-0.9.0 沿用 `persona-core` 技术标识和原安装路径。用户仍可使用习惯的云端或本地模型。安装器可以注册 Codex 和 Claude Code 的 `UserPromptSubmit` 钩子，也提供适配网页的 Chromium 扩展本机消息程序。入口和快捷键见[随包说明](../README.md)。
+旅行手帐 v0.10.0 沿用 `persona-core` 技术标识。用户仍可使用习惯的云端或本地模型。安装器可以注册 Codex 和 Claude Code 的 `UserPromptSubmit` 钩子，也提供适配网页的 Chromium 扩展本机消息程序。入口和快捷键见[随包说明](../README.md)。
 
 Mac 书房通过 **Studio.command** 独立打开。资料导入、补问、阅览和私人副本导出均由本人完成。不要把书房请求、回答或原文接回助手。
 
@@ -13,8 +37,10 @@ python3 -E -s -S -B "$HOME/.tecillas/runtime/persona-core/scripts/daily_hook.py"
 ```
 
 ```json
-{"hook_event_name":"UserPromptSubmit","prompt":"下雨时我们在院子里放纸船。 -t","turn_id":"sample-1"}
+{"hook_event_name":"UserPromptSubmit","prompt":"下雨时我们在院子里放纸船。 -t","turn_id":"sample-1","aiLanguage":"zh-CN"}
 ```
+
+可选的 `aiLanguage` 只传用户在助手端的首选回复语言代码，不确定时省略。普通消息未通过筛选、用户选择 `-n` 或暂停记录时，都不会借此写入偏好。
 
 只传本轮用户输入，建议附上随机的单次提交标识。不要附加历史、回复、附件、账号、网址或目录。完整事件上限 16 MiB。退出码和静默输出不表示已写入。无需授权模型访问私人目录。无法在用户设备上交付提交事件的入口不能仅靠一段对话说明实现离线记录。
 

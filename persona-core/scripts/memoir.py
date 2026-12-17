@@ -7,7 +7,10 @@ from dataclasses import dataclass
 import re
 import unicodedata
 
-DEFAULT_TITLE = "我的人生"
+from book_languages import LABELS
+from language import get_language
+
+DEFAULT_TITLE = LABELS["en"].life
 CHAPTERS = (
     ("roots", "小时候"),
     ("journey", "去过的地方"),
@@ -31,7 +34,68 @@ SCENES = (
     ("choices", r"原则|底线|我选择|我决定|我宁愿|我更看重|我看重|我不接受|我不愿意|我相信|我坚持|对我来说|对我而言|我最在意|做决定|\bi (?:believe|decided|value|chose|would rather)\b"),
     ("days", r"习惯|通常|每天|总是|喜欢|平时|早餐|早晨|清晨|做饭|买菜|厨房|周末|晚饭|睡前|读书|看书|写字|写作|咖啡|散步|游泳|运动|球场|打球|拍照|摄影|爱好|吉他|钢琴|跑步|音乐|\bi (?:usually|prefer|always|often|generally|love)\b|morning|coffee|weekend"),
 )
-SCENES = tuple((key, re.compile(expr, re.I)) for key, expr in SCENES)
+
+# Match positive scene cues in the writing itself. The interface language has
+# no bearing on where a multilingual entry belongs. These rules only organize
+# existing entries. They never select messages for capture.
+SCENE_CUES = {
+    "future": (
+        r"將來|我打算|有一天我想|将来は|いつか私は|언젠가 저는|앞으로 저는|สักวันฉัน|भविष्य में|أتمنى أن|في المستقبل|"
+        r"\b(?:i dream of|i want to someday|someday i|algún día quiero|espero poder|j’espère un jour|j'espère un jour|"
+        r"un jour je voudrais|eines tages möchte ich|un giorno vorrei|um dia quero|я мечтаю|в будущем|"
+        r"ooit wil ik|kiedyś chcę|bir gün istiyorum|suatu hari saya|tôi mong một ngày|en dag vill jag)\b"
+    ),
+    "roots": (
+        r"小時候|兒時|長大時|故鄉|從小|幼稚園|子どもの頃|子供の頃|幼い頃|小さい頃|育った|生まれ|"
+        r"내 어머니|우리 가족|어릴 때|어렸을 때|어린 시절|자랐|태어났|ตอนเด็ก|สมัยเด็ก|बचपन|जब मैं छोट|طفولتي|كنت صغير|"
+        r"\b(?:when i was (?:little|young|a kid|a child)|growing up|i was raised|elementary school|"
+        r"cuando era (?:niñ[oa]|pequeñ[oa])|mi infancia|crecí|nací|quand j[’']étais (?:petite?|enfant)|"
+        r"mon enfance|j[’']ai grandi|als (?:ich ein )?kind|kindheit|aufgewachsen|als ich klein war|"
+        r"da bambin[ao]|da piccol[ao]|cresciut[ao]|quando ero (?:bambin[ao]|piccol[ao])|quando (?:eu )?era criança|"
+        r"minha infância|cresci|в детстве|моё детство|вырос(?:ла)?|родил(?:ся|ась)|"
+        r"toen ik (?:klein|een kind) was|opgegroeid|mijn jeugd|w dzieciństwie|dzieckiem|"
+        r"çocukken|küçükken|çocukluğumda|büyüdüm|waktu kecil|sewaktu kecil|saat kecil|masa kecil|"
+        r"hồi nhỏ|hồi bé|khi còn nhỏ|tuổi thơ|lớn lên|när jag var (?:liten|barn)|min barndom|växte upp)\b"
+    ),
+    "work": (
+        r"實習|職業|辦公室|創業|轉行|仕事|職場|働い|회사|직장|일했|ทำงาน|งานแรก|नौकरी|दफ़्तर|وظيفتي|عملي الأول|"
+        r"\b(?:i worked|i started working|i got hired|trabajé|mi (?:primer )?trabajo|mi empleo|mon (?:premier )?(?:travail|emploi)|"
+        r"j[’']ai travaillé|mein erster job|gearbeitet|meine arbeit|il mio (?:primo )?lavoro|ho lavorato|"
+        r"meu (?:primeiro )?emprego|trabalhei|работал[аи]?|первой работе|первая работа|mijn eerste baan|ik werkte|"
+        r"pierwsza praca|pierwszej pracy|pracowa(?:łem|łam)|ilk işim|çalıştım|bekerja|pekerjaan pertama|"
+        r"công việc đầu tiên|làm việc|mitt första jobb|jag arbetade)\b"
+    ),
+    "journey": (
+        r"旅遊|出國|火車|飛機|搭車|旅行に|電車|引っ越|여행|기차|이사했|ไปเที่ยว|เดินทาง|यात्रा|सफ़र|رحلتي|سافرت|"
+        r"\b(?:i visited|my (?:first )?trip|i flew|i took a train|viajé|mi viaje|me mudé|j[’']ai voyagé|mon voyage|"
+        r"meine reise|ich reiste|umgezogen|ho viaggiato|il mio viaggio|viajei|minha viagem|путешествовал[аи]?|"
+        r"поехал[аи]?|переехал[аи]?|ik reisde|mijn reis|pojecha(?:łem|łam)|podróż|seyahat|taşındım|seyahate|"
+        r"bepergian|perjalanan|pindah ke|chuyến đi|đi du lịch|jag reste|min resa)\b"
+    ),
+    "people": (
+        r"媽媽|父親|母親|爺爺|親人|兒子|結婚|お母さん|お父さん|家族|友達|祖母|祖父|"
+        r"어머니|아버지|가족|할머니|친구|엄마|아빠|ครอบครัว|คุณแม่|คุณพ่อ|परिवार|माँ|पिता|أمي|أبي|عائلتي|جدتي|"
+        r"\b(?:mother|grandmother|grandfather|familia|madre|padre|abuela|abuelo|amigos|famille|mère|père|grand-mère|"
+        r"familie|mutter|vater|eltern|oma|opa|famiglia|nonna|nonno|amici|família|mãe|pai|avó|"
+        r"семь(?:я|ю|и|ёй)|мам(?:ой|[ауые])|пап(?:ой|[ауые])|бабушк(?:ой|[ауие])|друзья|moeder|vader|ouders|"
+        r"rodzin[ąayę]|mam[ąaę]|tat[ąaę]|babci[ąaę]|annem\w*|babam\w*|ailem\w*|keluarga|ibu saya|ayah saya|"
+        r"gia đình|mẹ tôi|bố tôi|familj|mamma|pappa|föräldrar)\b"
+    ),
+    "choices": (
+        r"我選擇|我決定|對我來說|大切に|決めた|결심했|เลือกที่จะ|मैंने तय|قررت|"
+        r"\b(?:i made up my mind|decidí|elegí|j[’']ai choisi|j[’']ai décidé|ich entschied|entschieden|"
+        r"ho deciso|ho scelto|decidi|escolhi|я решила?|ik besloot|zdecydowa(?:łam|łem)|karar verdim|"
+        r"memutuskan|quyết định|jag bestämde)\b"
+    ),
+    "days": (
+        r"週末|毎朝|매일|주말|ทุกเช้า|हर सुबह|كل صباح|"
+        r"\b(?:every day|each day|every evening|i enjoy|cada mañana|todos los días|chaque matin|tous les jours|"
+        r"jeden morgen|jeden tag|ogni mattina|ogni giorno|todas as manhãs|todos os dias|каждое утро|каждый день|"
+        r"elke ochtend|elke dag|codziennie|co rano|her sabah|her gün|setiap pagi|setiap hari|"
+        r"mỗi sáng|mỗi ngày|varje morgon|varje dag)\b"
+    ),
+}
+SCENES = tuple((key, re.compile(expr + "|" + SCENE_CUES[key], re.I)) for key, expr in SCENES)
 TOPICS = {
     "roots": (
         ("纸船", "纸船"), ("收音机|录音机|磁带|唱片", "家里的声音"),
@@ -75,15 +139,36 @@ BY_KIND = {"preference": "days", "decision": "choices", "value": "choices",
 TECH = re.compile(r"(?im)(?:^|\n)\s*(?:[\x60]{3}|~~~|#{1,6}\s|[$>]\s|(?:ls|git|curl|pip|npm|sudo|python3?)\s)"
                   r"|https?://|\w@[\w.-]+\.\w+|<[/!a-z]|!\[|"
                   r"(?:密码|口令|验证码|密钥|身份证号|银行卡号|手机号|电话号码|password|api[_ -]?key|access[_ -]?token)|\d{9,}")
+# Apply the same sensitive-content exclusion to additional writing systems.
+PRIVATE_TERMS = re.compile(
+    r"密碼|驗證碼|身分證|パスワード|暗証番号|비밀번호|인증번호|รหัสผ่าน|पासवर्ड|كلمة (?:المرور|السر)|"
+    r"\b(?:contraseña|mot de passe|passwort|senha|пароль|wachtwoord|hasło|şifrem?|kata sandi|mật khẩu|lösenord)\b", re.I)
 TASK = re.compile(r"(?im)(?:^|[。！？!?\n，,；;]\s*)(?:帮我|请你|能不能帮|能否帮|麻烦你|请帮|请把|请将|请查|"
                   r"请写|帮忙|请记住|记住这|给我写|给我列|提醒我|翻译下|翻译成|查一下|生成一|搜索一下|假如我|假设我|角色扮演|示例[：:]|例句[：:]|"
                   r"^替我|替我(?:找|写|查|整理|翻译|做一)|please\b|can you\b|could you\b|translate\b|rewrite\b|pretend\b)")
-VOICE = re.compile(r"我|咱|那年|那天|当年|小时候|以前|从前|童年|从小|记得|上学时|那时候|曾经|第一次|故乡|老家|出生|长大|爸爸|妈妈|"
+VOICE = re.compile(r"我|咱|小時候|記得|那年|那天|当年|小时候|以前|从前|童年|从小|记得|上学时|那时候|曾经|第一次|故乡|老家|出生|长大|爸爸|妈妈|"
                    r"父亲|母亲|外公|外婆|爷爷|奶奶|姥姥|姥爷|女儿|儿子|爱人|孩子|[年岁]时|"
                    r"\b(?:I|my|our|we|when I|mom|dad|grandma|grandpa)\b", re.I)
 YEAR = re.compile(r"(?<!\d)((?:1[5-9]|20)\d\d)\s*年")
 AGE = re.compile(r"(?<!\d)([1-9]\d?|[一二三四五六七八九十两]{1,3})岁")
-HAN = re.compile(r"[\u3400-\u9fff]")
+HAN = re.compile(r"[\u3040-\u30ff\u3400-\u9fff]")
+# Recognize common autobiographical openings in already-saved notes only.
+# This filter never opts a chat message into capture.
+OTHER_VOICE = re.compile(
+    r"^(?:私[はがもとのに]|僕[はがもの]|子どもの頃|子供の頃|小さい頃|幼い頃|저는|나는|내가|제가|내 어머니|우리 가족|어릴 때|어렸을 때|"
+    r"ฉัน|ผม|ตอนเด็ก|मैं|हमने|मैंने|मेरा|मेरी|मुझे|जब मैं|كنت |أنا |أتذكر |عندما كنت |في طفولتي|سافرت |قررت |"
+    r"(?:j[’']|lorsque j[’']|quand j[’'])|"
+    r"(?:yo|recuerdo|cuando era|crecí|nací|viajé|decidí|mi familia|mi infancia|mi (?:primer )?trabajo|je|mon père|ma mère|mes parents|"
+    r"ich|als ich|als kind|mein|meine|wir|io|ricordo|quando ero|da bambin[ao]|da piccol[ao]|ho (?:deciso|scelto|viaggiato)|mio|mia|"
+    r"eu|minha|meu|lembro|quando eu|quando era criança|cresci|viajei|"
+    r"я|мы|в детстве я|когда я|моя|мой|ik|mijn|toen ik|pamiętam|kiedy byłem|kiedy byłam|w dzieciństwie|"
+    r"pojecha(?:łem|łam)|zdecydowa(?:łem|łam)|mój|moja|"
+    r"ben|benim|çocukken|küçükken|annem|babam|ailem|hatırlıyorum|ilk işim|"
+    r"saya|aku|sewaktu kecil|waktu kecil|tôi|chúng tôi|hồi nhỏ|hồi bé|khi còn nhỏ|jag|min familj|när jag)\b)", re.I)
+OTHER_TASK = re.compile(
+    r"(?:^|[。！？!?\n，,；;.]\s*)(?:請幫|請你|幫我|por favor|puedes|peux-tu|pourrais-tu|bitte |kannst du|per favore|"
+    r"você pode|пожалуйста|можешь|kun je|proszę|lütfen|tolong|hãy |กรุณา|कृपया|من فضلك|kan du|"
+    r"(?:私|僕).{0,60}(?:ください|お願い)|(?:저|제).{0,60}(?:주세요|부탁))", re.I)
 DIGITS = "零一二三四五六七八九"
 CLOSING = "。！？…!?.,，；;：:、”’」』】）》)]}\"'"
 
@@ -132,19 +217,24 @@ def chapter_for(text, kind):
 
 def eligible(text, kind):
     """Non-narrative notes remain in the private manuscript and in recall."""
-    if not text or TECH.search(text) or TASK.search(text) or "这道情境题，我的选择是" in text:
+    if (not text or TECH.search(text) or PRIVATE_TERMS.search(text) or TASK.search(text)
+            or OTHER_TASK.search(text[:256]) or "这道情境题，我的选择是" in text):
         return False
     if kind == "note":
-        if not (VOICE.search(text) or when(text)[0]):
+        if not (VOICE.search(text) or OTHER_VOICE.search(text) or when(text)[0]):
             return False
-        if text.rstrip().endswith(("?", "？")) and not re.search(r"[。.!！]", text):
+        if text.rstrip().endswith(("?", "？", "؟")) and not re.search(r"[。.!！]", text):
             return False
     return True
 
 
 def sentence(text):
     text = text.strip()
-    if text and text[-1] not in CLOSING:
+    if text and text[-1] not in CLOSING + "؟؛،।॥":
+        if re.search(r"[\u0e00-\u0e7f]$", text):
+            return text
+        if re.search(r"[\u0900-\u097f]$", text):
+            return text + "।"
         return text + ("。" if HAN.search(text) else ".")
     return text
 
@@ -208,19 +298,19 @@ def cover_info(db):
     if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='book_cover'").fetchone():
         row = db.execute("SELECT title,author FROM book_cover WHERE id=1").fetchone()
         if row:
-            return row[0], row[1]
-    return DEFAULT_TITLE, ""
+            return row[0] or LABELS[get_language(db)].life, row[1]
+    return LABELS[get_language(db)].life, ""
 
 
 def set_cover(db, lines):
     """The owner can opt into a title and pen name locally. No identity inference."""
     if len(lines) != 2 or any(len(v) > limit or any(not c.isprintable() for c in v)
                               for v, limit in zip(lines, (24, 14))):
-        raise ValueError("请输入两行。书名最多 24 个字符，署名最多 14 个字符。")
+        raise ValueError("Use a title of up to 24 characters and a pen name of up to 14 on separate lines.")
     title, author = lines
     db.execute("""CREATE TABLE IF NOT EXISTS book_cover(
                id INTEGER PRIMARY KEY CHECK(id=1), title TEXT NOT NULL, author TEXT NOT NULL)""")
-    db.execute("INSERT OR REPLACE INTO book_cover(id,title,author) VALUES(1,?,?)", (title or DEFAULT_TITLE, author))
+    db.execute("INSERT OR REPLACE INTO book_cover(id,title,author) VALUES(1,?,?)", (title, author))
     return {"updated": True}
 
 
@@ -231,4 +321,4 @@ def publish(db, directory):
     rows = book_rows(db)
     chapters = organize(rows)
     title, author = cover_info(db)
-    return write_book(directory, render(chapters, title, author))
+    return write_book(directory, render(chapters, title, author, lang=get_language(db)))

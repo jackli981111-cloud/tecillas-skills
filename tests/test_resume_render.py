@@ -57,6 +57,16 @@ class SafeHTML(HTMLParser):
 
 
 class ResumeRenderTests(unittest.TestCase):
+    def test_localized_headings_preserve_content(self):
+        self.assertEqual(len(resume._CAPTIONS), 20)
+        for lang in resume._CAPTIONS:
+            with self.subTest(lang=lang):
+                data = dict(profile(), lang=lang)
+                doc = paragraphs(contents(data))
+                self.assertIn(resume._LABELS[lang]['skills'], doc)
+                self.assertIn(data["name"], doc)
+                self.assertIn(f'lang="{lang}"', resume.html(data))
+
     def test_two_languages_and_shared_order(self):
         for lang, labels, years, width in [
             ("zh", ["个人简介", "专业技能", "工作经历", "项目经历", "教育经历", "补充信息"], "3 年", "11906"),

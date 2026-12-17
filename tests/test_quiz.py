@@ -16,6 +16,7 @@ SCRIPTS = Path(__file__).resolve().parents[1] / "persona-core" / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 import core
 import quiz
+from language import LANGUAGES, set_language, update_ai_language
 
 
 class QuizTests(unittest.TestCase):
@@ -31,6 +32,76 @@ class QuizTests(unittest.TestCase):
     def enable(self, daily=1):
         self.call("init")
         self.call("quiz-settings", "--daily", str(daily))
+
+    def language(self, code):
+        with sqlite3.connect(self.home / "core.sqlite3") as db:
+            set_language(db, code)
+
+    def test_default_english_switch_preserves_offers_answers_and_quotas(self):
+        self.enable()
+        now = datetime.now().astimezone()
+        original = self.dated_offer(now)["question"]
+        english = json.loads(quiz.TRANSLATIONS.read_text(encoding="utf-8"))["en"]
+        self.assertEqual(original["prompt"], english[original["id"]][0])
+        self.language("zh-CN")
+        self.assertEqual(self.dated_offer(now)["reason"], "daily_limit")
+        first = self.call("quiz-answer", original["id"], "--choice", "B", "--reason", "I know this.")
+        self.assertIn("My answer", first["statement"])
+        self.assertIn(original["options"][1]["text"], first["statement"])
+        self.assertIn("My reason was", first["statement"])
+        nxt = self.dated_offer(now + timedelta(days=1))["question"]
+        self.assertNotEqual(nxt["id"], original["id"])
+        self.assertIn("？", nxt["prompt"])
+        self.language("en")
+        second = self.call("quiz-answer", nxt["id"], "--choice", "C")
+        self.assertIn("我的选择", second["statement"])
+        self.assertIn(nxt["options"][2]["text"], second["statement"])
+
+    def test_all_localizations_match_ids_options_and_long_answer_budget(self):
+        bank = json.loads(quiz.BANK.read_text(encoding="utf-8"))
+        translations = json.loads(quiz.TRANSLATIONS.read_text(encoding="utf-8"))
+        self.assertEqual(set(translations) | {"zh-CN"}, set(LANGUAGES))
+        self.assertEqual(set(quiz.REFLECTIONS), set(LANGUAGES))
+        for lang in LANGUAGES:
+            if lang != "zh-CN":
+                self.assertEqual(set(translations[lang]), {row["id"] for row in bank}, lang)
+                self.assertTrue(all(len(item) == 4 for item in translations[lang].values()), lang)
+            prompts = set()
+            for question in bank:
+                with self.subTest(lang=lang, question=question["id"]):
+                    q = quiz.localized_question(question, lang, translations)
+                    prompts.add(quiz.fingerprint(q["prompt"]))
+                    self.assertEqual([option["key"] for option in q["options"]], list("ABC"))
+                    self.assertEqual(len({quiz.fingerprint(o["text"]) for o in q["options"]}), 3)
+                    self.assertTrue(all(0 < len(o["text"]) <= 96 for o in q["options"]))
+                    evidence, choice, statement = quiz.format_answer(dict(q, _lang=lang), "x"*120, "y"*120)
+                    for text in (evidence, statement):
+                        self.assertIn(q["prompt"], text)
+                        self.assertIn("x"*120, text)
+                        self.assertIn("y"*120, text)
+                    self.assertNotIn("y"*120, choice)
+                    self.assertLessEqual(len(evidence), 320)
+                    self.assertLessEqual(len(statement), 500)
+            self.assertEqual(len(prompts), len(bank), lang)
+
+    def test_host_language_changes_do_not_rewrite_pending_or_answered_questions(self):
+        self.enable()
+        with sqlite3.connect(self.home / "core.sqlite3") as db:
+            update_ai_language(db, "ja-JP")
+        original = self.call("quiz-offer")["question"]
+        localized = json.loads(quiz.TRANSLATIONS.read_text(encoding="utf-8"))["ja"][original["id"]]
+        self.assertEqual(original["prompt"], localized[0])
+        self.assertNotIn("_lang", original)
+        self.language("fr")
+        args = ("quiz-answer", original["id"], "--choice", "C", "--reason", "私の理由 {a}")
+        first = self.call(*args)
+        self.assertIn(localized[3], first["statement"])
+        self.assertIn("私の理由 {a}", first["statement"])
+        self.assertIn("と答えた", first["statement"])
+        self.language("ar")
+        retry = self.call(*args)
+        self.assertTrue(retry["duplicate"])
+        self.assertEqual(retry["statement"], first["statement"])
 
     def dated_offer(self, when, topic=None):
         # Test the clock boundary without exposing a caller-controlled production clock.
@@ -137,6 +208,7 @@ class QuizTests(unittest.TestCase):
 
     def test_legacy_replay_preserves_original_statement_and_long_draft_reason_fits(self):
         self.enable()
+        self.language("zh-CN")
         draft = {"id": "long", "topic": "memory", "scope": "family",
                  "prompt": "题" * 60, "options": [{"key": key, "text": key} for key in "ABC"]}
         empty = self.home / "empty-bank.json"
@@ -155,6 +227,7 @@ class QuizTests(unittest.TestCase):
         legacy = r["statement"].partition("我给出的理由")[0]
         with sqlite3.connect(self.home / "core.sqlite3") as db:
             db.execute("UPDATE records SET statement=? WHERE id=?", (legacy, r["id"]))
+            db.execute("UPDATE quiz_offers SET snapshot=? WHERE question_id='long'", (json.dumps(draft),))
         replay = self.call(*args)
         self.assertEqual(replay["statement"], legacy)
         self.assertTrue(replay["duplicate"])
@@ -205,7 +278,8 @@ class QuizTests(unittest.TestCase):
             self.assertEqual(self.call("quiz-offer", "--draft-stdin", payload=draft)["reason"], "bank_not_exhausted")
             self.dated_offer(now - timedelta(days=1))
             self.call("quiz-skip", fixed["id"])
-            for repeat in [{"id": fixed["id"]}, {"prompt": "  " + fixed["prompt"] + "！"}]:
+            arabic = json.loads(quiz.TRANSLATIONS.read_text(encoding="utf-8"))["ar"][fixed["id"]][0]
+            for repeat in [{"id": fixed["id"]}, {"prompt": "  " + fixed["prompt"] + "！"}, {"prompt": arabic}]:
                 result = self.call("quiz-offer", "--draft-stdin", payload={**draft, **repeat})
                 self.assertEqual(result["reason"], "duplicate_question")
             chosen = self.call("quiz-offer", "--draft-stdin", payload=draft)["question"]

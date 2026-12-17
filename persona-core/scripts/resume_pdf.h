@@ -20,7 +20,13 @@ static NSColor *TecillasCVColor(unsigned hex) {
 }
 
 static NSAttributedString *TecillasCVText(NSString *s, CGFloat size, BOOL bold, unsigned hex) {
-    NSFont *font = [NSFont fontWithName:bold ? @"HelveticaNeue-Bold" : @"HelveticaNeue" size:size];
+    NSFont *font = nil;
+    if (size >= 24) {
+        // The name is the only display type. Keep body text in a clear sans serif.
+        BOOL latin = [s canBeConvertedToEncoding:NSISOLatin1StringEncoding];
+        font = [NSFont fontWithName:latin ? @"Georgia-Bold" : @"STSongti-SC-Bold" size:size];
+    }
+    if (!font) font = [NSFont fontWithName:bold ? @"HelveticaNeue-Bold" : @"HelveticaNeue" size:size];
     if (!font) font = [NSFont systemFontOfSize:size weight:bold ? NSFontWeightBold : NSFontWeightRegular];
     NSDictionary *attrs = @{NSFontAttributeName:font, NSLigatureAttributeName:@0,
                             NSForegroundColorAttributeName:TecillasCVColor(hex)};
@@ -45,7 +51,7 @@ static NSArray *TecillasCVLines(NSAttributedString *text, CGFloat width) {
     return idx == length ? lines : nil;
 }
 
-static TecillasCVParagraph *TecillasCVMake(NSDictionary *row, CGFloat width, BOOL english) {
+static TecillasCVParagraph *TecillasCVMake(NSDictionary *row, CGFloat width, BOOL english, BOOL rtl) {
     NSString *kind = row[@"style"], *title = row[@"text"];
     NSString *meta = row[@"meta"] ?: @"", *date = row[@"date"] ?: @"";
     if (![title isKindOfClass:NSString.class] || !title.length ||
@@ -56,23 +62,28 @@ static TecillasCVParagraph *TecillasCVMake(NSDictionary *row, CGFloat width, BOO
     BOOL skill = [kind isEqual:@"Skill"];
     if (!heading && !name && !role && !entry && !bullet && !contact && !skill && ![kind isEqual:@"Body"]) return nil;
     if (heading && english) title = title.uppercaseString;
-    CGFloat size = name ? 24 : role ? 13 : heading || entry ? 11.5 : contact ? 10 : 10.8;
-    unsigned color = name ? 0x101616 : role || heading ? 0x14584e : contact ? 0x405255 : 0x212f33;
+    CGFloat size = name ? 24 : role ? 13 : heading || entry ? 12 : contact ? 10.5 : 11.25;
+    unsigned color = name ? 0x503726 : role || heading ? 0x914226 : contact ? 0x624e43 : 0x322c29;
     NSMutableAttributedString *text = [TecillasCVText(title,size,name||heading||role||entry||skill,color) mutableCopy];
-    if (heading) [text addAttribute:NSKernAttributeName value:@0.8 range:NSMakeRange(0,text.length)];
+    if (heading && english) [text addAttribute:NSKernAttributeName value:@0.8 range:NSMakeRange(0,text.length)];
     if (meta.length) [text appendAttributedString:TecillasCVText([@"  ·  " stringByAppendingString:meta],
-                                                                 entry ? 10.4 : 10.6,NO,entry ? 0x405255 : 0x212f33)];
+                                                                 entry ? 10.4 : 10.6,NO,entry ? 0x624e43 : 0x322c29)];
     // Keep time ranges in the same text run as the organization. PDF readers
     // often collect separately right-aligned dates into an unrelated column.
     if (date.length) [text appendAttributedString:TecillasCVText([@"     /     " stringByAppendingString:date],
-                                                                 10,NO,0x405255)];
+                                                                 10,NO,0x624e43)];
+    if (rtl) {
+        NSMutableParagraphStyle *style = [NSMutableParagraphStyle new];
+        style.baseWritingDirection = NSWritingDirectionRightToLeft;
+        [text addAttribute:NSParagraphStyleAttributeName value:style range:NSMakeRange(0,text.length)];
+    }
     TecillasCVParagraph *p = [TecillasCVParagraph new];
     p.style = kind;
     p.inset = bullet ? 13 : 0;
-    p.before = heading ? 12 : entry ? 6 : name ? 0 : role || contact ? 3 : 2;
+    p.before = heading ? 15 : entry ? 7 : name ? 0 : role || contact ? 3 : 2;
     p.after = heading ? 6 : 0;
-    p.leading = name ? 29 : role ? 18 : heading || entry ? 16 : contact ? 14 : 16;
-    p.lines = TecillasCVLines(text,width-p.inset);
+    p.leading = name ? 29 : role ? 18 : heading || entry ? 18 : contact ? 15 : 17.5;
+    p.lines = TecillasCVLines(text,width-p.inset-(name ? 52 : 0));
     if (!p.lines.count) return nil;
     return p;
 }
@@ -93,25 +104,50 @@ static CGFloat TecillasCVKeep(NSArray<TecillasCVParagraph *> *parts, NSUInteger 
     return height;
 }
 
-static void TecillasCVPaint(CGContextRef ctx, NSArray<TecillasCVParagraph *> *parts, CGRect page) {
+static void TecillasCVPage(CGContextRef ctx, CGRect page) {
+    CGPDFContextBeginPage(ctx,NULL);
+    CGContextSetFillColorWithColor(ctx,TecillasCVColor(0xfff9ed).CGColor);
+    CGContextFillRect(ctx,page);
+}
+
+// A pictorial postmark. Never infer a city, date or initials from private data.
+// The title reserves the stamp's entire footprint, even when it wraps.
+static void TecillasCVStamp(CGContextRef ctx, CGFloat x, CGFloat y) {
+    CGContextSaveGState(ctx);
+    CGContextTranslateCTM(ctx,x,y);
+    NSColor *ink = TecillasCVColor(0xae5635);
+    CGContextSetStrokeColorWithColor(ctx,ink.CGColor);
+    CGContextSetFillColorWithColor(ctx,ink.CGColor);
+    CGContextSetLineWidth(ctx,0.7);
+    CGContextStrokeEllipseInRect(ctx,CGRectMake(-18,-18,36,36));
+    CGContextStrokeEllipseInRect(ctx,CGRectMake(-16,-16,32,32));
+    CGPoint plane[] = {{-11,1},{11,9},{4,-10},{-1,-4},{7,5},{-4,-2}};
+    CGContextAddLines(ctx,plane,6);
+    CGContextClosePath(ctx);
+    CGContextFillPath(ctx);
+    CGContextRestoreGState(ctx);
+}
+
+static void TecillasCVPaint(CGContextRef ctx, NSArray<TecillasCVParagraph *> *parts, CGRect page, BOOL rtl) {
     CGFloat left = 49, top = page.size.height-42, bottom = 42, right = page.size.width-left;
     CGFloat y = top;
-    id dot = TecillasCVLines(TecillasCVText(@"•",11,YES,0x14584e),15).firstObject;
-    CGPDFContextBeginPage(ctx,NULL);
+    id dot = TecillasCVLines(TecillasCVText(@"•",11,YES,0x914226),15).firstObject;
+    TecillasCVPage(ctx,page);
     for (NSUInteger i=0; i < parts.count; ++i) {
         TecillasCVParagraph *p = parts[i];
         CGFloat keep = TecillasCVKeep(parts,i);
         if (y < top && y - keep < bottom) {
             CGPDFContextEndPage(ctx);
-            CGPDFContextBeginPage(ctx,NULL);
+            TecillasCVPage(ctx,page);
             y = top;
         }
         if (y < top) y -= p.before;
+        if ([p.style isEqual:@"Title"]) TecillasCVStamp(ctx,rtl ? left+18 : right-18,y-11);
         for (NSUInteger n=0; n < p.lines.count; ++n) {
             NSUInteger remaining = p.lines.count-n;
             if (y - p.leading * (remaining == 2 ? 2 : 1) < bottom) {
                 CGPDFContextEndPage(ctx);
-                CGPDFContextBeginPage(ctx,NULL);
+                TecillasCVPage(ctx,page);
                 y = top;
             }
             CTLineRef line = (__bridge CTLineRef)p.lines[n];
@@ -120,16 +156,22 @@ static void TecillasCVPaint(CGContextRef ctx, NSArray<TecillasCVParagraph *> *pa
             CGFloat baseline = y - (p.leading+a-d)/2;
             CGContextSetTextMatrix(ctx,CGAffineTransformIdentity);
             if (n == 0 && p.inset > 0 && dot) {
-                CGContextSetTextPosition(ctx,left+2,baseline);
+                CGContextSetTextPosition(ctx,rtl ? right-7 : left+2,baseline);
                 CTLineDraw((__bridge CTLineRef)dot,ctx);
             }
-            CGContextSetTextPosition(ctx,left+p.inset,baseline);
+            CGFloat lineWidth = CTLineGetTypographicBounds(line,NULL,NULL,NULL);
+            CGContextSetTextPosition(ctx,rtl ? right-p.inset-lineWidth : left+p.inset,baseline);
             CTLineDraw(line,ctx);
             y -= p.leading;
         }
         if ([p.style isEqual:@"Heading1"]) {
-            CGContextSetFillColorWithColor(ctx,TecillasCVColor(0x90afa7).CGColor);
-            CGContextFillRect(ctx,CGRectMake(left,y-1.8,right-left,0.65));
+            CTLineRef line = (__bridge CTLineRef)p.lines.lastObject;
+            CGFloat taken = CTLineGetTypographicBounds(line,NULL,NULL,NULL) + 10;
+            CGFloat start = rtl ? left : left + taken, end = rtl ? right - taken : right;
+            // A single wide path through the heading can split PDF reading order.
+            CGContextSetFillColorWithColor(ctx,TecillasCVColor(0xbf8254).CGColor);
+            for (CGFloat x=start; x+2.8<end; x+=5.5)
+                CGContextFillRect(ctx,CGRectMake(x,y+p.leading/2,2.8,0.6));
         }
         y -= p.after;
     }
@@ -157,12 +199,12 @@ static NSData *TecillasResumePDF(NSDictionary *data) {
     if (![data isKindOfClass:NSDictionary.class] || ![data[@"lines"] isKindOfClass:NSArray.class]) return nil;
     NSArray *rows = data[@"lines"];
     if (!rows.count || rows.count > 10000) return nil;
-    BOOL english = [data[@"lang"] isEqual:@"en"];
+    BOOL english = [data[@"lang"] isEqual:@"en"], rtl = [data[@"lang"] isEqual:@"ar"];
     CGRect page = english ? CGRectMake(0,0,612,792) : CGRectMake(0,0,595.28,841.89);
     NSMutableArray *parts = [NSMutableArray array];
     for (NSDictionary *row in rows) {
         if (![row isKindOfClass:NSDictionary.class]) return nil;
-        TecillasCVParagraph *p = TecillasCVMake(row,page.size.width-98,english);
+        TecillasCVParagraph *p = TecillasCVMake(row,page.size.width-98,english,rtl);
         if (!p) return nil;
         [parts addObject:p];
     }
@@ -173,7 +215,7 @@ static NSData *TecillasResumePDF(NSDictionary *data) {
     CGDataConsumerRelease(consumer);
     if (!ctx) return nil;
     @try {
-        TecillasCVPaint(ctx,parts,page);
+        TecillasCVPaint(ctx,parts,page,rtl);
     } @catch (NSException *exc) {
         return nil;
     } @finally {

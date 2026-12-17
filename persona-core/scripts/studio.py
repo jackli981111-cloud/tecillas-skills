@@ -12,8 +12,9 @@ import core
 from daily_hook import deny_network
 from profile_location import installed_home
 import personal
+from language import get_language, preference, set_language
 
-MUTATIONS = {*personal.WRITE_OPS, "save", "edit", "delete", "import", "undo", "letter", "removeLetter"}
+MUTATIONS = {"language", *personal.WRITE_OPS, "save", "edit", "delete", "import", "undo", "letter", "removeLetter"}
 MAX_BYTES = 32 * 1024 * 1024
 AUDIO = {"audio/mp4", "audio/m4a", "audio/x-m4a", "audio/mpeg", "audio/wav", "audio/x-wav"}
 
@@ -73,6 +74,7 @@ def stories(db):
 def selection(db, req):
     """Re-resolve the checked selection at export. Never ship unselected evidence."""
     import family_book
+    lang = get_language(db)
     ids = req.get("ids")
     if (not isinstance(ids, list) or not ids or any(type(i) is not int for i in ids)
             or len(set(ids)) != len(ids)):
@@ -94,14 +96,14 @@ def selection(db, req):
                 if total > 64 * 1024 * 1024:
                     raise ValueError("附件过多，请将内容拆成几本小书。")
                 media[item["id"]] = entry
-    stamp = hashlib.sha256(json.dumps([title, style, redact, chosen, media],
+    stamp = hashlib.sha256(json.dumps([lang, title, style, redact, chosen, media],
                                      ensure_ascii=False, sort_keys=True).encode()).hexdigest()
     if req["op"] == "scan":
-        return dict(family_book.scan(chosen, title=title), stamp=stamp, mediaCount=len(media),
-                    preview=family_book.checked_copy(chosen, title, redact, style))
+        return dict(family_book.scan(chosen, title=title, lang=lang), stamp=stamp, mediaCount=len(media),
+                    preview=family_book.checked_copy(chosen, title, redact, style, lang=lang))
     if req.get("stamp") != stamp:
         raise ValueError("内容已更新，请重新检查导出副本。")
-    return {"html": family_book.render(chosen, title=title, redact=redact, media=media, style=style)}
+    return {"html": family_book.render(chosen, title=title, redact=redact, media=media, style=style, lang=lang)}
 
 
 def dispatch(db, req):
@@ -110,6 +112,8 @@ def dispatch(db, req):
     op = req["op"]
     if op in personal.READ_OPS + personal.WRITE_OPS:
         return personal.dispatch(db, req)
+    if op == "language":
+        return set_language(db, req.get("language"))
     if op == "state":
         from quiz import read_limit
         result = stories(db)
@@ -119,7 +123,8 @@ def dispatch(db, req):
         if exists(db, "studio_letters"):
             letters = [dict(row) for row in db.execute("""SELECT id,due,
               CASE WHEN due<=? THEN body ELSE '' END AS body FROM studio_letters ORDER BY due,id""", (today,))]
-        result.update(title=title, author=author, enabled=core.capture_enabled(db), today=today,
+        result.update(language=get_language(db), languagePreference=preference(db),
+                      title=title, author=author, enabled=core.capture_enabled(db), today=today,
                       daily=read_limit(db), letters=letters)
         result.update(studio_data.action(db, {"op": "batches"}))
         return result
@@ -129,7 +134,9 @@ def dispatch(db, req):
             entry = db.execute("SELECT snapshot FROM quiz_offers WHERE day=? AND state='open'",
                               (date.today().isoformat(),)).fetchone()
             if entry:
-                return {"question": json.loads(entry[0])}
+                question = json.loads(entry[0])
+                question.pop("_lang", None)
+                return {"question": question}
         return {}
     if op == "getMedia":
         return get_media(db, req["id"])

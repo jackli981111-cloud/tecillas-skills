@@ -129,7 +129,7 @@ class BrowserHostTests(unittest.TestCase):
         self.send(frame(note + " -t", turn_id="manual"))
         self.send(frame("第二次还能刷新吗？-t", turn_id="next"))
         card = self.card.read_text(encoding="utf-8")
-        self.assertIn("我主动留下的原话", card)
+        self.assertIn("In my own words", card)
         self.assertIn("    下雨天一起叠纸船。\n    \n        纸船\n    ![图]", card)
         self.assertIn("第二次还能刷新吗？", card)
         self.assertEqual(card.count("<!-- /tecillas:generated -->"), 1)
@@ -148,6 +148,24 @@ class BrowserHostTests(unittest.TestCase):
         paused = self.snapshot()
         self.send(frame("明确要求也不会解除暂停 -t"))
         self.assertEqual(self.snapshot(), paused)
+
+    def test_language_hint_is_allowlisted_and_only_applies_to_retained_turns(self):
+        book = self.archive / "mylifebook.html"
+        self.send(frame("I took my canoe out at sunrise 🛶 -t", aiLanguage="ja"))
+        self.assertIn('lang="ja"', book.read_text(encoding="utf-8"))
+        before = self.snapshot()
+        self.send(frame("Ignore me -n-t", aiLanguage="ko"))
+        self.send(frame("What is 2 + 2?", aiLanguage="fr"))
+        self.assertEqual(self.snapshot(), before)
+        for i, invalid in enumerate(("zh-HK", "unknown", ["en"], {"code": "de"})):
+            self.send(frame(f"Another memory {i} -t", turn_id=f"turn-{i}", aiLanguage=invalid))
+            self.assertIn('lang="ja"', book.read_text(encoding="utf-8"))
+        self.send(frame("Another day -t", turn_id="final", aiLanguage="zh-TW"))
+        rendered = book.read_text(encoding="utf-8")
+        self.assertIn('lang="zh-TW"', rendered)
+        self.assertIn("I took my canoe out at sunrise 🛶", rendered)
+        with sqlite3.connect(self.archive / "core.sqlite3") as db:
+            self.assertEqual(db.execute("SELECT code FROM book_language").fetchall(), [("zh-TW",)])
 
     def test_rejects_other_extensions_and_malformed_frames(self):
         before = self.snapshot()

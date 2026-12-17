@@ -4,6 +4,7 @@ import io
 import os
 from pathlib import Path
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -55,7 +56,7 @@ class LocalSessionTests(unittest.TestCase):
         ])
         self.assertEqual([call.args[0] for call in calls[1:]],
                          [["source", "89", "--offset", offset] for offset in ("2048", "4096", "2048", "0")])
-        self.assertIn("没有这个序号", text)
+        self.assertIn("No such number", text)
         self.assertIn("第三页", text)
         self.assertIn("第一页", text)
         self.assertNotIn("black tea", text.split(terminal.CLEAR)[-1])
@@ -88,9 +89,33 @@ class LocalSessionTests(unittest.TestCase):
         ])
         self.assertEqual(len(calls), 6)
         self.assertEqual(calls[0].args[1].getvalue(), question.encode())
-        for marker in ("256", "没有找到", "Install.command", "无法读取"):
+        for marker in ("256", "No matches", "Install.command", "Cannot read"):
             self.assertIn(marker, text)
         self.assertNotIn("private secret", text)
+
+    def test_language_selection_reads_only_the_effective_language(self):
+        self.assertEqual(set(terminal.MESSAGES), set(terminal.language.LANGUAGES))
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "core.sqlite3"
+            with patch.object(terminal.core, "database_path", return_value=path):
+                self.assertEqual(terminal.display_language(), "en")
+                self.assertFalse(path.exists())
+                db = sqlite3.connect(path)
+                with db:
+                    terminal.core.initialize_schema(db)
+                    terminal.language.update_ai_language(db, "fr-CA")
+                    terminal.language.set_language(db, "zh-TW")
+                db.close()
+                path.chmod(0o600)
+                before = path.read_bytes()
+                self.assertEqual(terminal.display_language(), "zh-TW")
+                self.assertEqual(path.read_bytes(), before)
+                self.assertEqual(list(path.parent.iterdir()), [path])
+        for code, words in terminal.MESSAGES.items():
+            self.assertEqual(set(words), set(terminal.MESSAGES["en"]))
+            writer = io.StringIO()
+            terminal.session(io.StringIO("q\n"), writer, lambda: (96, 30), code)
+            self.assertIn(words["help"], writer.getvalue())
 
     def test_refuses_pipes_and_query_arguments(self):
         for args in ([], ["secret"]):
@@ -111,10 +136,12 @@ class LauncherTest(unittest.TestCase):
             root = Path(dirname).resolve()
             scripts = root / ".tecillas/runtime/persona-core/scripts"
             scripts.mkdir(parents=True)
-            for name in ("recall_terminal.py", "daily_hook.py"):
+            for name in ("recall_terminal.py", "daily_hook.py", "language.py"):
                 shutil.copyfile(SCRIPTS / name, scripts / name)
             (scripts / "core.py").write_text("""
 import sys
+def database_path(home):
+    raise ValueError()
 def run(args, stream):
     try:
         sys.audit('socket.connect')

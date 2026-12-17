@@ -1,3 +1,13 @@
+# Use mylifebook in a chat
+
+Keep chatting normally. End a message with ` -t` to keep your own words, or ` -n` to skip it. Your original assistant still receives the message. On supported sites, Tab can add ` -t` for you.
+
+The journal follows your AI’s language when available. You can fix a language in Studio or switch back to **Follow AI**. Your memories stay in the language you wrote them in.
+
+On a Mac, open **Studio.command** to write, import or compare memories. Use **Read.command** to open your book. For a private search, click the extension icon or type `-r` by itself and press Tab in a supported composer. Wait for the separate search window before entering your question.
+
+[Quick start](../Quickstart.html) · [Local guide](../README.md)
+
 # 在普通对话中使用 Tecillas mylifebook
 
 在已接入的助手里照常聊天。普通消息自动筛选，加 ` -t` 保留这段原话，加 ` -n` 跳过整条。适配的网页可在正文末尾按 Tab 补出 ` -t`，确认后再发送。标记只影响本机记录，原助手仍会收到发出的消息。

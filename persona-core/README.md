@@ -1,8 +1,51 @@
-# Tecillas mylifebook · 0.9.0
+# Tecillas mylifebook · Travel Journal
+
+[Quick start](Quickstart.html) · [Install on your computer](INSTALL.md) · [中文说明](#中文说明)
+
+## Open Travel Journal
+
+Unzip the [Travel Journal v0.10.0 package](https://github.com/jackli981111-cloud/tecillas-skills/releases/download/v0.10.0/Tecillas-mylifebook-0.10.0.zip) and open `persona-core`. On your Mac, double-click **Install.command**, then **Studio.command**. Upgrading keeps your existing archive and pause setting. After an assistant installs the app, open **Studio.command** in the folder shown in its receipt.
+
+Your journal and book follow the reply language your AI shares during setup or when it opens your journal. The assistant can pass a language code without reading your archive. If it has no supported preference to share, a new journal opens in English.
+
+Use the menu in the upper right to pick one of 20 languages. Your choice stays in effect until you select **Follow AI**. Save edits before switching. Your original messages, names and stories stay in their own language. Some labels fall back to English. On connected websites, the extension can pass the chat page language with a saved memory. Only the search popup falls back to the browser language. Refresh Studio to see changes from another window.
+
+## Write, read and find a memory
+
+- **My journal** opens to the latest entry. Write a few lines or use **Menu** to import chats and documents. Review your own words before saving. If you want a custom heading, put a short title on the first line and your story on the next.
+- **Timeline** groups dated events by year. **People** brings together stories that mention the same person. A name can refer to more than one person. Check the tags before sharing.
+- **Read.command** opens your autobiography. The book groups suitable passages by theme. Other entries stay in the private archive. Edit your book title and byline in settings.
+- **Recall.command** opens a local search window. Try a few distinctive words or an entry number such as `#12`. Enter private queries in the search window itself.
+
+## Connect a chat
+
+Codex and Claude Code may ask you to review a new hook. Check that it points to the Tecillas `daily_hook.py` file, then start a new session. The browser extension has a separate setup step in the [quick start](Quickstart.html).
+
+| Message ending | Local behavior |
+| --- | --- |
+| No tag | Selects some explicit statements about you. Coverage varies by language. |
+| ` -t` | Keeps the full message without the tag. |
+| ` -n` | Skips this message. Takes priority if both tags appear. |
+
+Use lowercase tags with a preceding space. The assistant still receives what you send. In supported web chats and **Codex-Tab.command**, press Tab at the end to append ` -t`. In a regular Codex terminal, Tab may send your draft. To search, enter `-r` alone, press Tab and wait for the separate search window before typing your query.
+
+## Make a copy for someone else
+
+**Profile** keeps social details separate from job applications. Add a skill and an example of how you used it. Choose the heading language and select only the fields you want to share. Your writing stays in its original language. Review the preview before saving a postcard as a PNG or a résumé as a PDF, editable Word file, offline webpage or plain text.
+
+To make a family book, open **Menu** and choose **Create a book**. Pick the stories, then review names, dates and attachments. Check for sensitive details even when text masking is enabled. Photos and recordings can identify people. You decide who receives each copy.
+
+## Control your archive
+
+mylifebook stores your archive locally, by default under `~/.tecillas/persona-core/`. The book is `mylifebook.html`. Keep the private notes in `PERSONA.md` on your computer. The files have no separate encryption. Check device access and backups.
+
+Use settings to pause capture. You can still read and search while paused. Open an entry to edit or delete it. Deleting a memory does not remove existing exports, backups or details you already saved separately in your profile.
+
+## 中文说明
 
 **照常聊天，让自己的话慢慢写成一本书。** mylifebook 在本机把你讲过的经历、习惯和选择编成第一人称自传。工具本身不向任何人发送你的信息。
 
-## 让 AI 帮你安装
+## 让 AI 安装 GitHub 正式版
 
 给能在你电脑上执行命令的 AI 发这句话。
 
@@ -10,25 +53,33 @@
 
 [AI 安装说明](INSTALL.md) · [官方仓库](https://github.com/jackli981111-cloud/tecillas-skills)
 
-## [一页快速上手](快速上手.html)
+## [旅行手帐快速上手](快速上手.html)
 
-1. 解压后打开 `persona-core` 文件夹，双击 **Install.command** 安装或升级，再双击 **Studio.command** 打开书房。Mac 书房需要 macOS 12.3+、Python 3.9+ 和 Apple 命令行工具，启动时会在本机编译。如缺少命令行工具，可在终端运行 `xcode-select --install`。
+1. 解压旅行手帐安装包后打开 `persona-core` 文件夹，双击 **Install.command** 安装或升级，再双击 **Studio.command** 打开书房。书房和自传默认跟随 AI 传入的回复语言。没有可用偏好时，新建档案使用英文。先保存编辑，再点右上角固定使用某种语言或恢复「跟随 AI」。已接入的聊天网页在保存回忆时可传入页面声明的语言，刷新书房即可看到变化。只有回顾弹窗会用浏览器语言兜底。语言切换不会改写原文，部分提示会回退到英文。Mac 书房需要 macOS 12.3+、Python 3.9+ 和 Apple 命令行工具，启动时会在本机编译。如缺少命令行工具，可在终端运行 `xcode-select --install`。
 2. **写一句，先看看。** 首页输入「小时候每逢下雨，爸爸就带我去巷口放纸船。」点「留下这一页」。双击 **Read.command**，在「小时候」一章里找「纸船」。
 3. **有旧资料就直接导入。** 点「导入资料」，选一个本地文件，核对原话，勾选自己写的部分，点「先读第一页」。试读只用所选的前 150 条，确认导入后才入档。也可以只在本机写回忆，接入助手的步骤见下文。
 
 默认档案目录是 `~/.tecillas/persona-core/`。在 Finder 按 ⇧⌘G 可粘贴这个路径。安装时指定了其他本机目录，**Read.command** 会打开已登记位置的书。
 
+## 翻阅旅行手帐
+
+「我的手帐」按入档顺序翻页。点「上一页」读更早留下的故事，用「查看全文」补时间、修改阅读稿或添加照片。想给一页起标题，可以把短标题单独写在第一行，正文从第二行开始。没写标题时显示章节名。
+
+贴纸上的桥和地图是插画，不会读取位置。照片默认收起，点「查看本页照片」才显示。页下的票根可打开手帐回忆、自传或照片列表。「只存档」的内容和答题记录不在手帐里展示，可在「目录 → 所有回忆」中查阅。
+
+「目录」保留全部入口，包括「设置」「技能清单」「做一本小书」和「导入资料」。需要让旧自传用上新版式，在「设置」里点「重新整理」。它会更新当前自传，不会改动已另存的副本。
+
 ## 做交友卡片和简历
 
-没有写过自传也能直接用。在 Mac 书房左侧打开「我的信息卡」。
+没有写过自传也能直接用。在 Mac 书房顶部打开「信息卡」。
 
 1. **填资料。** 「编辑交友资料」写昵称、兴趣、想认识的人，可以加照片。「编辑求职资料」填简历姓名、岗位和简介。两边共用城市，联系方式分开填。工作、项目和教育经历可以逐条添加、排序。
 2. **列技能。** 在「技能清单」里手动添加。也可以点「从回忆找技能」，展开「查看原话」，核对后再保存。它只识别部分明确表述。熟练程度、年限和成果由你填写。兴趣也能从「我的信息卡」里找。
-3. **按这一次的用途选择内容。** 可切换中英文栏目名，正文保留你写的语言。照片、城市、联系方式、技能和各段经历都要自己勾选。
+3. **按这一次的用途选择内容。** 可单独选择栏目语言，正文保留你写的原文。照片、城市、联系方式、技能和各段经历都要自己勾选。
 
 | 要给谁看 | 在书房怎么做 | 可以带走什么 |
 | --- | --- | --- |
-| 新朋友 | 打开「交友卡片」，选昵称和一段介绍、兴趣或技能，选一种配色。技能只展示名称。 | PNG 图片或纯文字 |
+| 新朋友 | 打开「交友卡片」，选昵称和一段介绍、兴趣或技能，选「旅行手帐 · 明信片」或湖畔、晴日、夜色。技能只展示名称。 | PNG 图片或纯文字 |
 | 招聘方 | 打开「我的简历」，选姓名和适合岗位的简介、技能、工作、项目或教育经历。按需带上成果和联系方式。 | PDF、可编辑的 Word、离线网页或纯文字 |
 
 例如，同一项「摄影」，交友卡上只写「摄影」。投活动策划岗位时，可以另选你亲手写下的成果，比如「为 12 场读书会拍摄并交付活动照片」。
@@ -146,7 +197,7 @@ python3 -B ~/.tecillas/runtime/persona-core/scripts/terminal_tab.py codex
 
 ## 升级和可选设置
 
-从 0.5 至 0.8 系列升级时，运行新版 **Install.command**，安装器会保留已登记的档案位置和暂停状态，用现有档案更新私人底稿、补建回顾索引并生成自传。无需重新发送旧对话。再到浏览器的扩展管理页重新加载 Tecillas mylifebook，刷新聊天页。若加载过解压目录里的旧副本，请改用安装器显示的目录。终端请用新版启动文件。
+从 0.5 至 0.9 系列升级时，运行新版 **Install.command**，安装器会保留已登记的档案位置和暂停状态，用现有档案更新私人底稿、补建回顾索引并生成自传。无需重新发送旧对话。再到浏览器的扩展管理页重新加载 Tecillas mylifebook，刷新聊天页。若加载过解压目录里的旧副本，请改用安装器显示的目录。终端请用新版启动文件。
 
 **如果文件冲突，先保留自己的修改。** 同名的 `mylifebook.html` 或 `PERSONA.md` 并非程序生成、或自动生成的内容被手动改过时，程序会保留冲突文件。请把提示中对应的文件改名留存。安装时遇到冲突，重新运行安装器。已安装的用户可以运行下方命令，从现有数据库重新生成自传和底稿。若改名的是底稿，请把自己写的批注从旧文件复制回新底稿的「我的手记」。
 

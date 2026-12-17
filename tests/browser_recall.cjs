@@ -8,10 +8,11 @@ const read = name => readFileSync(join(__dirname, '../persona-core/browser', nam
 const manifest = JSON.parse(read('manifest.json'));
 const html = read(manifest.action.default_popup);
 const script = read('recall.js');
+const languageScript = read('recall_languages.js');
 const record = { id:12, kind:'note', source:'manual', offset:0, total:55, snippet:'出行 <img src=x>' };
 
 class Element {
-  constructor(tag) { this.tag = tag; this.handlers = {}; this.children = []; }
+  constructor(tag) { this.tag = tag; this.dataset = {}; this.handlers = {}; this.children = []; }
   set textContent(text) { this.children = [text]; }
   get textContent() { return this.children.map(e => typeof e === 'string' ? e : e.textContent).join(''); }
   setAttribute(name, value) { this[name] = value; }
@@ -29,12 +30,41 @@ class Element {
   button(label) { return this.all('button').find(e => e.textContent === label); }
 }
 
-function popup() {
+function popup(language, restricted=false, chrome={}) {
   const ui = Object.fromEntries([...html.matchAll(/<(\w+)[^>]* id="([^"]+)"/g)].map(m => [m[2], new Element(m[1])]));
   const window = new Element('window');
   window.close = () => { window.closed = true; };
   const document = new Element('document');
+  document.documentElement = new Element('html');
   document.getElementById = id => ui[id];
+  const fixed = [...html.matchAll(/<(\w+)[^>]* data-label="([^"]+)"/g)].map(m=>{
+    const el = new Element(m[1]);
+    el.dataset.label = m[2];
+    return el;
+  });
+  const marked = el => el instanceof Element ? [
+    ...(el.dataset.label ? [el] : []), ...el.children.flatMap(marked)
+  ] : [];
+  document.querySelectorAll = sel => {
+    assert.equal(sel, '[data-label]');
+    return [...fixed,...Object.values(ui).flatMap(marked)];
+  };
+  const saved = [];
+  window.localStorage = {
+    getItem(key) {
+      assert.equal(key, 'mylifebook.recall.language');
+      if(restricted)throw Error('denied');
+      return language;
+    },
+    removeItem(key) {
+      if(restricted)throw Error('denied');
+      saved.push([key,null]);
+    },
+    setItem(key, value) {
+      if(restricted)throw Error('denied');
+      saved.push([key, value]);
+    }
+  };
   document.createElement = tag => new Element(tag);
   const calls = [], timers = new Set();
   const runtime = {
@@ -43,15 +73,16 @@ function popup() {
       calls.push({ request:{...request}, reply });
     }
   };
+  runInNewContext(read('language.js') + '\n' + languageScript, {document, window, chrome});
   runInNewContext(script, { document, window, chrome:{runtime},
     setTimeout(fn) { timers.add(fn); return fn; }, clearTimeout(fn) { timers.delete(fn); }
   });
   function type(value) { ui.query.value = value; ui.query.emit('input'); }
   function find(value) { type(value); ui.lookup.emit('submit'); }
-  return { ...ui, window, document, runtime, calls, timers, type, find };
+  return { ...ui, window, document, runtime, calls, timers, type, find, saved, fixed };
 }
 
-test('popup and keyboard shortcut require no extra access or persistence', () => {
+test('popup and keyboard shortcut require no extra access and never persist search data', () => {
   assert.equal(manifest.action.default_popup, 'recall.html');
   assert.equal(manifest.commands._execute_action.suggested_key.default, 'Alt+Shift+R');
   assert.deepEqual(manifest.permissions, ['nativeMessaging']);
@@ -65,7 +96,7 @@ test('popup and keyboard shortcut require no extra access or persistence', () =>
 });
 
 test('launch and typing are silent, queries are explicit and limited by code points', () => {
-  const page = popup();
+  const page = popup('zh-CN');
   assert.equal(page.query.focused, true);
   page.type('草稿');
   page.find('   ');
@@ -84,7 +115,7 @@ test('launch and typing are silent, queries are explicit and limited by code poi
 });
 
 test('quotes are inert, read on demand, follow host offsets and are discarded on collapse', () => {
-  const page = popup();
+  const page = popup('zh-CN');
   page.find('出行');
   page.calls[0].reply({results:[record, {...record,id:13,source:'automatic'}, {...record,id:14,source:'confirmed'}]});
   assert.equal(page.calls.length, 1);
@@ -110,7 +141,7 @@ test('quotes are inert, read on demand, follow host offsets and are discarded on
 });
 
 test('later matches can restart at zero and incorrect source IDs fail closed', () => {
-  const page = popup();
+  const page = popup('zh-CN');
   page.find('出行');
   page.calls[0].reply({results:[{...record,offset:2048,total:2051}]});
   page.results.button('查看原话').click();
@@ -124,7 +155,7 @@ test('later matches can restart at zero and incorrect source IDs fail closed', (
 });
 
 test('errors and unavailable hosts expose no native diagnostics', () => {
-  const page = popup();
+  const page = popup('zh-CN');
   for (const [error, hint] of [['unindexed', /安装器/], ['invalid', /关键词/], ['missing', /重新查找/], ['unavailable', /本机程序/]]) {
     page.find('出行');
     page.calls.at(-1).reply({error});
@@ -141,7 +172,7 @@ test('errors and unavailable hosts expose no native diagnostics', () => {
 });
 
 test('editing, hiding and closing discard displayed and pending data', () => {
-  const page = popup();
+  const page = popup('zh-CN');
   for (const action of ['edit', 'pagehide', 'hidden', 'close']) {
     page.find('出行');
     page.calls.at(-1).reply({results:[record]});
@@ -156,4 +187,96 @@ test('editing, hiding and closing discard displayed and pending data', () => {
     assert.equal(page.status.textContent, '');
   }
   assert.equal(page.window.closed, true);
+});
+
+
+test('Follow AI is the default with English fallback. Only a manual language tag persists', () => {
+  for(const bad of [undefined,'zz','__proto__','toString']) {
+    const page=popup(bad);
+    assert.equal(page.document.documentElement.lang, 'en');
+    assert.equal(page.language.value, 'auto');
+    assert.match(page.document.title,/Find a memory/);
+    assert.equal(page.saved.length,0);
+  }
+  assert.ok(html.indexOf('recall_languages.js') >= 0 && html.indexOf('recall_languages.js') < html.indexOf('recall.js'));
+  assert.deepEqual(manifest.content_scripts.flatMap(x=>x.js),['language.js','composer.js']);
+  assert.doesNotMatch(languageScript+read('language.js'),/https?:|\bfetch\b|XMLHttpRequest|WebSocket|sendBeacon|sendNativeMessage|postMessage|chrome\.storage|innerHTML|outerHTML|indexedDB|sessionStorage/);
+  assert.equal((languageScript.match(/tabs\.sendMessage/g)||[]).length,1);
+  assert.equal((languageScript.match(/localStorage\.setItem/g)||[]).length,1);
+  const page=popup('sv',true);
+  assert.equal(page.language.value, 'auto');
+  page.language.value='fr';
+  page.language.emit('change');
+  assert.equal(page.document.documentElement.lang,'fr');
+});
+
+test('all 20 languages switch in place without changing, sending or retaining original words', () => {
+  const page=popup();
+  const tags=['en','zh-CN','zh-TW','ja','ko','es','fr','de','it','pt-BR','ru','nl','pl','tr','id','vi','th','hi','ar','sv'];
+  assert.deepEqual(page.language.children.map(el=>el.value),['auto',...tags]);
+  page.find('reading');
+  page.calls[0].reply({results:[record]});
+  page.results.button('Show original').click();
+  const quote='reading · manual · 源文 <img> · مرحبا';
+  page.calls[1].reply({id:12,text:quote,offset:0,total:55,next_offset:null});
+  for(const tag of tags){
+    page.language.value=tag;
+    page.language.emit('change');
+    assert.equal(page.document.documentElement.lang,tag);
+    assert.equal(page.document.documentElement.dir,tag==='ar'?'rtl':'ltr');
+    assert.ok(page.fixed.every(node=>node.textContent.length>0));
+    assert.equal(page.query.value,'reading');
+    assert.equal(page.results.all('blockquote')[0].textContent,quote);
+    assert.match(page.status.textContent,/1/);
+    assert.equal(page.calls.length,2);
+  }
+  page.language.value='not a tag';
+  page.language.emit('change');
+  assert.deepEqual(page.saved,tags.map(tag=>['mylifebook.recall.language',tag]));
+});
+
+test('Follow AI reads only a canonical language via a constant top-frame request', async () => {
+  const requests=[];
+  let answer = 'zh-TW';
+  const chrome = {
+    i18n:{getUILanguage:()=> 'fr-CA'},
+    tabs:{
+      async query(options){
+        requests.push({...options});
+        return [{id:42}];
+      },
+      async sendMessage(id,msg,opts){
+        requests.push([id,{...msg},{...opts}]);
+        return answer;
+      }
+    }
+  };
+  const settle = () => new Promise(resolve=>setImmediate(resolve));
+  const page=popup(undefined,false,chrome);
+  page.type('private');
+  await settle();
+  assert.deepEqual(requests,[{active:true,currentWindow:true},[42,{type:'pageLanguage'},{frameId:0}]]);
+  assert.equal(page.language.value,'auto');
+  assert.equal(page.language.children[0].textContent,'跟隨 AI');
+  assert.equal(page.document.documentElement.lang,'zh-TW');
+  assert.equal(page.query.value,'private');
+  assert.deepEqual(page.saved,[]);
+  assert.deepEqual(page.calls,[]);
+  const manual=popup('ko',false,chrome);
+  await settle();
+  assert.equal(requests.length,2);
+  assert.equal(manual.document.documentElement.lang,'ko');
+  answer='bad';
+  manual.language.value='auto';
+  manual.language.emit('change');
+  await settle();
+  assert.equal(manual.document.documentElement.lang,'fr');
+  assert.deepEqual(manual.saved,[['mylifebook.recall.language',null]]);
+  answer='ja';
+  const changing=popup(undefined,false,chrome);
+  changing.language.value='es';
+  changing.language.emit('change');
+  await settle();
+  assert.equal(changing.document.documentElement.lang,'es');
+  assert.deepEqual(changing.saved,[['mylifebook.recall.language','es']]);
 });

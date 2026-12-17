@@ -160,7 +160,11 @@ def handle(event):
                        "statement": statement, "basis": "explicit", "evidence": statement,
                        "event": "prompt:" + ident}
     data = io.BytesIO(json.dumps(observation, ensure_ascii=False).encode("utf-8"))
-    result = core.run(["--home", str(home), "capture"], data, legacy_event=old)
+    # Use only a language explicitly supplied by the host, never analyze the prompt.
+    # All opt-out, paused and ordinary non-memory messages exit before this point.
+    language = next((event[k] for k in ("aiLanguage", "preferred_language", "ui_language", "locale")
+                     if isinstance(event.get(k), str) and event[k]), None)
+    result = core.run(["--home", str(home), "capture"], data, legacy_event=old, ai_language=language)
     return result["status"] == "active"
 
 

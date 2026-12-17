@@ -49,7 +49,7 @@ class OfflineCardTests(unittest.TestCase):
         self.assertIn(first["scope"], content)
         self.assertNotIn(first["evidence"], content)
         self.assertNotIn(first["event"], content)
-        self.assertIn("我看重的事", content)
+        self.assertIn("What matters to me", content)
         if os.name != "nt":
             self.assertEqual(self.card.stat().st_mode & 0o077, 0)
         with self.card.open("a", encoding="utf-8") as notes:
@@ -70,12 +70,34 @@ class OfflineCardTests(unittest.TestCase):
         self.assertNotIn(revised["statement"], self.card.read_text())
         self.assertEqual(self.cli("capture", data={**revised, "event": "new-turn"})["status"], "active")
 
+    def test_card_language_only_changes_on_refresh_and_keeps_personal_text(self):
+        self.cli("init", "--ai-language", "zh-CN")
+        self.cli("capture", data=self.signal())
+        original = self.card.read_bytes()
+        self.assertIn("## 我明确表达或确认过的内容".encode(), original)
+        start = b"<!-- tecillas:generated "
+        end = b"<!-- /tecillas:generated -->"
+        title = b"# Private journal\r\n\r\n"
+        personal = title + start + original.split(start)[1] + b"  My own note.\r\n"
+        self.card.write_bytes(personal)
+        partial = self.root / ".persona-card-abc12345"
+        partial.write_bytes(original.partition(end)[0])
+        self.cli("ai-language", "zh-Hant")
+        self.assertEqual(self.card.read_bytes(), personal)
+        self.cli("card")
+        refreshed = self.card.read_bytes()
+        self.assertTrue(refreshed.startswith(title + start))
+        self.assertEqual(refreshed.partition(end)[2], personal.partition(end)[2])
+        self.assertIn("## 我明確表達或確認過的內容".encode(), refreshed)
+        self.assertIn(self.signal()["statement"].encode(), refreshed)
+        self.assertFalse(partial.exists())
+
     def test_inference_pending_and_legacy_observe_unchanged(self):
         self.cli("init")
         guess = self.signal("g1", "可能偏好提前购票。", basis="observed")
         item = self.cli("capture", data=guess)
         self.assertEqual(item["status"], "pending")
-        confirmed, pending = self.card.read_text().split("## 待我核对的线索")
+        confirmed, pending = self.card.read_text().split("## For my review")
         self.assertIn(guess["statement"], pending)
         self.assertNotIn(guess["statement"], confirmed)
         self.assertEqual(self.cli("context","--scope",guess["scope"])["rules"], [])
@@ -85,7 +107,7 @@ class OfflineCardTests(unittest.TestCase):
         manual = self.cli("observe",data=self.signal("m1", "改用书面沟通。"))
         self.assertEqual(manual["status"], "pending")
         self.cli("confirm", manual["id"])
-        self.assertIn("改用书面沟通。", self.card.read_text().split("## 待我核对的线索")[0])
+        self.assertIn("改用书面沟通。", self.card.read_text().split("## For my review")[0])
 
     def test_concurrent_publication_and_legacy_regeneration(self):
         self.cli("init")
@@ -125,11 +147,11 @@ class OfflineCardTests(unittest.TestCase):
         self.cli("quiz-settings", "--daily", 1)
         question = self.cli("quiz-offer")["question"]
         answer = self.cli("quiz-answer", question["id"], "--text", "我的虚构测试答案")
-        confirmed, pending = self.card.read_text().split("## 待我核对的线索")
+        confirmed, pending = self.card.read_text().split("## For my review")
         self.assertIn("我的虚构测试答案", pending)
         self.assertNotIn("我的虚构测试答案", confirmed)
         self.cli("confirm", answer["id"])
-        self.assertIn("我的虚构测试答案", self.card.read_text().split("## 待我核对的线索")[0])
+        self.assertIn("我的虚构测试答案", self.card.read_text().split("## For my review")[0])
         self.cli("forget", "--scope", answer["scope"], "--key", answer["key"])
         self.assertNotIn("我的虚构测试答案", self.card.read_text())
 

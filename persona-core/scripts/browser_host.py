@@ -8,6 +8,7 @@ import sys
 
 from daily_hook import deny_network, handle
 from core import MAX_HOOK_BYTES, run
+from language import LANGUAGES
 from profile_location import installed_home
 
 
@@ -41,7 +42,12 @@ def receive(stream):
     turn_id = event.get("turn_id")
     if not isinstance(prompt, str) or not isinstance(turn_id, str) or not 0 < len(turn_id) <= 128:
         raise ValueError("Expected a prompt and submission ID")
-    return {"hook_event_name": "UserPromptSubmit", "prompt": prompt, "turn_id": turn_id}
+    submission = {"hook_event_name": "UserPromptSubmit", "prompt": prompt, "turn_id": turn_id}
+    # The normal hook checks -n and pause before applying any language hint.
+    language = event.get("aiLanguage")
+    if isinstance(language, str) and language in LANGUAGES:
+        submission["aiLanguage"] = language
+    return submission
 
 
 def review(event):

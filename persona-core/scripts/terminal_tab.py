@@ -132,7 +132,7 @@ def inline_recall():
         with os.fdopen(os.dup(1), "w", encoding="utf-8", newline="\r\n") as writer:
             try:
                 writer.write(panel.ENTER + "\033[?2004h\033[?25h")
-                panel.session(_PanelInput(writer), writer, os.get_terminal_size)
+                panel.session(_PanelInput(writer), writer, os.get_terminal_size, panel.display_language())
             finally:
                 writer.write(panel.CLEAR + "\033[?2004l" + panel.LEAVE)
                 writer.flush()
@@ -178,18 +178,23 @@ def launch(host):
     if not executable and host == "codex" and sys.platform == "darwin" and os.access(MAC_CODEX, os.X_OK):
         executable = MAC_CODEX
     if not executable:
-        raise SystemExit(f"{host} CLI 未安装或不在 PATH 中。")
+        raise SystemExit(f"{host} CLI is missing or not on PATH.")
     command = shlex.join([sys.executable, "-E", "-s", "-S", "-B",
                           str(Path(__file__).resolve()), "--edit", host])
     env = dict(os.environ, VISUAL=command, EDITOR=command)
+    from recall_terminal import display_language
+    chinese = display_language().startswith("zh")
     if host == "codex":
         args = [executable, *CODEX_FLAGS]
         env["TECILLAS_TAB_PID"] = str(os.getpid())
-        hint = "普通草稿按 Tab 补 -t。单独输入 -r 按 Tab，看到本机回顾面板后再输入问题。此模式停用 Tab 排队。"
+        hint = "普通草稿按 Tab 补 -t。单独输入 -r 按 Tab，看到本机回顾面板后再输入问题。此模式停用 Tab 排队。" if chinese else (
+            "Tab adds -t. To search, type -r alone and press Tab. Enter your query in the local panel. "
+            "Tab queuing is disabled in this mode.")
     else:
         args = [executable]
-        hint = "Claude Code 试验入口用 Ctrl+G 补 -t，Tab 保留原键位。"
-    print(hint + " 本次会话的外部编辑器仅处理草稿。请检查后自行发送。", file=sys.stderr, flush=True)
+        hint = "Claude Code 试验入口用 Ctrl+G 补 -t，Tab 保留原键位。" if chinese else (
+            "In Claude Code, Ctrl+G adds -t. Tab keeps its usual behavior.")
+    print(hint + (" 本次会话的外部编辑器仅处理草稿。请检查后自行发送。" if chinese else " Review the draft and send it yourself."), file=sys.stderr, flush=True)
     os.execve(executable, args, env)
 
 
@@ -200,7 +205,7 @@ def main():
     parser.add_argument("file", nargs="?", help=argparse.SUPPRESS)
     args = parser.parse_args()
     if os.name != "posix":
-        parser.error("此入口仅适用于 macOS 和 Linux 终端。")
+        parser.error("Use a macOS or Linux terminal.")
     if args.edit:
         sys.addaudithook(deny_network)
         try:
@@ -208,7 +213,7 @@ def main():
         except (OSError, ValueError, RuntimeError):
             return 1
     if args.file or not (sys.stdin.isatty() and sys.stdout.isatty()):
-        parser.error("请在交互终端启动，不要传入对话内容。")
+        parser.error("Start in an interactive terminal without passing conversation text.")
     launch(args.host)
 
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local evidence and approval store for Persona Core. All successful responses are JSON."""
+"""Manage your offline mylifebook archive. Commands return JSON."""
 
 import argparse
 from contextlib import closing
@@ -332,25 +332,32 @@ def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--home", help="Absolute private data directory (default ~/.tecillas/persona-core)")
     cmds = parser.add_subparsers(dest="command", required=True)
-    cmds.add_parser("init", help="Enable this local store after the owner opts in")
+    init = cmds.add_parser("init", help="Enable this local store after the owner opts in")
+    init.add_argument("--ai-language", help="Preferred reply language provided by the AI host, e.g. es-MX")
+    sync = cmds.add_parser("ai-language", help="Update the AI language without overriding a manual choice")
+    sync.add_argument("ai_language", metavar="TAG", help="AI language tag, e.g. zh-Hant or es-MX")
     cmds.add_parser("status", help="Report opt-in and capture state without creating a data directory")
     cmds.add_parser("pause", help="Pause recording new observations")
     cmds.add_parser("resume", help="Resume recording at the owner's request")
     cmds.add_parser("observe", help="Read one observation JSON object from standard input")
-    cmds.add_parser("capture", help="Record a durable statement from daily use; keep inferred patterns pending")
+    cmds.add_parser("capture", help="Save an explicit statement or queue an inferred pattern for review")
     cmds.add_parser("card", help="Refresh mylifebook.html and the private Markdown manuscript")
-    cmds.add_parser("cover", help="Set a book title and pen name locally, one line each. Blank lines reset them.")
+    cover_help = ("Enter the book title (up to 24 characters) and pen name (up to 14) on separate lines. "
+                  "Leave a line blank to use the default title or stay anonymous.")
+    cmds.add_parser("cover", help="Set the book title and pen name", description=cover_help)
     cmds.add_parser("recall", help="Find saved memories using a UTF-8 query on standard input").add_argument(
         "--limit", type=int, choices=range(1, 11), default=5)
     page = cmds.add_parser("source", help="Inspect the retained source for an active memory on this device")
     page.add_argument("id", type=int)
     page.add_argument("--offset", type=int, default=0)
-    cmds.add_parser("topics", help="List stored scopes and keys with status counts; omit statements and evidence").add_argument("--key", type=identifier)
+    cmds.add_parser("topics", help="List scopes, keys and status counts without revealing saved text").add_argument("--key", type=identifier)
     cmds.add_parser("review", help="List unconfirmed candidates, with up to three recent observations each").add_argument("--scope", type=identifier)
-    for name in ("confirm", "dismiss"):
-        cmds.add_parser(name).add_argument("id", type=int)
-    for name in ("context", "explain", "forget"):
-        cmd = cmds.add_parser(name)
+    for name, help_text in (("confirm", "Approve a pending memory"), ("dismiss", "Dismiss a pending memory")):
+        cmds.add_parser(name, help=help_text, description=help_text).add_argument("id", type=int)
+    for name, help_text in (("context", "Show the active rules for a scope"),
+                            ("explain", "Show saved statements and evidence for a key"),
+                            ("forget", "Delete all records for a key in a scope")):
+        cmd = cmds.add_parser(name, help=help_text, description=help_text)
         cmd.add_argument("--scope", required=True, type=identifier)
         if name != "context":
             cmd.add_argument("--key", required=True, type=identifier)
@@ -369,10 +376,10 @@ def parse_args(argv=None):
     return parser.parse_args(argv)
 
 
-def run(argv=None, observation_stream=None, *, legacy_event=None, studio_request=None):
+def run(argv=None, observation_stream=None, *, legacy_event=None, studio_request=None, ai_language=None):
     args = parse_args(argv)
     path = database_path(args.home)
-    adding = args.command in ("init", "cover", "observe", "capture", "confirm", "resume", "quiz-offer",
+    adding = args.command in ("init", "ai-language", "cover", "observe", "capture", "confirm", "resume", "quiz-offer",
                               "quiz-answer") or (args.command == "quiz-settings" and args.daily)
     # Only in-process calls from the private local reader. No extra hook, MCP,
     # browser extension or public command can request this API.
@@ -415,7 +422,7 @@ def run(argv=None, observation_stream=None, *, legacy_event=None, studio_request
     for suffix in ("", "-journal", "-wal", "-shm"):
         protect_file(path.with_name(path.name + suffix))
     refresh_card = args.command in ("init", "capture", "observe", "confirm", "dismiss", "forget", "quiz-answer", "card", "cover")
-    writing = refresh_card or args.command in ("pause", "resume")
+    writing = refresh_card or args.command in ("pause", "resume", "ai-language")
     if args.command in ("quiz-offer", "quiz-answer", "quiz-skip") or (args.command == "quiz-settings" and args.daily is not None):
         writing = True
     if studio_request is not None:
@@ -429,15 +436,15 @@ def run(argv=None, observation_stream=None, *, legacy_event=None, studio_request
         db.execute("PRAGMA temp_store=MEMORY")
         observation = None
         if args.command == "cover":
-            from memoir import DEFAULT_TITLE
             stream = sys.stdin.buffer if observation_stream is None else observation_stream
             observation = []
-            for label in (f"书名（空行恢复《{DEFAULT_TITLE}》）", "署名（空行保持匿名）"):
+            for label in ("Book title (up to 24 characters, blank for the default title)",
+                          "Pen name (up to 14 characters, blank to stay anonymous)"):
                 if observation_stream is None and sys.stdin.isatty():
                     print(label + "  ", end="", file=sys.stderr, flush=True)
                 line = stream.readline(512)
                 if not line or len(line) == 512:
-                    raise ValueError("请输入书名和署名，各一行。")
+                    raise ValueError("Enter the book title and pen name on separate lines.")
                 observation.append(line.decode("utf-8").strip())
         if args.command == "recall":
             # No command-line query, database write, or lookup history.
@@ -465,15 +472,35 @@ def run(argv=None, observation_stream=None, *, legacy_event=None, studio_request
         with db:
             db.execute("BEGIN IMMEDIATE" if writing else "BEGIN")
             check_schema(db, allow_init=args.command == "init")
+            if args.command == "ai-language":
+                from language import normalize, update_ai_language
+                if not normalize(args.ai_language):
+                    raise ValueError("Unsupported AI language tag.")
+                if update_ai_language(db, args.ai_language):
+                    from memoir import publish
+                    publish(db, path.parent)
+                # Never expose the user's preference or any archive data to the caller.
+                return {"ok": True}
+            if args.command == "init" and args.ai_language:
+                from language import update_ai_language
+                update_ai_language(db, args.ai_language)
             if studio_request is not None:
-                if adding:
+                if adding and studio_op != "language":
                     require_capture(db)
                 result = dispatch(db, studio_request)
+                if studio_op == "language":
+                    # Only the reading copy changes. Leave capture, evidence,
+                    # search indexes and the editable private notes untouched.
+                    from memoir import publish
+                    publish(db, path.parent)
                 if refresh_card:
                     from recall import prepare
                     prepare(db)
             else:
                 result = {} if args.command == "card" else execute(db, args, observation, legacy_event)
+            if args.command == "capture" and result.get("status") == "active" and ai_language:
+                from language import update_ai_language
+                update_ai_language(db, ai_language)
             if args.command == "init":
                 import recall
                 recall.prepare(db)
@@ -528,7 +555,9 @@ def run(argv=None, observation_stream=None, *, legacy_event=None, studio_request
 
 if __name__ == "__main__":
     os.umask(0o077)
-    if any(word in sys.argv[1:] for word in ("recall", "source", "cover", "card")):
+    if sys.flags.isolated:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+    if any(word in sys.argv[1:] for word in ("recall", "source", "cover", "card", "ai-language")):
         from daily_hook import deny_network
         sys.addaudithook(deny_network)
     try:

@@ -39,7 +39,7 @@ function fixture(noSegmenter = false) {
 test('social card only shows selected public fields and skill names', async () => {
   const { drawSocialCard, words, images } = fixture();
   const card = await drawSocialCard({
-    theme:'lake', nickname:'小许', bio:'周末逛书店。', interests:'乐队、摄影，散步,画画\n写作',
+    lang:'zh',theme:'lake', nickname:'小许', bio:'周末逛书店。', interests:'乐队、摄影，散步,画画\n写作',
     skills:[{name:'钢琴', proof:'PRIVATE', level:'PRIVATE', years:'PRIVATE'}],
     name:'PRIVATE', phone:'PRIVATE', site:'PRIVATE', email:'PRIVATE', jobs:[{name:'PRIVATE'}]
   });
@@ -67,7 +67,7 @@ test('remote URLs and other image data never reach the image decoder', async () 
   const {drawSocialCard, loads} = fixture();
   for (const photo of ['https://example.org/a.jpg','file:///photo.jpg','data:image/svg+xml;base64,AAAA',
     'data:image/jpeg;base64,aGVsbG8=','data:image/jpeg;base64,/9j/AB==?x']) {
-    await assert.rejects(drawSocialCard({nickname:'Kai',photo}),/照片/);
+    await assert.rejects(drawSocialCard({nickname:'Kai',photo}),/photo/i);
   }
   assert.deepEqual(loads,[]);
 });
@@ -76,7 +76,7 @@ for(const fallback of [true,false])test('wraps long names, chips, emoji and hand
   const {drawSocialCard,words}=fixture(fallback);
   const cluster='👨🏾‍🎨', name='林'.repeat(45), contact='a'.repeat(128), interest='水'.repeat(80);
   const canvas=await drawSocialCard({
-    theme:'ink',nickname:name, bio:cluster.repeat(35), interests:interest+',🌲', contact
+    lang:'zh',theme:'ink',nickname:name, bio:cluster.repeat(35), interests:interest+',🌲', contact
   });
   assert.ok(canvas.height>1440 && canvas.height<=3600);
   assert.equal(words.join(''),'你好，我是'+name+cluster.repeat(35)+'我喜欢'+interest+'🌲联系我'+contact);
@@ -85,16 +85,16 @@ for(const fallback of [true,false])test('wraps long names, chips, emoji and hand
 
 test('empty and oversized cards fail explicitly before painting any text',async()=>{
   const {drawSocialCard,words}=fixture();
-  await assert.rejects(drawSocialCard({}),/至少/);
-  await assert.rejects(drawSocialCard({bio:'x'.repeat(8001)}),/放不下/);
-  await assert.rejects(drawSocialCard({nickname:'A',bio:'a\n'.repeat(60)}),/放不下/);
+  await assert.rejects(drawSocialCard({}),/at least/i);
+  await assert.rejects(drawSocialCard({bio:'x'.repeat(8001)}),/too long/i);
+  await assert.rejects(drawSocialCard({nickname:'A',bio:'a\n'.repeat(60)}),/too long/i);
   assert.deepEqual(words,[]);
 });
 
 test('PNG export only accepts expected dimensions and uses the native encoder when present',async()=>{
   const {socialCardPNG}=fixture();
-  await assert.rejects(socialCardPNG({width:20,height:1440}),/尺寸/);
-  await assert.rejects(socialCardPNG({width:1080,height:3601}),/尺寸/);
+  await assert.rejects(socialCardPNG({width:20,height:1440}),/size/i);
+  await assert.rejects(socialCardPNG({width:1080,height:3601}),/size/i);
   const uri='data:image/png;base64,iVBORw0KGgo=';
   assert.equal(await socialCardPNG({width:1080,height:1440,toDataURL:()=>uri}),uri);
 });
@@ -125,4 +125,29 @@ test('PNG fallback for older WebViews round-trips RGB pixels including row and b
       assert.deepEqual(rgb.subarray(start,start+3),data.subarray(index,index+3));
     }
   }
+});
+
+test('journal postcard uses only explicit details and leaves the location blank by default', async () => {
+  const {drawSocialCard,words,loads}=fixture();
+  const canvas=await drawSocialCard({lang:'zh',theme:'journal',nickname:'小禾',bio:'喜欢去河边散步。',email:'PRIVATE'});
+  assert.equal(canvas.width,1080);
+  assert.deepEqual(words,['你好，我是','小禾','喜欢去河边散步。']);
+  assert.equal(loads.length,0);
+  const second=fixture();
+  await second.drawSocialCard({lang:'zh',theme:'journal',nickname:'小禾',city:'Seattle'});
+  assert.equal(second.words.filter(x=>x==='Seattle').length,1);
+});
+
+test('all social editions preserve the supplied name and omit private fields', async () => {
+  const greetings = new Set();
+  for (const lang of 'en zh-CN zh-TW ja ko es fr de it pt-BR ru nl pl tr id vi th hi ar sv'.split(' ')) {
+    const {drawSocialCard,words} = fixture();
+    await drawSocialCard({lang,nickname:'Jo林',email:'PRIVATE',theme:'journal'});
+    assert.deepEqual(words.slice(1), ['Jo林']);
+    greetings.add(words[0]);
+  }
+  assert.ok(greetings.size >= 17);
+  const {drawSocialCard,words} = fixture();
+  await drawSocialCard({nickname:'Alex'});
+  assert.equal(words[0],'Hello, I’m');
 });
