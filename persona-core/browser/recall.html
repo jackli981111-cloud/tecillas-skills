@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>记忆回顾 · Tecillas mylifebook</title>
+  <link rel="stylesheet" href="recall.css">
+  <script defer src="recall.js"></script>
+</head>
+<body>
+  <header>
+    <div class="masthead">
+      <strong lang="en">Tecillas <span>mylifebook</span></strong>
+      <span class="local">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+          <rect x="3" y="7" width="10" height="7" rx="1.7"/><path d="M5 7V5a3 3 0 0 1 6 0v2M8 9.5v2"/>
+        </svg>仅在本机
+      </span>
+    </div>
+    <div class="cover">
+      <h1>记忆回顾</h1>
+      <svg class="scene" aria-hidden="true" viewBox="0 0 172 62" fill="none">
+        <circle cx="111" cy="21" r="13" fill="#dc9751"/>
+        <path d="M8 52Q31 52 54 38T89 27Q100 32 119 28T169 15V52Z" fill="#d8dfd2"/>
+        <path d="M15 53C32 50 32 41 62 39C102 37 115 15 170 42V54Z" fill="#9ab6a4"/>
+        <path d="M28 54C63 37 90 55 122 39C140 31 144 27 170 25V54Z" fill="#578577"/>
+        <path d="M65 54C106 52 136 37 170 42V54Z" fill="#20564e"/>
+        <path d="M0 54H172M38 58h59m10 0h17m13 0h22" stroke="#285851" stroke-width="1" opacity=".6"/>
+        <path d="M43 20q4 0 6 3q0-4 5-6m8-4q4 0 5 2q1-3 4-4" stroke="#35594e" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M144 46v-6m-4 0q-1-5 4-19q6 15 4 19zM155 45v-8m-3 1q-1-6 3-24q6 19 4 24z" fill="#244d47" stroke="#244d47" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <form id="lookup" role="search" autocomplete="off">
+      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+        <circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5" stroke-linecap="round"/>
+      </svg>
+      <input id="query" type="search" aria-label="按关键词或编号查找记忆" placeholder="输入关键词或编号，如 #12" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" autofocus>
+      <button type="submit">查找 <span aria-hidden="true">↵</span></button>
+    </form>
+  </header>
+  <main>
+    <section id="welcome">
+      <h2>想找回哪句话？</h2>
+      <p>试试记得的几个字，比如「出行」或「写作」。</p>
+      <div class="tips">
+        <p><span><kbd>Tab</kbd> → <kbd>-t</kbd></span>在聊天框末尾补全，发送后记下原话</p>
+        <p><span><kbd>-n</kbd></span>写在句末，这次不记</p>
+        <p><span><kbd>-r</kbd> + <kbd>Tab</kbd></span>在适配的空白聊天框中打开本窗口</p>
+      </div>
+    </section>
+    <p id="status" role="status" aria-live="polite" hidden></p>
+    <div id="results" aria-label="本机查询结果" role="region" tabindex="0" hidden></div>
+  </main>
+  <footer>
+    <span>关闭后清空本次查询，保留已存记忆</span>
+    <button type="button" id="close">关闭</button>
+  </footer>
+</body>
+</html>

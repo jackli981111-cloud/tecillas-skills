@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Tecillas mylifebook · 快速上手</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#153f39;--soft:#52685f;--clay:#904821;--rule:#d4ccba;--paper:#fffdf5;
+--serif:"Songti SC",STSong,"Noto Serif CJK SC",SimSun,serif;--sans:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+body,h1,h2,p,dl,dd{margin:0}
+body{background:#e9e6dc;color:var(--ink);font:16px/1.7 var(--sans);line-break:strict;overflow-wrap:anywhere}
+main{margin:30px auto;width:min(860px,96%);padding:34px 6% 36px;padding-inline:clamp(22px,5vw,56px);background:var(--paper);box-shadow:0 9px 36px #453c2721}
+.mast,.hero,h2{display:flex;align-items:center}
+.mast,.hero{justify-content:space-between}
+.mast{border-bottom:1px solid var(--ink);padding-bottom:14px;font-size:13px;letter-spacing:1.3px}
+.brand{font:23px/1.15 Baskerville,Georgia,serif;letter-spacing:-.3px}
+.hero{padding:22px 0 18px;gap:12px}
+h1{font:700 38px/1.3 var(--serif);letter-spacing:2px;margin-bottom:7px}
+.hero p{color:var(--soft);font:18px/1.7 var(--serif)}
+.hero svg{width:25%;max-width:189px;flex:none}
+section{border-top:1px solid var(--rule);padding:17px 0}
+h2{font:700 23px/1.4 var(--serif);gap:14px;margin-bottom:9px}
+h2 span{font:italic 19px/1 Georgia,serif;color:var(--clay)}
+code,kbd{display:inline-block;max-width:100%;font:600 .94em/1.45 Menlo,Consolas,monospace;overflow-wrap:anywhere;vertical-align:baseline}
+kbd{display:inline-block;padding:0 5px;border:1px solid #bbbca8;border-radius:4px}
+.note{color:var(--soft);font-size:14px;margin-top:6px}
+.example{font:600 18px/1.6 var(--serif);border-left:3px solid #b26a3d;padding:9px 15px;margin:9px 0;background:#f5eddb}
+.example code{color:var(--clay)}
+dl{display:grid;grid-template-columns:9.6em 1fr;row-gap:6px;align-items:baseline}
+dt{font-weight:600}
+.connect b{color:var(--ink)}
+.connect{font-size:14px;color:var(--soft);margin-top:7px}
+.path{font-weight:500}
+footer{border-top:1px solid var(--ink);padding-top:13px;color:var(--soft);font-size:14px}
+footer b{color:var(--clay)}
+@media screen and (max-width:610px){
+body{background:var(--paper);font-size:15px}
+main{width:100%;box-shadow:none;margin:0;padding:23px 20px 36px}
+.mast{font-size:11px;letter-spacing:0}.brand{font-size:20px}
+.hero{position:relative;min-height:0}.hero svg{position:absolute;width:95px;right:0;top:10px}
+h1{font-size:30px}.hero p{font-size:16px;margin-top:16px}
+h2{font-size:21px;gap:9px}.note,.connect,footer{font-size:14px}
+dl{display:block}dt:not(:first-child){margin-top:11px}dd{color:var(--soft)}
+.example{font-size:16px;padding:9px 8px}
+}
+@page{size:A4;margin:13mm 15mm}
+@media print{
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{font-size:11pt;line-height:1.6;background:white}
+main{width:100%;margin:0;box-shadow:none;padding:0;background:white}
+.mast{padding-bottom:3mm;font-size:10pt}.brand{font-size:17pt}
+.hero{padding:4mm 0}.hero p{font-size:13pt}h1{font-size:26pt}.hero svg{width:42mm}
+h2{font-size:16pt;margin-bottom:2mm}h2 span{font-size:14pt}
+section{padding:3.8mm 0;break-inside:avoid}
+.note,.connect,footer{font-size:10pt}.note,.connect{margin-top:1.5mm}
+.example{font-size:13pt;margin:2mm 0;padding:2mm 4mm}
+dl{row-gap:1.4mm}footer{padding-top:3mm}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="mast"><span class="brand"><b>Tecillas</b> <i>mylifebook</i></span><span>Mac 版　·　0.8.1</span></div>
+  <div class="hero">
+    <div><h1>快速上手</h1><p>把平时聊过的故事，慢慢编成一本自传。<br>翻回去看看，当初为什么那样选。</p></div>
+    <svg aria-hidden="true" viewBox="0 0 210 120">
+      <circle cx="138" cy="44" r="35" fill="#efb66c"/>
+      <path fill="#c3cfb3" d="M0 75Q44 31 91 63T210 42V83H0Z"/>
+      <path fill="#57877b" d="M0 54Q93 93 139 68T210 53V87H0Z"/>
+      <path fill="#c4d8cb" d="M0 82H210V93H187L204 96H110L145 100H69L78 96H4L32 91H0Z"/>
+      <g fill="none" stroke="#153f39" stroke-width="1.6" stroke-linecap="round"><path d="M19 26q7 0 10 6q4-6 11-7m-1-9q5 0 8 4q1-4 8-5M5 83h192M20 91h29m-8 12h39m20 4h41m5-15h19m-60 7h20"/></g>
+      <path fill="#fffaf0" stroke="#153f39" stroke-width="1.5" d="M43 67L65 89H118L143 64L108 73L92 44L73 73Z"/>
+      <path fill="#174b43" d="M43 67L65 89H118L143 64L91 78Z"/>
+      <path fill="#c87a4d" d="M92 44L108 73L91 78Z"/>
+    </svg>
+  </div>
+</header>
+<section>
+  <h2><span>01</span>打开书房</h2>
+  <p>对能操作这台电脑的 AI 说「帮我安装 GitHub 上的 <b>jackli981111-cloud/tecillas-skills</b> 并自检」。也可解压安装包，在 <code>persona-core</code> 里双击 <code>Install.command</code>。</p>
+  <p class="note">双击 <code>Studio.command</code> 打开书房。需要 macOS 12.3+、Python 3.9+ 和 Apple 命令行工具。</p>
+</section>
+<section>
+  <h2><span>02</span>写下第一页</h2>
+  <p>在首页写一句话，预览后点「<b>留下这一页</b>」。也可以点「<b>导入资料</b>」，选旧聊天或文档，勾选自己的话，先试读再导入。整批可撤销。</p>
+  <p class="note">在「所有回忆」里点「查看 / 编辑」，改阅读稿、加照片或录音、设为只存档。原话仍可查。</p>
+  <p class="note">双击 <code>Read.command</code> 读自传。双击 <code>Recall.command</code> 搜原话，没写进书的记录也能找。</p>
+</section>
+<section>
+  <h2><span>03</span>平时照常聊天</h2>
+  <p>接入后会自动筛选部分习惯和偏好。想保留整条，在句末加 <code>-t</code>。想跳过这条，加 <code>-n</code>。</p>
+  <p class="example">小时候，爸爸教我折纸船。 <code>-t</code></p>
+  <p class="connect"><b>Codex、Claude Code</b>　启用本机消息钩子，再新开一次对话。</p>
+  <p class="connect"><b>Chrome、Edge</b>　在扩展管理页打开开发者模式，点「加载已解压的扩展程序」，选择 <code class="path">~/.tecillas/runtime/persona-core/browser</code>，刷新聊天页。</p>
+  <p class="note">适配网页和 <code>Codex-Tab.command</code> 可在句末按 <kbd>Tab</kbd> 补全 <code>-t</code>。普通 Codex 终端按 <kbd>Tab</kbd> 可能直接发送。</p>
+</section>
+<section>
+  <h2><span>04</span>回头看看自己</h2>
+  <dl>
+    <dt>时间线 · 身边的人</dt><dd>按年份翻阅，或找出你和某个人的故事。</dd>
+    <dt>我的变化</dt><dd>对照两次选择。是想法变了，还是当时的情况不同？</dd>
+    <dt>这一周与这一年</dt><dd>看看新留下的回忆，重读当时做决定的理由。</dd>
+    <dt>做一本小书</dt><dd>勾选想给家人看的故事，检查隐私再导出。默认不带附件。</dd>
+    <dt>写给未来</dt><dd>给自己写封信，到了约定的日子，打开书房再读。</dd>
+  </dl>
+  <p class="note">想偶尔答道选择题？在「设置」开启「今天的一问」。打开或刷新书房时看题，随时可跳过。</p>
+</section>
+<footer><b>私密资料请从书房直接导入。</b> 聊天中发出的内容仍会送到原助手，<code>-n</code> 只控制本机记录。mylifebook 不上传档案。本机文件可读，未单独加密，请妥善保管。</footer>
+</main>
+</body>
+</html>

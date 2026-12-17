@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Tecillas mylifebook",
+  "version": "0.8.1",
+  "description": "从日常聊天中积累自传素材。在支持的聊天框末尾按 Tab 补全 -t，-n 跳过本条。点扩展图标，在本机回顾记忆、查找原话。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA47ZLxItcEaiXGfCwFzVJc2Y88G4ypYc3q7BmBKNmNwRIUVwtzM4WU5tRiFMAF/ANYiftO3Mnu8ozfeY+Haha7K+/7Wwqns2+5KOTAsX+TLdFDLJmlON/gD7hPfWy/l9byGSIqe4o0frKVarD3c7lY5WLIS9rR2eYbzHRJp9s8m/O6mmSrrxwLx5KXzDTU8DafDbx1NP5l6k8U251CW0qh16MNiHLOiZpnh6eXDrg+QdRkTN4yKjgzbNQI2LMQr9Rypf5eLTbANf+Bcx0ImlZPdZ+ITpx5Pu1t/GsNKsYXsv1M/X7DuDCilW0AgxTUKlwviok3m0nYbgHMriRweJXMwIDAQAB",
+  "incognito": "not_allowed",
+  "permissions": [
+    "nativeMessaging"
+  ],
+  "action": {
+    "default_title": "Tecillas mylifebook · 记忆回顾 · Tab 补全 -t，-n 跳过本条",
+    "default_popup": "recall.html"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+R" }
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://chat.deepseek.com/*",
+        "https://grok.com/*",
+        "https://muse.ai/*",
+        "https://chat.qwen.ai/*",
+        "https://chat.z.ai/*",
+        "https://chat.mistral.ai/*",
+        "https://duck.ai/*",
+        "https://www.kimi.ai/*",
+        "https://www.kimi.com/*",
+        "https://www.doubao.com/*",
+        "https://www.perplexity.ai/*"
+      ],
+      "js": [
+        "composer.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'"
+  }
+}

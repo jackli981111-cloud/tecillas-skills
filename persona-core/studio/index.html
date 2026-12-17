@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data: blob:; media-src data: blob:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'">
+<title>Tecillas mylifebook · 我的书房</title>
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body>
+<aside>
+  <div class="brand">Tecillas <i>mylifebook</i></div>
+  <button id="new">＋　写一段回忆</button>
+  <nav id="nav" aria-label="书房导航"></nav>
+  <div class="status"><span id="mode">仅在本机</span><button class="ghost" id="refresh">刷新</button></div>
+</aside>
+<main id="main" tabindex="-1">
+  <header><div><div class="kicker" id="kicker">TECILLAS　 /　 MY LIFEBOOK</div><h1 id="title">我的书房</h1></div>
+  <div class="row" id="commands"></div></header>
+  <section id="view"><p>正在翻开本机档案…</p></section>
+</main>
+<dialog id="dialog"><div id="inside"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

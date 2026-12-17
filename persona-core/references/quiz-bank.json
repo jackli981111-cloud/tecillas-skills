@@ -1,0 +1,200 @@
+[
+  {
+    "id": "family-radio",
+    "topic": "memory",
+    "scope": "family.sounds",
+    "prompt": "给家里的生活录十秒钟，你最想把麦克风放在哪儿？",
+    "options": [
+      {"key": "A", "text": "厨房里，录下做饭的声音"},
+      {"key": "B", "text": "饭桌边，录下一句熟悉的口头禅"},
+      {"key": "C", "text": "窗户旁，录下每天听到的街声"}
+    ]
+  },
+  {
+    "id": "photo-back",
+    "topic": "memory",
+    "scope": "family.photos",
+    "prompt": "一张老照片背后只够写一行，你最想补上什么？",
+    "options": [
+      {"key": "A", "text": "照片里每个人的小名"},
+      {"key": "B", "text": "按快门前有人说的那句话"},
+      {"key": "C", "text": "拍照的地方后来变成了什么样"}
+    ]
+  },
+  {
+    "id": "kitchen-note",
+    "topic": "memory",
+    "scope": "family.recipes",
+    "prompt": "给一道家常菜添张小纸条，你想先记下哪一笔？",
+    "options": [
+      {"key": "A", "text": "哪一样调料换了就不是那个味儿"},
+      {"key": "B", "text": "做菜那人说的“差不多”到底是多少"},
+      {"key": "C", "text": "家里通常在什么日子做它"}
+    ]
+  },
+  {
+    "id": "plot-twist",
+    "topic": "voice",
+    "scope": "communication.storytelling",
+    "prompt": "刚遇上一件离谱的小事，你给朋友发的第一句更像哪句？",
+    "options": [
+      {"key": "A", "text": "“你绝对猜不到后来怎么了。”"},
+      {"key": "B", "text": "“我先给你看张现场照片。”"},
+      {"key": "C", "text": "“事情要从我出门那一刻说起。”"}
+    ]
+  },
+  {
+    "id": "first-day-note",
+    "topic": "voice",
+    "scope": "communication.encouragement",
+    "prompt": "朋友第一次上台有点紧张，发哪条消息更像你的口气？",
+    "options": [
+      {"key": "A", "text": "“我坐第一排，你看见我就当跟我聊。”"},
+      {"key": "B", "text": "“开头那两句要不要跟我过一遍？”"},
+      {"key": "C", "text": "“下台找我，咱俩吃点好的去。”"}
+    ]
+  },
+  {
+    "id": "museum-caption",
+    "topic": "voice",
+    "scope": "communication.captions",
+    "prompt": "你那只掉漆的杯子要进家庭博物馆，哪句展签最像你？",
+    "options": [
+      {"key": "A", "text": "“每日在岗，至今没有退休计划。”"},
+      {"key": "B", "text": "“这个缺口刚好在我握杯子的另一边。”"},
+      {"key": "C", "text": "“想听它的故事？先给我倒杯水。”"}
+    ]
+  },
+  {
+    "id": "teach-one-trick",
+    "topic": "knowhow",
+    "scope": "knowledge.teaching",
+    "prompt": "只有一分钟教朋友一件你拿手的事，你会怎么开场？",
+    "options": [
+      {"key": "A", "text": "先演示最关键的那个动作"},
+      {"key": "B", "text": "让对方先试，我看着给提示"},
+      {"key": "C", "text": "拿出两个成品，指给对方看差别"}
+    ]
+  },
+  {
+    "id": "old-neighborhood",
+    "topic": "knowhow",
+    "scope": "knowledge.local",
+    "prompt": "朋友搬到你熟悉的街区，地图上你会先给他标什么？",
+    "options": [
+      {"key": "A", "text": "晚归也能吃上一碗热饭的店"},
+      {"key": "B", "text": "下雨也走得通的近路"},
+      {"key": "C", "text": "坐十分钟就能缓口气的长椅"}
+    ]
+  },
+  {
+    "id": "handwritten-manual",
+    "topic": "knowhow",
+    "scope": "knowledge.handover",
+    "prompt": "常用的老物件要交给别人，你最想往说明书里补哪句？",
+    "options": [
+      {"key": "A", "text": "哪种声音说明它在正常运转"},
+      {"key": "B", "text": "哪个零件坏了也能自己换"},
+      {"key": "C", "text": "哪个不起眼的小功能最常用"}
+    ]
+  },
+  {
+    "id": "cafe-budget",
+    "topic": "choices",
+    "scope": "decisions.hosting",
+    "prompt": "和好友开一晚限定咖啡馆，最后一笔预算你想花在哪儿？",
+    "options": [
+      {"key": "A", "text": "调出只在今晚卖的一杯特饮"},
+      {"key": "B", "text": "换把舒服椅子，让大家坐久点"},
+      {"key": "C", "text": "给每桌拍张能带回家的合影"}
+    ]
+  },
+  {
+    "id": "one-workshop",
+    "topic": "choices",
+    "scope": "decisions.learning",
+    "prompt": "周末手作课三选一，什么最容易让你当场报名？",
+    "options": [
+      {"key": "A", "text": "做完就能带走一直想用的东西"},
+      {"key": "B", "text": "能跟仰慕很久的老师学一次"},
+      {"key": "C", "text": "正好可以约上难得见面的朋友"}
+    ]
+  },
+  {
+    "id": "project-hour",
+    "topic": "choices",
+    "scope": "decisions.projects",
+    "prompt": "你的小作品明天要亮相，最后一小时最想用来做什么？",
+    "options": [
+      {"key": "A", "text": "找个人试玩一次，看哪里会卡住"},
+      {"key": "B", "text": "把自己最在意的细节再磨一遍"},
+      {"key": "C", "text": "练习怎么用三句话把它讲明白"}
+    ]
+  },
+  {
+    "id": "empty-afternoon",
+    "topic": "travel",
+    "scope": "travel.free_time",
+    "prompt": "在陌生城市突然空出两小时，你最想把它花在哪儿？",
+    "options": [
+      {"key": "A", "text": "钻进街口正热闹的菜市场"},
+      {"key": "B", "text": "去找出发前收藏的那家小店"},
+      {"key": "C", "text": "挑个窗边座位慢慢看街景"}
+    ]
+  },
+  {
+    "id": "postcard-space",
+    "topic": "travel",
+    "scope": "travel.keepsakes",
+    "prompt": "旅行只带回一件巴掌大的东西，你更想留下哪个？",
+    "options": [
+      {"key": "A", "text": "写满当天路线的车票"},
+      {"key": "B", "text": "天天能用的当地小物件"},
+      {"key": "C", "text": "同行的人写给我的明信片"}
+    ]
+  },
+  {
+    "id": "train-seat",
+    "topic": "travel",
+    "scope": "travel.transport",
+    "prompt": "独自坐三小时火车，订票只能勾一项偏好，你勾哪个？",
+    "options": [
+      {"key": "A", "text": "靠窗，能看沿途风景"},
+      {"key": "B", "text": "走道边，起身活动方便"},
+      {"key": "C", "text": "安静车厢，能一路安心看书或睡觉"}
+    ]
+  },
+  {
+    "id": "soundtrack",
+    "topic": "everyday",
+    "scope": "life.routines",
+    "prompt": "要给你家一个日常瞬间配上片头曲，你会选哪一幕？",
+    "options": [
+      {"key": "A", "text": "早上拉开窗帘的那刻"},
+      {"key": "B", "text": "锅里第一声滋啦响起的时候"},
+      {"key": "C", "text": "晚上关掉最后一盏灯之前"}
+    ]
+  },
+  {
+    "id": "spare-chair",
+    "topic": "everyday",
+    "scope": "life.gatherings",
+    "prompt": "朋友十分钟后到你家小聚，你最想先准备什么？",
+    "options": [
+      {"key": "A", "text": "泡一壶大家进门就能喝的茶"},
+      {"key": "B", "text": "把椅子搬到能围坐聊天的地方"},
+      {"key": "C", "text": "挑一首人到齐时放的歌"}
+    ]
+  },
+  {
+    "id": "five-free-minutes",
+    "topic": "everyday",
+    "scope": "life.breaks",
+    "prompt": "水壶还有五分钟才烧开，你这会儿更想做哪件事？",
+    "options": [
+      {"key": "A", "text": "去窗边看看楼下在发生什么"},
+      {"key": "B", "text": "点一首正好能听完的歌"},
+      {"key": "C", "text": "顺手把刚才用过的东西归位"}
+    ]
+  }
+]

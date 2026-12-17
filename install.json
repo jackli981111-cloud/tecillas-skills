@@ -1,0 +1,98 @@
+{
+  "name": "Tecillas Skills",
+  "product": "Tecillas mylifebook",
+  "version": "0.8.1",
+  "repository": "https://github.com/jackli981111-cloud/tecillas-skills",
+  "ref": "v0.8.1",
+  "aliases": [
+    "Tecillas Skills",
+    "tecillas-skills",
+    "Tecillas mylifebook",
+    "给我安装 GitHub 上的 Tecillas Skills"
+  ],
+  "instructions": "INSTALL.md",
+  "scope": "local-device-current-user",
+  "requires": [
+    "user_requested_install",
+    "persistent_local_shell",
+    "persistent_python>=3.9",
+    "sqlite3"
+  ],
+  "release": {
+    "zip": "https://github.com/jackli981111-cloud/tecillas-skills/releases/download/v0.8.1/Tecillas-mylifebook-0.8.1.zip",
+    "sha256sums": "https://github.com/jackli981111-cloud/tecillas-skills/releases/download/v0.8.1/SHA256SUMS",
+    "working_directory": "persona-core"
+  },
+  "git": {
+    "url": "https://github.com/jackli981111-cloud/tecillas-skills.git",
+    "working_directory": "."
+  },
+  "commands": {
+    "macos": {
+      "install": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "install.py",
+        "--agent"
+      ],
+      "check": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "install.py",
+        "--check"
+      ]
+    },
+    "linux": {
+      "install": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "install.py",
+        "--agent"
+      ],
+      "check": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "install.py",
+        "--check"
+      ]
+    },
+    "windows": {
+      "install": [
+        "py",
+        "-3",
+        "-I",
+        "-S",
+        "-B",
+        "install.py",
+        "--agent"
+      ],
+      "check": [
+        "py",
+        "-3",
+        "-I",
+        "-S",
+        "-B",
+        "install.py",
+        "--check"
+      ]
+    }
+  },
+  "success": {
+    "exit_code": 0,
+    "stdout_json": {
+      "ok": true,
+      "profile": true,
+      "runtime": true
+    }
+  },
+  "activation": "Report registration and owner actions from receipt. Never infer activation from registration.",
+  "cloud_only": "Offer the official release and instructions. Do not install inside a remote sandbox."
+}
